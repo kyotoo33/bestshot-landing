@@ -3018,7 +3018,7 @@ const px = (() => {
 /* ———— the waitlist: signups go to the official inbox ———— */
 (() => {
   const form = $('#wlForm'); if (!form) return;
-  const MAIL = 'bestshot_startup@proton.me', email = $('#wlEmail', form), msg = $('#wlMsg'), go = $('.wl-go', form), lbl = $('.wl-lbl', go), done = $('#wlDone');
+  const MAIL = 'bestshot_startup@proton.me', API = /^(localhost|127\.0\.0\.1)$|vercel\.app$/.test(location.hostname) || !/claude|anthropic|usercontent/.test(location.hostname) && location.protocol.startsWith('http') ? '/api/waitlist' : 'https://bestshot-landing.vercel.app/api/waitlist', email = $('#wlEmail', form), msg = $('#wlMsg'), go = $('.wl-go', form), lbl = $('.wl-lbl', go), done = $('#wlDone');
   const ok = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const say = (t, bad) => { msg.innerHTML = t; msg.classList.toggle('bad', !!bad); };
   email.addEventListener('input', () => { if (msg.classList.contains('bad') && ok(email.value.trim())) { say(''); email.removeAttribute('aria-invalid'); } });
@@ -3026,18 +3026,19 @@ const px = (() => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form)), v = (d.email || '').trim();
     if (!ok(v)) { email.setAttribute('aria-invalid', 'true'); say('Enter an email address like name@yourvenue.com.', true); email.focus(); return; }
-    if (d._honey) return;
     go.disabled = true; form.classList.add('busy'); lbl.textContent = 'Joining…'; say('');
-    const body = { email: v, venue: (d.venue || '').trim() || '—', type: d.type || '—', page: location.href, _subject: 'Bestshot waitlist: ' + ((d.venue || '').trim() || v), _template: 'table', _captcha: 'false' };
+    const body = { email: v, venue: (d.venue || '').trim(), type: d.type || '', page: location.href, _honey: d._honey || '' };
+    const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), 12000);
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + MAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      if (r.status === 422) { email.setAttribute('aria-invalid', 'true'); say('Enter an email address like name@yourvenue.com.', true); email.focus(); return; }
+      if (!r.ok || !j.ok) throw new Error(j.error || r.status);
       $('#wlTo').textContent = v; form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
     } catch (err) {
-      const q = encodeURIComponent, href = `mailto:${MAIL}?subject=${q('Bestshot waitlist')}&body=${q(`Email: ${v}\nVenue: ${body.venue}\nType: ${body.type}`)}`;
+      const q = encodeURIComponent, href = `mailto:${MAIL}?subject=${q('Bestshot waitlist')}&body=${q(`Email: ${v}\nVenue: ${body.venue || '—'}\nType: ${body.type || '—'}`)}`;
       say(`That didn’t go through. Try again, or <a href="${href}">send it by email</a> instead.`, true);
-    } finally { go.disabled = false; form.classList.remove('busy'); lbl.textContent = 'Join the waitlist'; }
+    } finally { clearTimeout(stop); go.disabled = false; form.classList.remove('busy'); lbl.textContent = 'Join the waitlist'; }
   });
 })();
 

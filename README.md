@@ -37,3 +37,7 @@ img/logo*.svg, mark.svg brand marks
 - **The demo** (`02 How it works`): sample data (`D`, `PAIR`, `GU`) at the top of its IIFE, a small SVG graph renderer, one scene function per step in `SC`, and the screen timeline in `STEPS`. It plays while in view and pauses with `#dmPP`.
 
 Respects `prefers-reduced-motion`.
+
+## Waitlist
+
+`api/waitlist.js` is a Vercel Function. Each signup is saved as a JSON file under `waitlist/` in the private Blob store **bestshot-waitlist** (Vercel → Storage), then emailed to bestshot_startup@proton.me through FormSubmit in the background. The store's token arrives as `BLOB_READ_WRITE_TOKEN`; locally, run `vercel env pull` and `vercel dev` to try the form.
