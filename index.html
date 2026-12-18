@@ -1467,6 +1467,45 @@ h1,h2,h3{letter-spacing:-.035em}
 .fx-tt{font:600 clamp(16px,calc(21 * var(--u)),22px)/1.2 var(--sans);letter-spacing:-.025em;color:#fff;text-wrap:balance;max-width:34ch}
 .hero-cap .fx.gl .fx-n{font:500 13px/1.3 var(--sans);color:rgba(255,255,255,.7)}
 @media (max-width:1024px){.hero-cap .fx-tt{display:block;font-size:15px}}
+/* ———— round 22: waitlist ———— */
+.wl{background:#000;color:#fff}
+.wl-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(560 * var(--u)));gap:calc(80 * var(--u));align-items:start}
+.wl .h2{margin:0}
+.wl-sub{margin-top:calc(26 * var(--u));font-size:max(17px,calc(22 * var(--u)));line-height:1.45;color:rgba(255,255,255,.72);max-width:34ch}
+.wl-mail{margin-top:calc(22 * var(--u));font-size:15px;color:rgba(255,255,255,.55)}
+.wl-mail a,.foot a[href^="mailto"]{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+.wl-mail a:hover{text-decoration-color:#F2C46A}
+.wl-form,.wl-done{padding:calc(32 * var(--u));border-radius:calc(28 * var(--u));background:#0D0D0D;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:grid;gap:18px}
+.wl-f{display:grid;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.wl-f>span,.wl-f legend{font-size:14px;font-weight:500;color:rgba(255,255,255,.8);padding:0;margin-bottom:8px}
+.wl-f>span{margin:0}
+.wl-f i{font-style:normal;color:rgba(255,255,255,.4);font-weight:400;margin-left:4px}
+.wl-f input[type=email],.wl-f input[type=text]{height:52px;padding:0 16px;border-radius:14px;border:0;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;font:inherit;font-size:16px;transition:box-shadow .2s,background .2s}
+.wl-f input::placeholder{color:rgba(255,255,255,.32)}
+.wl-f input:focus{outline:0;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1.5px #F2C46A}
+.wl-f input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #F0695D}
+.wl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wl-chips label{position:relative}
+.wl-chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.wl-chips span{display:inline-flex;align-items:center;height:38px;padding:0 15px;border-radius:99px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:14px;font-weight:500;color:rgba(255,255,255,.8);transition:all .2s}
+.wl-chips input:checked+span{background:#fff;color:#000;box-shadow:none}
+.wl-chips input:focus-visible+span{outline:2px solid #F2C46A;outline-offset:2px}
+.wl-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.wl-go{width:100%;margin-top:6px}
+.wl-go:disabled{opacity:.65;cursor:progress}
+.wl-msg{min-height:0;font-size:14px;line-height:1.4;color:rgba(255,255,255,.75)}.wl-msg:empty{display:none}
+.wl-msg.bad{color:#FF9A8F}.wl-msg a{color:#fff;text-decoration:underline}
+.wl-fine{font-size:13px;color:rgba(255,255,255,.42)}
+.wl-done{justify-items:start;align-content:start;outline:0;animation:swin .6s var(--ease) both}
+.wl-done h3{font-size:max(24px,calc(32 * var(--u)));font-weight:500;letter-spacing:-.03em}
+.wl-done p{color:rgba(255,255,255,.72);line-height:1.5}.wl-done b{color:#fff;font-weight:500}
+.wl-tick{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#F2C46A;color:#000}.wl-tick svg{width:20px;height:20px}
+.wl+.end{padding-top:calc(var(--sec) * .7)}
+.foot nav{flex-wrap:wrap}
+@media (max-width:1024px){.wl-in{grid-template-columns:1fr;gap:36px}.wl-form,.wl-done{padding:22px}}
+.wl-form[hidden],.wl-done[hidden]{display:none}
+@media (min-width:1025px){.wl-form,.wl-done{grid-column:2;grid-row:1}}
+.rev.ovon .rv-t,.rev.ovon .eq{opacity:0!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -1478,7 +1517,7 @@ h1,h2,h3{letter-spacing:-.035em}
   <a class="brand" href="#top" aria-label="Bestshot, back to top"><img class="l-light" src="img/logo.svg" alt="Bestshot"><img class="l-dark" src="img/logo-reversed.svg" alt=""></a>
   <nav class="links" id="links" aria-label="Sections"><a href="#question" style="--n:0">The moment</a><a href="#idea" style="--n:1">How it works</a><a href="#menuhub" style="--n:2">What you get</a><a href="#context" style="--n:3">Vision</a><a href="#guide" style="--n:4">Pricing</a></nav>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
-  <a class="cta sm" href="#guide">Find your<span class="lbl2">&nbsp;Bestshot</span></a>
+  <a class="cta sm" href="#waitlist">Join the waitlist</a>
   <span class="prog" aria-hidden="true"><b id="prog"></b></span>
 </div></header>
 
@@ -1489,7 +1528,7 @@ h1,h2,h3{letter-spacing:-.035em}
       <div class="hero-copy">
         <h1 class="rv" id="h1">Are human decisions random? <i>No.</i></h1>
         <p class="thesis fade" style="--fd:1300ms">The best experience happens when the right service meets the right person at the right moment.</p>
-        <div class="hero-ctas fade" style="--fd:900ms"><a class="cta inv down" href="#idea">Explore the experience<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="cta ghost" href="#guide">Find your Bestshot</a></div>
+        <div class="hero-ctas fade" style="--fd:900ms"><a class="cta inv down" href="#idea">Explore the experience<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="cta ghost" href="#waitlist">Join the waitlist</a></div>
       </div>
     </div>
     <div class="hb-media" id="hbMedia">
@@ -1666,6 +1705,32 @@ h1,h2,h3{letter-spacing:-.035em}
 
 
 
+<section class="sec wl" id="waitlist" data-nav="dark" aria-labelledby="wlH">
+  <div class="wrap wl-in">
+    <div class="wl-copy">
+      <h2 class="h2 rv" id="wlH">Join the waitlist.</h2>
+      <p class="wl-sub fade">Menuhub is in beta with a small group of venues. Leave your email and we’ll reach out when there’s a place for yours.</p>
+      <p class="wl-mail fade" style="--fd:120ms">Prefer email? Write to <a href="mailto:bestshot_startup@proton.me">bestshot_startup@proton.me</a></p>
+    </div>
+    <form class="wl-form fade" id="wlForm" style="--fd:160ms" novalidate>
+      <label class="wl-f"><span>Email</span><input type="email" name="email" id="wlEmail" autocomplete="email" inputmode="email" placeholder="you@yourvenue.com" required aria-describedby="wlMsg"></label>
+      <label class="wl-f"><span>Venue name <i>optional</i></span><input type="text" name="venue" autocomplete="organization" placeholder="Sen Izakaya"></label>
+      <fieldset class="wl-f"><legend>Venue type <i>optional</i></legend>
+        <div class="wl-chips"><label><input type="radio" name="type" value="Restaurant"><span>Restaurant</span></label><label><input type="radio" name="type" value="Café"><span>Café</span></label><label><input type="radio" name="type" value="Bar"><span>Bar</span></label><label><input type="radio" name="type" value="Hotel"><span>Hotel</span></label><label><input type="radio" name="type" value="Multi-vendor"><span>Multi-vendor</span></label><label><input type="radio" name="type" value="Other"><span>Other</span></label></div>
+      </fieldset>
+      <input type="text" name="_honey" class="wl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="cta inv wl-go"><span class="wl-lbl">Join the waitlist</span></button>
+      <p class="wl-msg" id="wlMsg" role="status" aria-live="polite"></p>
+      <p class="wl-fine">We’ll only use your details to contact you about Bestshot.</p>
+    </form>
+    <div class="wl-done" id="wlDone" hidden tabindex="-1">
+      <span class="wl-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h3>You’re on the waitlist.</h3>
+      <p>We’ll write to <b id="wlTo"></b> from bestshot_startup@proton.me when there’s a place for your venue.</p>
+    </div>
+  </div>
+</section>
+
 <section class="end" id="closing" data-nav="dark">
   <canvas class="end-net" id="endNet" aria-hidden="true"></canvas>
   <div class="wrap end-in">
@@ -1673,13 +1738,13 @@ h1,h2,h3{letter-spacing:-.035em}
     <div class="phil one"><p class="rv">The best experience happens when the right service meets the right person at the right moment.</p></div>
     <div class="reveal" id="reveal">
       <img src="img/logo-reversed.svg" alt="Bestshot">
-      <a class="cta inv" href="#guide">Find your Bestshot<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="cta inv" href="#waitlist">Join the waitlist<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <p class="sig m"><span class="sr">Bestshot - </span>Every guest. The right match. An experience worth every penny.</p>
     </div>
     <footer class="foot">
       <img src="img/mark.svg" alt="">
       <p>Screens show prototypes with sample venues, guests, prices and generated dish photos. Menuhub is in beta. Playground is in development.</p>
-      <nav aria-label="Footer"><a href="#pricing">Pricing</a><a href="#top">Back to top</a><span>© 2026 Bestshot</span></nav>
+      <nav aria-label="Footer"><a href="#pricing">Pricing</a><a href="#waitlist">Waitlist</a><a href="mailto:bestshot_startup@proton.me">bestshot_startup@proton.me</a><a href="#top">Back to top</a><span>© 2026 Bestshot</span></nav>
     </footer>
   </div>
 </section>
@@ -2823,8 +2888,17 @@ stacks = $$('.cstack').map((el) => {
         if (cc.scrollHeight > cc.clientHeight + 2) c.classList.add('fit2'); });
       cards.forEach((c, k) => { c.style.zIndex = k + 1; }); S.write(S.read());
     },
-    read() { if (!on) return null; const r = el.getBoundingClientRect(); if (xp) { r.nx = nextSec ? nextSec.getBoundingClientRect().top : 1; r.xr = xp.getBoundingClientRect(); } return r; },
+    read() { if (!on && !xp) return null; const r = el.getBoundingClientRect(); if (xp) { r.nx = nextSec ? nextSec.getBoundingClientRect().top : 1; r.xr = xp.getBoundingClientRect(); } return r; },
     write(r) {
+      /* no pinned stack (narrow or short screens): the model still grows out of its card as the next scene arrives */
+      if (!on) {
+        if (!ov || !xp || !r) return;
+        const b = r.xr, a0 = vh * .3, d = r.nx - b.top, q = motion ? ease(clamp((a0 - b.top) / (a0 + d))) : 0, show = q > 0 && r.nx > 0;
+        ov.classList.toggle('on', show); xp.style.visibility = show ? 'hidden' : ''; if (nextSec) nextSec.classList.toggle('ovon', show); if (!show) return;
+        const o = ov.style; ov.style.setProperty('--g', clamp((q - .55) / .45).toFixed(3));
+        o.left = lerp(b.left, 0, q).toFixed(1) + 'px'; o.top = lerp(a0, 0, q).toFixed(1) + 'px'; o.width = lerp(b.width, vw, q).toFixed(1) + 'px'; o.height = lerp(b.height, vh, q).toFixed(1) + 'px'; o.borderRadius = lerp(12, 0, q).toFixed(1) + 'px';
+        return;
+      }
       if (ov && xp && r && (r.nx <= 0 || r.top > 0)) ov.classList.remove('on');
       if (!on || !r || r.bottom < -vh || r.top > vh * 2) return;
       const s = top - r.top, ps = cards.map((c, k) => k ? ease(clamp((s - (top + k * T - vh)) / H)) : 1);
@@ -2940,6 +3014,32 @@ const px = (() => {
   render(false);
 })();
 
+
+/* ———— the waitlist: signups go to the official inbox ———— */
+(() => {
+  const form = $('#wlForm'); if (!form) return;
+  const MAIL = 'bestshot_startup@proton.me', email = $('#wlEmail', form), msg = $('#wlMsg'), go = $('.wl-go', form), lbl = $('.wl-lbl', go), done = $('#wlDone');
+  const ok = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const say = (t, bad) => { msg.innerHTML = t; msg.classList.toggle('bad', !!bad); };
+  email.addEventListener('input', () => { if (msg.classList.contains('bad') && ok(email.value.trim())) { say(''); email.removeAttribute('aria-invalid'); } });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form)), v = (d.email || '').trim();
+    if (!ok(v)) { email.setAttribute('aria-invalid', 'true'); say('Enter an email address like name@yourvenue.com.', true); email.focus(); return; }
+    if (d._honey) return;
+    go.disabled = true; form.classList.add('busy'); lbl.textContent = 'Joining…'; say('');
+    const body = { email: v, venue: (d.venue || '').trim() || '—', type: d.type || '—', page: location.href, _subject: 'Bestshot waitlist: ' + ((d.venue || '').trim() || v), _template: 'table', _captcha: 'false' };
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + MAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      $('#wlTo').textContent = v; form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+    } catch (err) {
+      const q = encodeURIComponent, href = `mailto:${MAIL}?subject=${q('Bestshot waitlist')}&body=${q(`Email: ${v}\nVenue: ${body.venue}\nType: ${body.type}`)}`;
+      say(`That didn’t go through. Try again, or <a href="${href}">send it by email</a> instead.`, true);
+    } finally { go.disabled = false; form.classList.remove('busy'); lbl.textContent = 'Join the waitlist'; }
+  });
+})();
 
 /* ———— closing: a quiet network behind the last words ———— */
 (() => {
