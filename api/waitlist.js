@@ -10,7 +10,41 @@ const ALLOWED = [
   /^https:\/\/([a-z0-9-]+\.)*claude\.ai$/,
   /^http:\/\/localhost(:\d+)?$/
 ];
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const TYPES = ['Restaurant', 'Café', 'Bar', 'Hotel', 'Multi-vendor', 'Other'];
+
+/* the same rules the form uses, so nothing malformed is stored */
+const tidy = (s) => String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
+const checkEmail = (raw) => {
+  const v = String(raw ?? '').trim();
+  if (!v) return 'Enter your email address.';
+  if (/\s/.test(v)) return 'Email addresses can’t contain spaces.';
+  if (v.length > 254) return 'That email address is too long.';
+  const at = v.lastIndexOf('@');
+  if (at < 1 || v.indexOf('@') !== at) return 'Enter an email address with one @, like name@yourvenue.com.';
+  const local = v.slice(0, at), dom = v.slice(at + 1).toLowerCase();
+  if (local.length > 64 || !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local) || /^\.|\.$|\.\./.test(local)) return 'The part before the @ isn’t valid.';
+  if (!/^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/.test(dom)) return 'The part after the @ isn’t a valid domain, like yourvenue.com.';
+  return '';
+};
+const checkVenue = (raw) => {
+  const v = tidy(raw);
+  if (!v) return '';
+  if (v.length < 2) return 'Use at least 2 characters, or leave it empty.';
+  if (v.length > 80) return 'Keep the venue name under 80 characters.';
+  if (/https?:|www\.|@|<|>/i.test(v)) return 'Enter just the venue name, without links or email addresses.';
+  if (!/^[\p{L}\p{M}\p{N} &'’.,()\/!#+\-]+$/u.test(v)) return 'Use letters, numbers and simple punctuation only.';
+  if (!/[\p{L}\p{N}]/u.test(v)) return 'Include at least one letter or number.';
+  return '';
+};
+
+/* best-effort limit per connection: 5 signups a minute on a warm instance */
+const hits = new Map();
+const limited = (ip) => {
+  const now = Date.now(), list = (hits.get(ip) || []).filter((t) => now - t < 60000);
+  list.push(now); hits.set(ip, list);
+  if (hits.size > 5000) hits.clear();
+  return list.length > 5;
+};
 
 const cors = (req) => {
   const o = req.headers.get('origin') || '';
@@ -37,13 +71,22 @@ export async function POST(req) {
   }
   if (d._honey) return json({ ok: true }, 200, headers); // bots fill the hidden field
 
-  const email = clean(d.email, 254).toLowerCase();
-  if (!EMAIL.test(email)) return json({ ok: false, error: 'invalid_email' }, 422, headers);
+  if (d === null || typeof d !== 'object' || Array.isArray(d)) return json({ ok: false, error: 'bad_request' }, 400, headers);
+  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+  if (limited(ip)) return json({ ok: false, error: 'rate_limited' }, 429, headers);
+
+  const fields = {};
+  const eErr = typeof d.email === 'string' ? checkEmail(d.email) : 'Enter your email address.';
+  const vErr = d.venue == null || typeof d.venue === 'string' ? checkVenue(d.venue) : 'Enter the venue name as text.';
+  if (eErr) fields.email = eErr;
+  if (vErr) fields.venue = vErr;
+  if (d.type && !TYPES.includes(d.type)) fields.type = 'Choose one of the venue types.';
+  if (Object.keys(fields).length) return json({ ok: false, error: 'invalid', fields }, 422, headers);
 
   const rec = {
-    email,
-    venue: clean(d.venue),
-    type: clean(d.type, 40),
+    email: d.email.trim().toLowerCase(),
+    venue: tidy(d.venue),
+    type: d.type || '',
     page: clean(d.page, 300),
     country: req.headers.get('x-vercel-ip-country') || '',
     at: new Date().toISOString()

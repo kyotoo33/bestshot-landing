@@ -1506,6 +1506,11 @@ h1,h2,h3{letter-spacing:-.035em}
 .wl-form[hidden],.wl-done[hidden]{display:none}
 @media (min-width:1025px){.wl-form,.wl-done{grid-column:2;grid-row:1}}
 .rev.ovon .rv-t,.rev.ovon .eq{opacity:0!important;transition:none!important}
+/* ———— round 23: field validation ———— */
+.wl-f>label{font-size:14px;font-weight:500;color:rgba(255,255,255,.8)}
+.wl-err{font-size:13px;line-height:1.4;color:#FF9A8F}.wl-err:empty{display:none}
+.wl-err.hint{color:rgba(255,255,255,.72)}
+.wl-fix{color:#F2C46A;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -1713,8 +1718,8 @@ h1,h2,h3{letter-spacing:-.035em}
       <p class="wl-mail fade" style="--fd:120ms">Prefer email? Write to <a href="mailto:bestshot_startup@proton.me">bestshot_startup@proton.me</a></p>
     </div>
     <form class="wl-form fade" id="wlForm" style="--fd:160ms" novalidate>
-      <label class="wl-f"><span>Email</span><input type="email" name="email" id="wlEmail" autocomplete="email" inputmode="email" placeholder="you@yourvenue.com" required aria-describedby="wlMsg"></label>
-      <label class="wl-f"><span>Venue name <i>optional</i></span><input type="text" name="venue" autocomplete="organization" placeholder="Sen Izakaya"></label>
+      <div class="wl-f"><label for="wlEmail">Email</label><input type="email" name="email" id="wlEmail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@yourvenue.com" required aria-describedby="wlEmailErr"><p class="wl-err" id="wlEmailErr"></p></div>
+      <div class="wl-f"><label for="wlVenue">Venue name <i>optional</i></label><input type="text" name="venue" id="wlVenue" autocomplete="organization" maxlength="80" placeholder="Sen Izakaya" aria-describedby="wlVenueErr"><p class="wl-err" id="wlVenueErr"></p></div>
       <fieldset class="wl-f"><legend>Venue type <i>optional</i></legend>
         <div class="wl-chips"><label><input type="radio" name="type" value="Restaurant"><span>Restaurant</span></label><label><input type="radio" name="type" value="Café"><span>Café</span></label><label><input type="radio" name="type" value="Bar"><span>Bar</span></label><label><input type="radio" name="type" value="Hotel"><span>Hotel</span></label><label><input type="radio" name="type" value="Multi-vendor"><span>Multi-vendor</span></label><label><input type="radio" name="type" value="Other"><span>Other</span></label></div>
       </fieldset>
@@ -3015,28 +3020,84 @@ const px = (() => {
 })();
 
 
-/* ———— the waitlist: signups go to the official inbox ———— */
+/* ———— the waitlist: checked field by field here, checked again on the server ———— */
 (() => {
   const form = $('#wlForm'); if (!form) return;
-  const MAIL = 'bestshot_startup@proton.me', API = /^(localhost|127\.0\.0\.1)$|vercel\.app$/.test(location.hostname) || !/claude|anthropic|usercontent/.test(location.hostname) && location.protocol.startsWith('http') ? '/api/waitlist' : 'https://bestshot-landing.vercel.app/api/waitlist', email = $('#wlEmail', form), msg = $('#wlMsg'), go = $('.wl-go', form), lbl = $('.wl-lbl', go), done = $('#wlDone');
-  const ok = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const MAIL = 'bestshot_startup@proton.me';
+  const API = /^(localhost|127\.0\.0\.1)$|vercel\.app$/.test(location.hostname) || (!/claude|anthropic|usercontent/.test(location.hostname) && location.protocol.startsWith('http')) ? '/api/waitlist' : 'https://bestshot-landing.vercel.app/api/waitlist';
+  const msg = $('#wlMsg'), go = $('.wl-go', form), lbl = $('.wl-lbl', go), done = $('#wlDone');
+  const TYPES = ['Restaurant', 'Café', 'Bar', 'Hotel', 'Multi-vendor', 'Other'];
+  const TYPO = { 'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gnail.com': 'gmail.com',
+    'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.co': 'hotmail.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.co': 'yahoo.com',
+    'outlok.com': 'outlook.com', 'outlook.co': 'outlook.com', 'icloud.co': 'icloud.com', 'iclod.com': 'icloud.com', 'protonmail.co': 'protonmail.com', 'proton.mr': 'proton.me', 'proton.com': 'proton.me', 'qq.co': 'qq.com' };
+  const tidy = (s) => String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+  const checkEmail = (raw) => {
+    const v = String(raw || '').trim();
+    if (!v) return 'Enter your email address.';
+    if (/\s/.test(v)) return 'Email addresses can’t contain spaces.';
+    if (v.length > 254) return 'That email address is too long.';
+    const at = v.lastIndexOf('@');
+    if (at < 1 || v.indexOf('@') !== at) return 'Enter an email address with one @, like name@yourvenue.com.';
+    const local = v.slice(0, at), dom = v.slice(at + 1).toLowerCase();
+    if (local.length > 64 || !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local) || /^\.|\.$|\.\./.test(local)) return 'The part before the @ isn’t valid.';
+    if (!/^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/.test(dom)) return 'The part after the @ isn’t a valid domain, like yourvenue.com.';
+    return '';
+  };
+  const checkVenue = (raw) => {
+    const v = tidy(raw);
+    if (!v) return '';
+    if (v.length < 2) return 'Use at least 2 characters, or leave it empty.';
+    if (v.length > 80) return 'Keep the venue name under 80 characters.';
+    if (/https?:|www\.|@|<|>/i.test(v)) return 'Enter just the venue name, without links or email addresses.';
+    if (!/^[\p{L}\p{M}\p{N} &'’.,()\/!#+\-]+$/u.test(v)) return 'Use letters, numbers and simple punctuation only.';
+    if (!/[\p{L}\p{N}]/u.test(v)) return 'Include at least one letter or number.';
+    return '';
+  };
+  const F = {
+    email: { el: $('#wlEmail'), err: $('#wlEmailErr'), check: checkEmail },
+    venue: { el: $('#wlVenue'), err: $('#wlVenueErr'), check: checkVenue }
+  };
+  const show = (f, text, hint) => {
+    const html = text || hint || ''; if (f.err.innerHTML !== html) f.err.innerHTML = html;
+    f.err.classList.toggle('hint', !text && !!hint);
+    if (text) f.el.setAttribute('aria-invalid', 'true'); else f.el.removeAttribute('aria-invalid');
+  };
+  const suggest = (v) => { const at = v.lastIndexOf('@'), d = v.slice(at + 1).toLowerCase(); return at > 0 && TYPO[d] ? v.slice(0, at + 1) + TYPO[d] : ''; };
+  const validate = (k) => {
+    const f = F[k], e = f.check(f.el.value);
+    let hint = '';
+    if (!e && k === 'email') { const s = suggest(f.el.value.trim()); if (s) hint = `Did you mean <button type="button" class="wl-fix" data-v="${esc(s)}">${esc(s)}</button>?`; }
+    show(f, e, hint); f.touched = f.touched || !!e; return !e;
+  };
+  Object.entries(F).forEach(([k, f]) => {
+    f.el.addEventListener('blur', () => { if (f.el.value.trim() || f.touched) validate(k); });
+    f.el.addEventListener('input', () => { if (f.touched || f.el.getAttribute('aria-invalid')) validate(k); if (msg.classList.contains('bad')) say(''); });
+  });
+  F.email.err.addEventListener('mousedown', (e) => { if (e.target.closest('.wl-fix')) e.preventDefault(); });
+  F.email.err.addEventListener('click', (e) => { const b = e.target.closest('.wl-fix'); if (!b) return; F.email.el.value = b.dataset.v; validate('email'); F.email.el.focus(); });
   const say = (t, bad) => { msg.innerHTML = t; msg.classList.toggle('bad', !!bad); };
-  email.addEventListener('input', () => { if (msg.classList.contains('bad') && ok(email.value.trim())) { say(''); email.removeAttribute('aria-invalid'); } });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(form)), v = (d.email || '').trim();
-    if (!ok(v)) { email.setAttribute('aria-invalid', 'true'); say('Enter an email address like name@yourvenue.com.', true); email.focus(); return; }
+    if (go.disabled) return;
+    const okE = validate('email'), okV = validate('venue');
+    if (!okE || !okV) { (okE ? F.venue.el : F.email.el).focus(); say(''); return; }
+    const d = Object.fromEntries(new FormData(form));
+    const body = { email: d.email.trim(), venue: tidy(d.venue), type: TYPES.includes(d.type) ? d.type : '', page: location.href, _honey: d._honey || '' };
     go.disabled = true; form.classList.add('busy'); lbl.textContent = 'Joining…'; say('');
-    const body = { email: v, venue: (d.venue || '').trim(), type: d.type || '', page: location.href, _honey: d._honey || '' };
     const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), 12000);
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
       const j = await r.json().catch(() => ({}));
-      if (r.status === 422) { email.setAttribute('aria-invalid', 'true'); say('Enter an email address like name@yourvenue.com.', true); email.focus(); return; }
+      if (r.status === 422 && j.fields) {
+        Object.entries(j.fields).forEach(([k, t]) => { if (F[k]) { show(F[k], t); F[k].touched = true; } });
+        const first = Object.keys(j.fields).find((k) => F[k]); if (first) F[first].el.focus();
+        return;
+      }
+      if (r.status === 429) { say('Too many tries from this connection. Wait a minute and try again.', true); return; }
       if (!r.ok || !j.ok) throw new Error(j.error || r.status);
-      $('#wlTo').textContent = v; form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+      $('#wlTo').textContent = body.email; form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
     } catch (err) {
-      const q = encodeURIComponent, href = `mailto:${MAIL}?subject=${q('Bestshot waitlist')}&body=${q(`Email: ${v}\nVenue: ${body.venue || '—'}\nType: ${body.type || '—'}`)}`;
+      const q = encodeURIComponent, href = `mailto:${MAIL}?subject=${q('Bestshot waitlist')}&body=${q(`Email: ${body.email}\nVenue: ${body.venue || '—'}\nType: ${body.type || '—'}`)}`;
       say(`That didn’t go through. Try again, or <a href="${href}">send it by email</a> instead.`, true);
     } finally { clearTimeout(stop); go.disabled = false; form.classList.remove('busy'); lbl.textContent = 'Join the waitlist'; }
   });
