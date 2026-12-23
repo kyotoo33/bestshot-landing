@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestshot · Pricing</title>
+<meta name="claude:search" content="Bestshot pricing on one screen: pick Pilot, Smart Menu or Smart Menu with the Waiter App and the monthly price per location updates, beside a live animated graph of the Bestshot workflow from guest to table to waiter to owner to returning guest around one engine. Tap any step to see what it does, why it is needed and which plan includes it. Dark, cinematic, glassy cards. Also called a plans page.">
+<meta name="description" content="Smart Menu is $69 a month per location with Loyalty and the 3D Playground. The Waiter App adds $29. $0 during the pilot.">
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Satoshi";src:url(../fonts/satoshi-variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--night:#0A0B0E;--n2:#121318;--ink:#fff;--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.1);--red:#E0533F;--blue:#8FA8FF;--gold:#F2C46A;--green:#7FC48A;--pink:#F4B6C2;--pad:clamp(18px,3.4vw,48px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--ink);font:400 16px/1.5 "Satoshi","Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.prop{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 8px;border-radius:99px;background:#FFE7A3;color:#5A4300;font-size:11px;font-weight:700;letter-spacing:0}
+/* atmosphere */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(40vw 40vw at 82% 18%,rgba(143,168,255,.16),transparent 70%),
+ radial-gradient(36vw 36vw at 12% 88%,rgba(224,83,63,.16),transparent 70%),
+ radial-gradient(30vw 30vw at 60% 100%,rgba(242,196,106,.10),transparent 70%)}
+.bg::after{content:"";position:absolute;inset:0;opacity:.07;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* nav */
+.nav{position:fixed;z-index:20;top:14px;left:0;right:0;display:flex;justify-content:center;padding:0 10px}
+.nav-in{display:flex;align-items:center;gap:26px;height:56px;padding:0 8px 0 22px;border-radius:999px;background:rgba(24,25,30,.66);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 12px 40px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.08)}
+.nav img{height:23px;width:auto}
+.links{display:flex;gap:22px;font-size:15px}.links a{text-decoration:none;opacity:.6}.links a:hover,.links a[aria-current]{opacity:1}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:99px;background:#fff;color:#111;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .25s,transform .25s}
+.cta:hover{background:var(--gold)}.cta:active{transform:scale(.97)}
+.cta.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}.cta.ghost:hover{background:rgba(255,255,255,.16)}
+@media(max-width:700px){.nav-in{width:100%;gap:12px;padding:0 6px 0 16px}.links{gap:14px;font-size:14px}.nav .cta{display:none}}
+/* stage */
+main{position:relative;z-index:1}
+.stage{min-height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(84px,11vh,104px) var(--pad) clamp(20px,3vh,34px);max-width:1400px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--dim)}.eyebrow i{width:9px;height:9px;background:var(--gold)}
+h1{margin-top:14px;font-weight:500;font-size:clamp(36px,min(4.6vw,7vh),68px);line-height:.98;letter-spacing:-.05em;text-wrap:balance}
+h1 span{color:var(--dim)}
+/* segmented */
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(18px,3vh,28px);padding:5px;border-radius:99px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);max-width:520px}
+.seg button{position:relative;z-index:1;min-height:44px;border-radius:99px;font-weight:600;font-size:15px;color:var(--dim);transition:color .3s}
+.seg button[aria-pressed=true]{color:#111}
+.seg .pill{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:99px;background:linear-gradient(180deg,#fff,#EDEAE2);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+/* price */
+.price{display:flex;align-items:flex-end;gap:14px;margin-top:clamp(18px,3vh,28px)}
+.price b{font-size:clamp(68px,min(8vw,12.5vh),124px);font-weight:600;letter-spacing:-.07em;line-height:.8;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 30%,#CFC8B8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price span{padding-bottom:6px;color:var(--dim);line-height:1.3}
+.price span em{display:block;font-style:normal;color:var(--gold);font-weight:600}
+/* plan rows */
+.rows{margin-top:clamp(16px,2.6vh,26px);display:grid;gap:8px;max-width:560px}
+.row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:clamp(10px,1.5vh,14px) 18px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:opacity .4s,box-shadow .4s,transform .4s}
+.row::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.row b{font-weight:600;letter-spacing:-.02em}
+.row small{grid-column:2;color:var(--dim);font-size:13.5px;line-height:1.35}
+.row em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;grid-row:1;grid-column:3}
+.row .st{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.1);font-size:11px;font-weight:700;color:var(--dim);vertical-align:middle}
+.row.off{opacity:.38}
+.row.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.25)}
+.chips{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.08);font-size:12.5px;color:rgba(255,255,255,.82)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.terms{margin-top:16px;font-size:12.5px;color:var(--dim);max-width:560px}
+/* graph */
+.gcard{position:relative;border-radius:34px;padding:clamp(14px,2vw,22px);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 40px 120px -40px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 6px 0;font-size:13px;color:var(--dim);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:8px}.live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(127,196,138,.6);animation:lv 1.8s infinite}
+@keyframes lv{to{box-shadow:0 0 0 10px rgba(127,196,138,0)}}
+.gwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.78fr);gap:clamp(12px,1.6vw,22px);align-items:stretch;margin-top:6px}
+svg.g{width:100%;height:auto;max-height:min(62vh,560px);display:block;margin:auto;align-self:center;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;overflow:visible}
+.ring{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1.5}
+.ringhot{fill:none;stroke:url(#gr);stroke-width:3;stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.16,1,.3,1)}
+.chev{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nd .pulse{fill:none;stroke:var(--c);stroke-width:2;opacity:0}
+.nd.act .pulse{animation:pu 2.2s ease-out infinite}
+@keyframes pu{0%{opacity:.6;r:var(--r0)}100%{opacity:0;r:var(--r1)}}
+.nd{opacity:0;animation:nin .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*90ms + 150ms)}
+@keyframes nin{from{opacity:0}}
+.nd.dim{animation:none;opacity:.35}
+.spoke{stroke:rgba(255,255,255,.12);stroke-width:1.2;stroke-dasharray:3 6}
+.spoke.on{stroke:var(--c);stroke-width:2;animation:flow 1s linear infinite;stroke-dasharray:4 7}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.nd{cursor:pointer;outline:none}
+.nd .halo{fill:var(--c);opacity:0;transition:opacity .4s}
+.nd .disc{fill:#15161C;stroke:var(--c);stroke-width:1.6;transition:stroke-width .3s}
+.nd .num{fill:var(--c);font-size:13.5px;font-weight:700;letter-spacing:.02em}
+.nd .t1{fill:#fff;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.nd .t2{fill:rgba(255,255,255,.62);font-size:13.5px;font-weight:500}
+.nd .sc{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.nd.act .sc{transform:scale(1.13)}.nd.act .halo{opacity:.22}.nd.act .disc{stroke-width:3}
+.nd:focus-visible .disc{stroke:#fff;stroke-width:3}
+.nd.dim .disc{stroke-dasharray:4 5}
+.nd{opacity:1}
+.badge rect{fill:var(--gold)}.badge text{fill:#111;font-size:11px;font-weight:700}
+.core .disc{fill:url(#cg);stroke:rgba(255,255,255,.25);stroke-width:1.2}
+.core .t1{font-size:22px}.core .t2{font-size:12px;fill:rgba(255,255,255,.72)}
+.dot{fill:#fff;filter:drop-shadow(0 0 6px #fff)}
+.gcard.paused .live i{animation:none;background:var(--gold)}
+/* detail */
+.det{display:grid;border-radius:24px;background:rgba(10,11,14,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.det article{grid-area:1/1;padding:clamp(18px,2vw,24px);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .45s,transform .6s cubic-bezier(.16,1,.3,1),visibility 0s .45s}
+.det article.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .6s cubic-bezier(.16,1,.3,1),visibility 0s}
+.det article .k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--c)}.det .k i{width:9px;height:9px;border-radius:3px;background:var(--c)}
+.det h3{margin-top:10px;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.04em;line-height:1.05}
+.det dl{margin-top:14px;display:grid;gap:12px}
+.det dt{font-size:11.5px;font-weight:700;color:var(--dim)}
+.det dd{margin-top:3px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.88)}
+.det .inc{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.08);font-size:13px;font-weight:600}
+.hint{padding:8px 6px 2px;font-size:12.5px;color:var(--dim)}
+.prog{display:flex;gap:6px;margin-top:14px}.prog i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.prog i.on::after{content:"";display:block;height:100%;background:var(--c);animation:pg var(--dur,3.2s) linear both}.prog i.paused::after{animation-play-state:paused}
+@keyframes pg{from{width:0}to{width:100%}}
+.foot{position:relative;z-index:1;padding:20px var(--pad) 28px;border-top:1px solid var(--faint)}
+.foot div{max-width:1360px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:13px;color:var(--dim)}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 20px}.foot a{text-decoration:none}.foot a:hover{color:#fff}
+.pvbar{position:fixed;z-index:30;left:50%;bottom:12px;transform:translateX(-50%);padding:7px 14px;border-radius:99px;background:#FFE7A3;color:#5A4300;font-size:12.5px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 20px);text-align:center}
+@media(max-width:1180px){.gwrap{grid-template-columns:1fr}svg.g{max-width:min(100%,58vh,520px)}}
+@media(max-width:1000px){.stage{grid-template-columns:1fr;padding-top:92px;align-items:start}.rows,.seg,.terms{max-width:none}}
+@media(max-width:420px){.price b{font-size:72px}.seg button{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="nav"><div class="nav-in">
+<a href="../index.html" aria-label="Bestshot home"><img src="../img/logo-reversed.svg" alt="Bestshot"></a>
+<nav class="links" aria-label="Pages"><a href="index.html" aria-current="page">Pricing</a><a href="../research/index.html">For Research</a><a href="../investors/index.html">For Investors</a></nav>
+<a class="cta" href="mailto:bestshot_startup@proton.me?subject=Pilot">Start a pilot</a>
+</div></header>
+<main>
+<section class="stage" aria-label="Pricing">
+<div>
+<p class="eyebrow"><i></i><span>Pricing</span></p>
+<h1>One engine. <span>Priced per location.</span></h1>
+<div class="seg" role="group" aria-label="Choose your setup">
+<span class="pill" id="pill" aria-hidden="true"></span>
+<button type="button" data-p="0" aria-pressed="false">Pilot</button>
+<button type="button" data-p="1" aria-pressed="true">Smart Menu</button>
+<button type="button" data-p="2" aria-pressed="false">+ Waiter App</button>
+</div>
+<p class="price"><b id="amt">$69</b><span>a month<br>per location<em id="pnote">Loyalty and Playground included</em></span></p>
+<div class="rows">
+<div class="row" id="rMenu" style="--c:var(--red)"><b>Smart Menu</b><em>$69</em><small>A menu that understands the moment, with a reason behind every recommendation.</small>
+<div class="chips"><span>Menuhub</span><span>Shared Room</span><span>Loyalty</span><span>3D Playground</span><span>Menu setup with our team</span></div></div>
+<div class="row" id="rWait" style="--c:var(--gold)"><b>Waiter App <span class="st">Add-on</span></b><em>+$29</em><small>Table alerts, live order status and service guidance for your floor team.</small></div>
+<div class="row" id="rPg" style="--c:var(--green)"><b>3D Playground</b><em>Free</em><small>Your whole room in one live, spatial view. Included with Smart Menu.</small></div>
+</div>
+<div class="acts"><a class="cta" href="mailto:bestshot_startup@proton.me?subject=Pilot">Start a pilot</a><a class="cta ghost" href="mailto:bestshot_startup@proton.me?subject=Custom%20deal">Make Custom Deal</a></div>
+<p class="terms">Prices in US dollars per location, billed monthly. Sales tax added where it applies. No setup fee and no long contract. Pilots move to $69 on a date we agree in writing. Questions: bestshot_startup@proton.me</p>
+</div>
+
+<div class="gcard">
+<div class="ghead"><span class="live"><i></i>How it works, live</span><span id="gstep">Step 1 of 6</span></div>
+<div class="gwrap">
+<svg class="g" id="g" viewBox="0 0 600 600" role="group" aria-label="Bestshot workflow: tap a step to learn more"></svg>
+<div class="det" id="det" aria-live="polite"></div>
+</div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<p class="hint">Tap any step to pause and read. It moves on by itself.</p>
+</div>
+</section>
+</main>
+<footer class="foot"><div><span>© 2026 Bestshot</span><nav aria-label="Footer"><a href="../index.html">Home</a><a href="../research/index.html">For Research</a><a href="../investors/index.html">For Investors</a><a href="mailto:bestshot_startup@proton.me">bestshot_startup@proton.me</a></nav></div></footer>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const S = [
+ { id:'guest', n:'01', t:'Guest', s:'Menuhub', c:'var(--red)', hex:'#E0533F', add:false,
+   h:'The guest chooses with a reason.',
+   what:'The guest opens the menu from a QR code and sees the dishes that fit them right now, each with a short reason.',
+   why:'Long or unfamiliar menus make people hesitate or play safe. A clear reason turns doubt into a decision.', inc:'Smart Menu · $69' },
+ { id:'table', n:'02', t:'Table', s:'Shared Room', c:'var(--blue)', hex:'#8FA8FF', add:false,
+   h:'The table agrees together.',
+   what:'Everyone at the table adds their taste, and the room suggests dishes that work for all of them.',
+   why:'Most meals are shared. Five tastes and one order is where choosing gets slow and someone ends up unhappy.', inc:'Smart Menu · $69' },
+ { id:'waiter', n:'03', t:'Waiter', s:'Waiter App', c:'var(--gold)', hex:'#F2C46A', add:true,
+   h:'The waiter serves with context.',
+   what:'Table alerts, live order status and the right pairing to suggest, in the waiter\u2019s pocket.',
+   why:'The waiter is more important than the software. The right word at the right table is where the evening is won.', inc:'Waiter App · +$29' },
+ { id:'owner', n:'04', t:'Owner', s:'Playground', c:'var(--green)', hex:'#7FC48A', add:false,
+   h:'The owner sees the whole room.',
+   what:'A live 3D view of the venue, with every table shown by its state.',
+   why:'Owners can\u2019t stand at every table. Seeing the room lets them act before a small problem becomes a bad review.', inc:'Free with Smart Menu' },
+ { id:'return', n:'05', t:'Return', s:'Loyalty', c:'var(--pink)', hex:'#F4B6C2', add:false,
+   h:'The guest comes back.',
+   what:'Loyalty remembers what each guest enjoyed, so the next visit starts closer to the right match.',
+   why:'Regulars carry an independent restaurant. Being remembered is what makes service feel personal.', inc:'Smart Menu · $69' },
+ { id:'core', n:'\u221E', t:'Engine', s:'Ontology \u00d7 Experience', c:'#fff', hex:'#ffffff', add:false, core:true,
+   h:'One engine learns from every step.',
+   what:'The ontology engine relates dishes, tastes, people and context. Experience Intelligence decides when and how to show it.',
+   why:'Without the engine these are five separate tools. With it, every visit makes the next recommendation better.', inc:'Every plan' }];
+const PLANS = [
+  { amt:0, note:'Full Smart Menu during your pilot', waiter:false },
+  { amt:69, note:'Loyalty and Playground included', waiter:false },
+  { amt:98, note:'$69 Smart Menu + $29 Waiter App', waiter:true }];
+
+/* ---- draw graph ---- */
+const svg = $('#g'), C = 300, R = 214, RN = 60;
+const pos = S.slice(0,5).map((_, i) => { const a = (-90 + i * 72) * Math.PI / 180; return [C + R * Math.cos(a), C + R * Math.sin(a)]; });
+const el = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (p) p.appendChild(e); return e; };
+const defs = el('defs', {}, svg);
+const gr = el('linearGradient', { id:'gr', x1:'0', y1:'0', x2:'1', y2:'1' }, defs);
+[['0','#E0533F'],['.5','#8FA8FF'],['1','#F2C46A']].forEach(([o, c]) => el('stop', { offset:o, 'stop-color':c }, gr));
+const cg = el('radialGradient', { id:'cg' }, defs);
+[['0','#3A3C4A'],['1','#16171D']].forEach(([o, c]) => el('stop', { offset:o, 'stop-color':c }, cg));
+const PD = 'M' + pos.map((p) => p.map((v) => v.toFixed(2)).join(' ')).join(' L') + ' Z';
+el('path', { class:'ring', d:PD, 'stroke-linejoin':'round' }, svg);
+const hot = el('path', { class:'ringhot', d:PD, pathLength:'100', 'stroke-linejoin':'round', 'stroke-dasharray':'0 100' }, svg);
+const spokes = pos.map((p, i) => el('line', { class:'spoke', x1:p[0], y1:p[1], x2:C, y2:C, style:`--c:${S[i].hex}` }, svg));
+for (let i = 0; i < 5; i++) { const [x1, y1] = pos[i], [x2, y2] = pos[(i + 1) % 5], d = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI; el('path', { class:'chev', d:'M-4,-6 L3,0 L-4,6', transform:`translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${d})` }, svg); }
+const dot = el('circle', { class:'dot', r:5, cx:pos[0][0], cy:pos[0][1] }, svg);
+const nodes = S.map((s, i) => {
+  const [x, y] = s.core ? [C, C] : pos[i];
+  const g = el('g', { class:'nd' + (s.core ? ' core' : ''), tabindex:'0', role:'button', 'aria-label':`${s.t}, ${s.s}`, style:`--c:${s.c};--i:${i}` }, svg);
+  const sc = el('g', { class:'sc' }, g);
+  const r = s.core ? 78 : RN;
+  el('circle', { class:'halo', cx:x, cy:y, r:r + 16 }, sc);
+  el('circle', { class:'pulse', cx:x, cy:y, r:r, style:`--r0:${r}px;--r1:${r + 26}px` }, sc);
+  el('circle', { class:'disc', cx:x, cy:y, r }, sc);
+  const tx = (cls, dy, txt) => { const t = el('text', { class:cls, x, y:y + dy, 'text-anchor':'middle' }, sc); t.textContent = txt; };
+  tx('num', -18, s.n); tx('t1', 7, s.t); tx('t2', 27, s.s);
+  if (s.add) { const b = el('g', { class:'badge' }, sc); el('rect', { x:x - 24, y:y + r - 4, width:48, height:20, rx:10 }, b); const t = el('text', { x, y:y + r + 10, 'text-anchor':'middle' }, b); t.textContent = '+$29'; }
+  const go = () => select(i, true);
+  g.addEventListener('click', go);
+  g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  return g;
+});
+const prog = $('#prog'); prog.innerHTML = S.map((s) => `<i style="--c:${s.c}"></i>`).join('');
+const bars = [...prog.children];
+
+/* ---- state ---- */
+let plan = 1, cur = -1, timer = 0;
+const DUR = 3600, HOLD = 9000;
+const det = $('#det');
+const order = () => S.map((_, i) => i).filter((i) => PLANS[plan].waiter || !S[i].add);
+const card = document.querySelector('.gcard');
+const panel = (s, i) => `<article data-i="${i}" style="--c:${s.c}"><p class="k"><i></i>Step ${esc(s.n)} · ${esc(s.s)}</p><h3>${esc(s.h)}</h3>
+    <dl><div><dt>What happens</dt><dd>${esc(s.what)}</dd></div><div><dt>Why it matters</dt><dd>${esc(s.why)}</dd></div>
+    <div><dt>Included in</dt><dd><span class="inc">${esc(s.inc)}<span class="nis"></span></span></dd></div></dl></article>`;
+det.innerHTML = S.map(panel).join('');
+const arts = [...det.children];
+let paused = false, visible = true;
+function arm(ms) { clearTimeout(timer); if (!reduce && !paused && visible) timer = setTimeout(next, ms); }
+function select(i, user) {
+  cur = i; const s = S[i];
+  nodes.forEach((n, k) => { n.classList.toggle('act', k === i); n.setAttribute('aria-pressed', String(k === i)); });
+  spokes.forEach((l, k) => l.classList.toggle('on', k === i || i === 5));
+  arts.forEach((a, k) => { a.classList.toggle('on', k === i); a.setAttribute('aria-hidden', String(k !== i)); });
+  $('#gstep').textContent = `Step ${Math.min(i + 1, 6)} of 6`;
+  bars.forEach((b, k) => { b.classList.remove('on'); b.classList.toggle('done', false); });
+  void prog.offsetWidth;
+  bars.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('paused', k === i && (user || paused)); b.style.setProperty('--dur', (user ? HOLD : DUR) + 'ms'); });
+  hot.setAttribute('stroke-dasharray', i < 5 ? `${i * 20} 100` : '100 0');
+  arm(user ? HOLD : DUR);
+}
+function setPaused(p) { paused = p; card.classList.toggle('paused', p); bars.forEach((b) => b.classList.toggle('paused', p || b.classList.contains('paused') && p)); if (p) clearTimeout(timer); else arm(DUR); }
+card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setPaused(true); });
+card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') setPaused(false); });
+document.addEventListener('visibilitychange', () => { visible = !document.hidden; visible ? arm(DUR) : clearTimeout(timer); });
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver((en) => { visible = en[0].isIntersecting && !document.hidden; visible ? arm(DUR) : clearTimeout(timer); }, { threshold: .25 }); io.observe(card); }
+svg.addEventListener('keydown', (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); const o = S.map((_, k) => k), k = (cur + (e.key === 'ArrowRight' ? 1 : o.length - 1)) % o.length; select(k, true); nodes[k].focus(); });
+function next() { const o = order(), k = o.indexOf(cur); select(o[(k + 1) % o.length], false); }
+
+/* moving dot along the pentagon edges toward the current node */
+let pt = 0;
+function tick() {
+  if (cur >= 0 && cur < 5) {
+    let d = cur - pt; while (d < 0) d += 5; if (d > 4.999) d = 0;
+    pt = (pt + d * 0.06) % 5;
+    const k = Math.floor(pt), f = pt - k, [x1, y1] = pos[k], [x2, y2] = pos[(k + 1) % 5];
+    dot.setAttribute('cx', x1 + (x2 - x1) * f); dot.setAttribute('cy', y1 + (y2 - y1) * f);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---- plan picker ---- */
+const amt = $('#amt'); let shown = 69, raf = 0;
+function count(to) {
+  cancelAnimationFrame(raf);
+  if (reduce) { shown = to; amt.textContent = '$' + to; return; }
+  const from = shown, t0 = performance.now();
+  const st = (t) => { const k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3); shown = Math.round(from + (to - from) * e); amt.textContent = '$' + shown; if (k < 1) raf = requestAnimationFrame(st); };
+  raf = requestAnimationFrame(st);
+}
+const segB = [...document.querySelectorAll('.seg button')];
+function setPlan(p) {
+  plan = p; const P = PLANS[p];
+  segB.forEach((b, k) => b.setAttribute('aria-pressed', String(k === p)));
+  $('#pill').style.transform = `translateX(${p * 100}%)`;
+  count(P.amt); $('#pnote').textContent = P.note;
+  $('#rWait').classList.toggle('off', !P.waiter); $('#rWait').classList.toggle('on', P.waiter);
+  $('#rMenu').classList.add('on');
+  nodes[2].classList.toggle('dim', !P.waiter);
+  arts[2].querySelector('.nis').textContent = P.waiter ? '' : ' · not in this setup';
+}
+segB.forEach((b, k) => b.addEventListener('click', () => setPlan(k)));
+setPlan(1); select(0, false); if (!reduce) requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

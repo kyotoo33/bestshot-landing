@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestshot · For Research</title>
+<meta name="claude:search" content="Bestshot research program page set like an academic publication: a serif title, an abstract, numbered sections, margin notes, a pentagon figure of the five steps of a restaurant visit around one decision engine, a table of open research questions, collaboration terms and principles. A list of articles, each with its own cover: colored rectangles for AI and design for humans, white circles on blue for a guest who orders by pi. White paper, black ink, thin rules, one blue accent. Also called a research overview or working-paper style page.">
+<meta name="description" content="A research program on how people decide at the table: open questions, methods and ways to collaborate with Bestshot.">
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Satoshi";src:url(../fonts/satoshi-variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--ink:#111;--mut:#5B5B62;--rule:#111;--hair:#DCDCDF;--acc:#2A4FB8;--red:#C23B2E;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Satoshi","Helvetica Neue",Arial,sans-serif;--pad:clamp(18px,4vw,48px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{background:#fff;color:var(--ink);font:400 19px/1.62 var(--serif);font-optical-sizing:auto;overflow-x:clip}
+a{color:inherit}a:hover{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.prop{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 8px;border-radius:99px;background:#FFE7A3;color:#5A4300;font:700 11px/1.6 var(--sans)}
+.wrap{width:min(1200px,100%);margin:0 auto;padding:0 var(--pad)}
+/* top */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font:500 14px/1.2 var(--sans)}
+.top img{height:20px;width:auto}
+.top nav{display:flex;gap:20px}.top nav a{text-decoration:none;color:var(--mut)}.top nav a[aria-current]{color:var(--ink);font-weight:700}
+.mast{padding-top:clamp(36px,6vw,64px)}
+.mast .k{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:10px 0;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);font:600 13px/1.4 var(--sans)}
+.mast .k span:last-child{color:var(--mut);font-weight:500}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6.2vw,84px);line-height:1.02;letter-spacing:-.022em;margin-top:clamp(26px,4vw,44px);max-width:16ch;text-wrap:balance}
+h1 i{font-weight:400}
+.deck{margin-top:20px;font-size:clamp(20px,2vw,25px);line-height:1.45;color:#2A2A2E;max-width:760px;font-style:italic;font-weight:300}
+.by{margin-top:22px;padding-top:12px;border-top:1px solid var(--hair);font:500 14px/1.5 var(--sans);color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 22px}
+.by b{color:var(--ink)}
+/* articles: one list, a different cover for each, room between them */
+.arts{margin-top:clamp(40px,5vw,64px)}
+.arts ol{list-style:none;padding:0}
+.arts li{padding:clamp(28px,3.4vw,44px) 0 clamp(56px,8vw,104px)}
+.arts li+li{border-top:1px solid var(--hair);padding-top:clamp(56px,8vw,104px)}
+.arts li:last-child{padding-bottom:clamp(20px,3vw,36px)}
+.art{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);align-items:center;text-decoration:none}
+.art,.art:hover{color:var(--ink)}
+.cv{display:block;width:100%;height:auto;grid-row:1}
+.cpi{background:var(--acc)}.cpi circle{fill:none;stroke:#fff;stroke-width:1.6}.cpi path{fill:#fff}
+.arts li:nth-child(odd) .cv{grid-column:1/7}.arts li:nth-child(odd) .tx{grid-column:7/13;padding-left:clamp(0px,2vw,28px)}
+.arts li:nth-child(even) .cv{grid-column:6/13}.arts li:nth-child(even) .tx{grid-column:1/6;grid-row:1}
+.at{display:block;font:600 14px/1.4 var(--sans);color:var(--mut)}
+.art strong{display:block;margin-top:12px;font-weight:400;font-size:clamp(28px,3.1vw,42px);line-height:1.1;letter-spacing:-.018em;text-wrap:balance}
+.af{display:block;margin-top:18px;font:500 16px/1.45 var(--sans)}
+.af>span{display:block;max-width:42ch}
+.af b{display:inline-flex;align-items:center;min-height:46px;margin-top:20px;padding:0 22px;background:var(--ink);color:#fff;font:600 15px/1 var(--sans)}
+.art:hover .af b{background:var(--acc)}
+@media(max-width:760px){.arts li:nth-child(n) .cv,.arts li:nth-child(n) .tx{grid-column:1/-1;padding-left:0}.arts li:nth-child(n) .tx{grid-row:2;margin-top:22px}}
+/* grid */
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px)}
+.main{grid-column:1/9}.side{grid-column:9/13}
+section.s{padding:clamp(34px,5vw,56px) 0 0}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,2.6vw,34px);line-height:1.15;letter-spacing:-.012em;display:flex;gap:14px;align-items:baseline;padding-top:14px;border-top:1px solid var(--rule)}
+h2 small{font:700 14px/1 var(--sans);color:var(--acc)}
+.main p{margin-top:16px;max-width:68ch;text-wrap:pretty}
+.main p:first-of-type::first-letter{}
+.abs{margin-top:clamp(30px,4vw,44px);padding:22px 24px;border-left:3px solid var(--acc);background:#F6F7FB}
+.abs h3{font:700 13px/1 var(--sans);color:var(--acc)}
+.abs p{margin-top:10px;font-size:18px}
+.note{font:400 14px/1.5 var(--sans);color:var(--mut);padding-top:14px;border-top:1px solid var(--hair);margin-top:clamp(30px,4vw,44px)}
+.note b{display:block;color:var(--ink);font-weight:700;margin-bottom:4px}
+.note+.note{margin-top:16px}
+figure{margin-top:22px}
+.fig1{width:100%;max-width:440px;height:auto;display:block}
+.fig1 .fa{font:600 13px var(--sans)}.fig1 .fb{font:400 10.5px var(--sans);fill:#5B5B62}.fig1 .fn{font:700 10px var(--sans)}
+figcaption{margin-top:10px;font:400 14px/1.5 var(--sans);color:var(--mut);max-width:60ch}
+figcaption b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:20px;font:400 15.5px/1.45 var(--sans)}
+th{text-align:left;font-weight:700;font-size:13px;color:var(--mut);padding:8px 10px 8px 0;border-bottom:2px solid var(--rule)}
+td{padding:12px 10px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+td:first-child{font-weight:700;color:var(--acc);white-space:nowrap}
+td em{font-style:normal;font-family:var(--serif);font-size:17px}
+ol.c{margin-top:16px;padding-left:1.3em;display:grid;gap:10px}ol.c li{padding-left:4px}
+ol.c b{font-weight:600}
+.refs{margin-top:16px;font:400 15px/1.55 var(--sans);color:#2A2A2E;display:grid;gap:8px;padding-left:1.4em}
+.refs a{text-decoration:underline;text-underline-offset:2px}
+.end{margin-top:clamp(44px,6vw,72px);padding:28px 0 40px;border-top:3px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.end p{font-size:clamp(22px,2.4vw,30px);max-width:640px;line-height:1.25}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ink);color:#fff;font:600 15px/1 var(--sans);text-decoration:none}
+.btn:hover{background:var(--acc);color:#fff}
+.mail{display:block;margin-top:10px;font:500 14px var(--sans);color:var(--mut)}
+footer{border-top:1px solid var(--hair);font:400 13px/1.5 var(--sans);color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:18px;padding-bottom:28px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}footer a{text-decoration:none}
+.pvbar{position:fixed;z-index:30;left:50%;bottom:12px;transform:translateX(-50%);padding:7px 14px;border-radius:99px;background:#FFE7A3;color:#5A4300;font:700 12.5px var(--sans);box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:calc(100% - 20px);text-align:center}
+@media(max-width:900px){.main,.side{grid-column:1/-1}.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:24px}}
+@media(max-width:600px){body{font-size:18px}.top nav{gap:12px;font-size:13px}td:first-child{white-space:normal}table,thead,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 0;border-bottom:1px solid var(--hair)}td{border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="../index.html" aria-label="Bestshot home"><img src="../img/logo.svg" alt="Bestshot"></a>
+<nav aria-label="Pages"><a href="../pricing/index.html">Pricing</a><a href="../research/index.html" aria-current="page">For Research</a><a href="../investors/index.html">For Investors</a></nav>
+</div></header>
+<main class="wrap">
+<div class="mast">
+<p class="k"><span>Bestshot Research</span><span>Research program · December 2026</span></p>
+<h1>How do people decide <i>what to eat?</i></h1>
+<p class="deck">A research program on decision-making at the restaurant table, built on a working engine that goes into real venues in 2027.</p>
+<p class="by"><span><b>Bestshot Research</b></span><span>Decision science · Behavioral economics · HCI · Machine learning</span></p>
+</div>
+
+<section class="arts" aria-labelledby="arts"><h2 id="arts">Articles</h2>
+<ol reversed>
+<li><a class="art a2" href="what-passes-between.html">
+<svg class="cv cwall" viewBox="0 0 700 560" aria-hidden="true"><rect width="700" height="560" fill="#111"/><path fill="#fff" d="M14 14H196V300H14ZM210 14H520V360H210ZM210 374H410V546H210ZM534 250H686V546H534Z"/><path fill="#F4C64E" d="M534 14H686V236H534ZM14 314H196V546H14Z"/><path fill="#C23B2E" d="M424 374H520V546H424Z"/><g fill="none" stroke="#2A4FB8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M96 128C74 130 62 148 66 168C70 190 92 200 112 194C134 187 142 164 132 146C124 131 108 124 90 130"/><path d="M146 160C206 122 300 118 392 158"/><path d="M366 134C376 144 386 152 395 159C383 163 372 168 360 176"/><path d="M438 130C416 134 406 152 410 172C415 194 438 202 458 194C480 185 486 162 476 144C467 130 450 125 432 132"/></g></svg>
+<span class="tx"><span class="at">Our second article</span>
+<strong>When AI can design almost anything, what is still worth designing for humans?</strong>
+<span class="af"><span>What Passes Between: Human-Computer Interaction, Design and Human Value</span><b>Read the article</b></span></span>
+</a></li>
+<li><a class="art a1" href="ontology-driven-applied-ai.html">
+<svg class="cv cpi" viewBox="-28 -28 696 440" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M32 32V13A19 19 0 0 1 50.07 37.87Z"/><circle cx="96" cy="32" r="24"/><path d="M96 32V13A19 19 0 0 1 107.17 16.63Z"/><circle cx="160" cy="32" r="24"/><path d="M160 32V13A19 19 0 0 1 171.17 47.37Z"/><circle cx="224" cy="32" r="24"/><path d="M224 32V13A19 19 0 0 1 235.17 16.63Z"/><circle cx="288" cy="32" r="24"/><path d="M288 32V13A19 19 0 0 1 288.00 51.00Z"/><circle cx="352" cy="32" r="24"/><path d="M352 32V13A19 19 0 1 1 340.83 16.63Z"/><circle cx="416" cy="32" r="24"/><path d="M416 32V13A19 19 0 0 1 434.07 26.13Z"/><circle cx="480" cy="32" r="24"/><path d="M480 32V13A19 19 0 1 1 468.83 47.37Z"/><circle cx="544" cy="32" r="24"/><path d="M544 32V13A19 19 0 0 1 544.00 51.00Z"/><circle cx="608" cy="32" r="24"/><path d="M608 32V13A19 19 0 0 1 626.07 37.87Z"/><circle cx="32" cy="96" r="24"/><path d="M32 96V77A19 19 0 0 1 32.00 115.00Z"/><circle cx="96" cy="96" r="24"/><path d="M96 96V77A19 19 0 1 1 77.93 90.13Z"/><circle cx="160" cy="96" r="24"/><path d="M160 96V77A19 19 0 1 1 148.83 80.63Z"/><circle cx="224" cy="96" r="24"/><path d="M224 96V77A19 19 0 1 1 205.93 101.87Z"/><circle cx="288" cy="96" r="24"/><path d="M288 96V77A19 19 0 1 1 276.83 80.63Z"/><circle cx="352" cy="96" r="24"/><path d="M352 96V77A19 19 0 0 1 370.07 101.87Z"/><circle cx="416" cy="96" r="24"/><path d="M416 96V77A19 19 0 0 1 434.07 90.13Z"/><circle cx="480" cy="96" r="24"/><path d="M480 96V77A19 19 0 0 1 498.07 101.87Z"/><circle cx="544" cy="96" r="24"/><path d="M544 96V77A19 19 0 1 1 525.93 90.13Z"/><circle cx="608" cy="96" r="24"/><path d="M608 96V77A19 19 0 0 1 619.17 111.37Z"/><circle cx="32" cy="160" r="24"/><path d="M32 160V141A19 19 0 1 1 20.83 175.37Z"/><circle cx="96" cy="160" r="24"/><path d="M96 160V141A19 19 0 0 1 114.07 154.13Z"/><circle cx="160" cy="160" r="24"/><path d="M160 160V141A19 19 0 1 1 148.83 175.37Z"/><circle cx="224" cy="160" r="24"/><path d="M224 160V141A19 19 0 0 1 235.17 175.37Z"/><circle cx="288" cy="160" r="24"/><path d="M288 160V141A19 19 0 0 1 306.07 165.87Z"/><circle cx="352" cy="160" r="24"/><path d="M352 160V141A19 19 0 0 1 370.07 165.87Z"/><circle cx="416" cy="160" r="24"/><path d="M416 160V141A19 19 0 1 1 397.93 154.13Z"/><circle cx="480" cy="160" r="24"/><path d="M480 160V141A19 19 0 0 1 498.07 165.87Z"/><circle cx="544" cy="160" r="24"/><path d="M544 160V141A19 19 0 0 1 562.07 154.13Z"/><circle cx="608" cy="160" r="24"/><path d="M608 160V141A19 19 0 1 1 589.93 165.87Z"/><circle cx="32" cy="224" r="24"/><path d="M32 224V205A19 19 0 1 1 20.83 208.63Z"/><circle cx="96" cy="224" r="24"/><path d="M96 224V205A19 19 0 0 1 96.00 243.00Z"/><circle cx="160" cy="224" r="24"/><circle cx="224" cy="224" r="24"/><path d="M224 224V205A19 19 0 0 1 242.07 218.13Z"/><circle cx="288" cy="224" r="24"/><path d="M288 224V205A19 19 0 1 1 269.93 218.13Z"/><circle cx="352" cy="224" r="24"/><path d="M352 224V205A19 19 0 1 1 333.93 218.13Z"/><circle cx="416" cy="224" r="24"/><path d="M416 224V205A19 19 0 0 1 427.17 239.37Z"/><circle cx="480" cy="224" r="24"/><path d="M480 224V205A19 19 0 0 1 491.17 208.63Z"/><circle cx="544" cy="224" r="24"/><path d="M544 224V205A19 19 0 1 1 532.83 208.63Z"/><circle cx="608" cy="224" r="24"/><path d="M608 224V205A19 19 0 1 1 589.93 229.87Z"/><circle cx="32" cy="288" r="24"/><path d="M32 288V269A19 19 0 0 1 43.17 272.63Z"/><circle cx="96" cy="288" r="24"/><path d="M96 288V269A19 19 0 1 1 84.83 303.37Z"/><circle cx="160" cy="288" r="24"/><path d="M160 288V269A19 19 0 1 1 148.83 272.63Z"/><circle cx="224" cy="288" r="24"/><path d="M224 288V269A19 19 0 0 1 242.07 293.87Z"/><circle cx="288" cy="288" r="24"/><path d="M288 288V269A19 19 0 1 1 276.83 272.63Z"/><circle cx="352" cy="288" r="24"/><path d="M352 288V269A19 19 0 1 1 340.83 272.63Z"/><circle cx="416" cy="288" r="24"/><path d="M416 288V269A19 19 0 0 1 434.07 293.87Z"/><circle cx="480" cy="288" r="24"/><path d="M480 288V269A19 19 0 1 1 461.93 293.87Z"/><circle cx="544" cy="288" r="24"/><path d="M544 288V269A19 19 0 0 1 544.00 307.00Z"/><circle cx="608" cy="288" r="24"/><path d="M608 288V269A19 19 0 0 1 619.17 272.63Z"/><circle cx="32" cy="352" r="24"/><circle cx="96" cy="352" r="24"/><path d="M96 352V333A19 19 0 0 1 96.00 371.00Z"/><circle cx="160" cy="352" r="24"/><path d="M160 352V333A19 19 0 1 1 141.93 346.13Z"/><circle cx="224" cy="352" r="24"/><path d="M224 352V333A19 19 0 0 1 242.07 346.13Z"/><circle cx="288" cy="352" r="24"/><circle cx="352" cy="352" r="24"/><path d="M352 352V333A19 19 0 1 1 340.83 336.63Z"/><circle cx="416" cy="352" r="24"/><path d="M416 352V333A19 19 0 1 1 397.93 357.87Z"/><circle cx="480" cy="352" r="24"/><path d="M480 352V333A19 19 0 0 1 491.17 367.37Z"/><circle cx="544" cy="352" r="24"/><path d="M544 352V333A19 19 0 1 1 532.83 336.63Z"/><circle cx="608" cy="352" r="24"/><path d="M608 352V333A19 19 0 0 1 619.17 367.37Z"/></svg>
+<span class="tx"><span class="at">Our first article</span>
+<strong>Would you believe that someone who loves the number π could live their entire life following it?</strong>
+<span class="af"><span>Ontology-Driven Applied AI: An Experience Engine for the Hospitality Industry</span><b>Read the article</b></span></span>
+</a></li>
+</ol></section>
+
+<div class="g">
+<div class="main">
+<div class="abs"><h3>Abstract</h3><p>Every evening a dining room produces thousands of real decisions under real constraints: hunger, budget, company, time and mood. Bestshot models these decisions with an ontology engine that relates dishes, tastes, people and context, and responds to the moment through Experience Intelligence. We invite researchers to study, with us, how people choose, how groups agree and when an explained recommendation earns trust.</p></div>
+
+<section class="s"><h2><small>1</small>Why the restaurant table</h2>
+<p>Few settings combine so many choices with such fast feedback. A guest faces a long, often unfamiliar menu, decides within minutes, and the outcome is visible on the plate and in whether they return.</p>
+<p>The setting is also commercially urgent. In a 2024 survey of 850 US adults, 81% preferred a physical menu to a QR menu. Digital menus have so far added a screen without adding understanding. We think the gap is a research question before it is a design question.</p>
+<figure><svg viewBox="0 0 420 420" class="fig1" role="img" aria-label="Figure 1: five steps of a restaurant visit, Guest, Table, Waiter, Owner and Return, arranged as a pentagon around one engine"><polygon points="210.0,60.0 352.7,163.6 298.2,331.4 121.8,331.4 67.3,163.6" fill="none" stroke="#111" stroke-width="1.2"/><line x1="210.0" y1="60.0" x2="210" y2="210" stroke="#111" stroke-width=".6" stroke-dasharray="2 4"/><line x1="352.7" y1="163.6" x2="210" y2="210" stroke="#111" stroke-width=".6" stroke-dasharray="2 4"/><line x1="298.2" y1="331.4" x2="210" y2="210" stroke="#111" stroke-width=".6" stroke-dasharray="2 4"/><line x1="121.8" y1="331.4" x2="210" y2="210" stroke="#111" stroke-width=".6" stroke-dasharray="2 4"/><line x1="67.3" y1="163.6" x2="210" y2="210" stroke="#111" stroke-width=".6" stroke-dasharray="2 4"/><circle cx="210.0" cy="60.0" r="34" fill="#fff" stroke="#C23B2E" stroke-width="1.6"/><text x="210.0" y="58.0" text-anchor="middle" class="fa">Guest</text><text x="210.0" y="73.0" text-anchor="middle" class="fb">Menuhub</text><text x="210.0" y="44.0" text-anchor="middle" class="fn" fill="#C23B2E">1</text><circle cx="352.7" cy="163.6" r="34" fill="#fff" stroke="#2A4FB8" stroke-width="1.6"/><text x="352.7" y="161.6" text-anchor="middle" class="fa">Table</text><text x="352.7" y="176.6" text-anchor="middle" class="fb">Shared Room</text><text x="352.7" y="147.6" text-anchor="middle" class="fn" fill="#2A4FB8">2</text><circle cx="298.2" cy="331.4" r="34" fill="#fff" stroke="#B07D1E" stroke-width="1.6"/><text x="298.2" y="329.4" text-anchor="middle" class="fa">Waiter</text><text x="298.2" y="344.4" text-anchor="middle" class="fb">Waiter App</text><text x="298.2" y="315.4" text-anchor="middle" class="fn" fill="#B07D1E">3</text><circle cx="121.8" cy="331.4" r="34" fill="#fff" stroke="#2F7D4A" stroke-width="1.6"/><text x="121.8" y="329.4" text-anchor="middle" class="fa">Owner</text><text x="121.8" y="344.4" text-anchor="middle" class="fb">Playground</text><text x="121.8" y="315.4" text-anchor="middle" class="fn" fill="#2F7D4A">4</text><circle cx="67.3" cy="163.6" r="34" fill="#fff" stroke="#B04A6B" stroke-width="1.6"/><text x="67.3" y="161.6" text-anchor="middle" class="fa">Return</text><text x="67.3" y="176.6" text-anchor="middle" class="fb">Loyalty</text><text x="67.3" y="147.6" text-anchor="middle" class="fn" fill="#B04A6B">5</text><circle cx="210" cy="210" r="46" fill="#111"/><text x="210" y="208" text-anchor="middle" class="fa" fill="#fff">Engine</text><text x="210" y="223" text-anchor="middle" class="fb" fill="rgba(255,255,255,.75)">Ontology × EI</text></svg><figcaption><b>Fig. 1.</b> The five steps of a visit, from a guest's first choice to their return, around one engine that learns from each step.</figcaption></figure>
+</section>
+
+<section class="s"><h2><small>2</small>Open questions</h2>
+<table><thead><tr><th>No.</th><th>Question</th><th>Possible approach</th></tr></thead><tbody>
+<tr><td>Q1</td><td><em>How do people choose from long or unfamiliar menus?</em></td><td>Menu length and order varied across matched evenings</td></tr>
+<tr><td>Q2</td><td><em>How does a table reach one shared decision?</em></td><td>Logs from shared ordering, with consent</td></tr>
+<tr><td>Q3</td><td><em>Does an explained recommendation change trust?</em></td><td>Reasons versus rankings, randomized by table</td></tr>
+<tr><td>Q4</td><td><em>How much does context shift choice?</em></td><td>Time, weather and crowding as natural variation</td></tr>
+<tr><td>Q5</td><td><em>Does one ontology transfer across cuisines?</em></td><td>The same engine across different venues</td></tr>
+<tr><td>Q6</td><td><em>What does the waiter add that software cannot?</em></td><td>Service with and without guidance</td></tr>
+</tbody></table>
+</section>
+
+<section class="s"><h2><small>3</small>Instruments</h2>
+<ol class="c">
+<li><b>Ontology engine.</b> A structured graph of dishes, ingredients, tastes, people and context. Each recommendation can be traced to the relationships behind it.</li>
+<li><b>Experience Intelligence.</b> Decides when and in what form a recommendation appears, so the moment shapes the interface.</li>
+<li><b>Partner venues.</b> Menuhub, Shared Room, the Waiter App, Playground and Loyalty will run in partner restaurants, starting with our first pilot venues in 2027.</li>
+</ol>
+</section>
+
+<section class="s"><h2><small>4</small>Collaboration</h2>
+<ol class="c">
+<li><b>Research partnerships</b> with university groups in decision science, behavioral economics, HCI and machine learning.</li>
+<li><b>Field experiments</b> designed together and run in partner venues, with the restaurant's agreement and ethics review before anything starts.</li>
+<li><b>Student projects</b> and theses built on real menu structures and anonymized decision data.</li>
+<li><b>Open methods:</b> reproducible pipelines, so results can be checked and built on.</li>
+</ol>
+</section>
+
+<section class="s"><h2><small>5</small>Principles</h2>
+<ol class="c">
+<li><b>Privacy by design.</b> Decision data is anonymized before research use. No personal profiles are sold.</li>
+<li><b>Review before testing.</b> No experiment runs without the owner's agreement and an ethics review.</li>
+<li><b>Publish what we find,</b> including results that do not support our ideas.</li>
+</ol>
+</section>
+
+<section class="s"><h2><small>6</small>Background and sources</h2>
+<ol class="refs">
+<li>Iyengar, S. S., and Lepper, M. R. (2000). When choice is demotivating: Can one desire too much of a good thing? <i>Journal of Personality and Social Psychology</i>, 79(6).</li>
+<li>Thaler, R. H., and Sunstein, C. R. (2008). <i>Nudge: Improving Decisions About Health, Wealth, and Happiness.</i> Yale University Press.</li>
+<li>Toast (2024). <a href="https://pos.toasttab.com/blog/on-the-line/qr-code-menu-insights">How guests really feel about QR code menus</a>, survey of 850 US adults.</li>
+</ol>
+</section>
+</div>
+
+<aside class="side">
+<div class="note"><b>Status</b>The engine and all product parts are working. First pilot venues start in 2027.</div>
+<div class="note"><b>Fields</b>Decision science, behavioral economics, human-computer interaction, recommender systems, knowledge graphs.</div>
+
+<div class="note"><b>Contact</b>Researchers, labs and students are welcome. Put Research in the subject line.<br><a href="mailto:bestshot_startup@proton.me?subject=Research">bestshot_startup@proton.me</a></div>
+</aside>
+</div>
+
+<div class="end"><p>Let's study how people decide, together.</p><div><a class="btn" href="mailto:bestshot_startup@proton.me?subject=Apply%20to%20contribute">Apply to contribute</a> <a class="btn" style="background:#fff;color:#111;border:1px solid #111" href="mailto:bestshot_startup@proton.me?subject=Research">Write to us</a><span class="mail">bestshot_startup@proton.me</span></div></div>
+</main>
+<footer><div class="wrap"><span>© 2026 Bestshot</span><nav aria-label="Footer"><a href="../index.html">Home</a><a href="../pricing/index.html">Pricing</a><a href="../investors/index.html">For Investors</a></nav></div></footer>
+
+</body>
+</html>

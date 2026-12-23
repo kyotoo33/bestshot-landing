@@ -1,0 +1,1621 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu Hub · Sen Izakaya</title>
+<script>if (/[?&]embed/.test(location.search)) document.documentElement.classList.add("embed");</script>
+<meta name="claude:search" content="A playable phone prototype of Menu Hub, a restaurant guest menu that rewrites itself for each table, set at Sen Izakaya with its real dishes and photos. Each dish is a frosted glass card in a carousel over a room lit in the dish's own colour; one line on the card says why this plate, for this table, now. Under the plate sits what completes it at the price they make together: the owner sets and deals, a whole dinner for two built around a signature main. After a choice the page turns by itself to what the table needs next; an idea passed over is replaced by a different one. The table is drawn from above with seats and plates. After the order is sent the menu shows what can still come and when: drinks one by one, a second glass with the mains, dessert for after. A test bench shows what the menu decided and why. Also called an adaptive QR menu or guided ordering demo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE    formal and calm, like a printed signature menu handed to you at the table.
+   IDEA     each dish is a framed print: the photo and its name, nothing else. The menu speaks through what sits beside it.
+   PICTURE  the framed dish on a white room lit by Bestshot's own colours in soft glass.
+   COLOUR   Bestshot white, ink, red, blue, ochre. Red is money saved, blue is the menu's voice, ochre is warmth.
+   TYPE     Manrope; the dish name is the one large word on screen.
+   LAYOUT   centred and symmetric: logo above, the framed dish, what goes with it in two tiles, one action. */
+@font-face { font-family: Manrope; src: url(fonts/manrope-latin.woff2) format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Manrope; src: url(fonts/manrope-cyrillic.woff2) format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116, U+20AE; }
+:root {
+  --tint: #C23B2E; --tint-2: #2A4FB8;     /* two of Bestshot's colours, chosen by the dish's section */
+  --glass: rgba(255, 255, 255, .62); --glass-2: rgba(255, 255, 255, .5); --glass-line: rgba(255, 255, 255, .8);
+  --paper: #FFFFFF; --room: #F7F5F1; --ink: #111111; --ink-2: #5B5E66; --ink-3: #9A9DA4; --line: rgba(21, 22, 26, .09);
+  --blue: #2A4FB8; --blue-soft: rgba(42, 79, 184, .1); --red: #C23B2E; --ochre: #D9A43A;
+  --gosu: var(--blue); --gosu-soft: var(--blue-soft);
+  --shade: rgba(20, 12, 6, .34);
+  --sans: Manrope, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --ease: cubic-bezier(.25, .8, .25, 1); --pop: cubic-bezier(.2, 1.4, .4, 1);
+  --blur: blur(22px) saturate(1.7);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: #E9E6E0; color: var(--ink); font-family: var(--sans); font-size: 15px; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; letter-spacing: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:focus-visible, .deck:focus-visible { outline: 2.5px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px var(--blue); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tg { font-size: .8em; opacity: .7; margin-left: 1px; }
+s { text-decoration: line-through; text-decoration-thickness: 1.5px; font-weight: 500; opacity: .55; }
+.logo { display: block; flex: none; width: 34px; height: 34px; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+@keyframes ripple { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+
+.stage { height: 100%; display: flex; align-items: center; justify-content: center; gap: 40px; padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.phone { --cw: min(86cqw, 340px); container-type: inline-size; position: relative; flex: none; width: 390px; height: min(844px, 100%); display: flex; flex-direction: column; overflow: hidden; overflow: clip; isolation: isolate; border-radius: 46px; background: var(--room); box-shadow: 0 40px 80px -36px rgba(40, 30, 20, .35), 0 0 0 1px rgba(17, 17, 17, .05); user-select: none; -webkit-user-select: none; }
+
+/* the room: white, with Bestshot colour held in soft glass light */
+.bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--room); }
+.bg img { display: none; }
+.bg::before, .bg::after { content: ""; position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; transition: background-color .5s; }
+.bg::before { width: 330px; height: 330px; left: -90px; top: 70px; background: var(--tint); }
+.bg::after { width: 300px; height: 300px; right: -100px; bottom: 90px; background: var(--tint-2); opacity: .4; }
+.bg i { position: absolute; width: 180px; height: 180px; right: 30px; top: -60px; border-radius: 50%; background: var(--ochre); filter: blur(55px); opacity: .45; }
+
+/* ---------- header: the house, centred ---------- */
+.head { position: relative; flex: none; display: grid; grid-template-columns: 76px minmax(0, 1fr) 76px; align-items: center; gap: 8px; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px)); }
+.brand { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.brand .logo { width: 30px; height: 30px; }
+.brand b { font-size: 13px; font-weight: 800; letter-spacing: .02em; }
+.round { position: relative; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ink); background: var(--glass-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 0 0 1px var(--glass-line), 0 6px 14px -10px var(--shade); transition: transform .12s; }
+.round:active { transform: scale(.92); }
+.crew { justify-self: end; width: auto; min-width: 44px; padding: 0 11px; border-radius: 22px; }
+.crew .faces { display: flex; }
+.crew .face { width: 20px; height: 20px; font-size: 10px; margin-left: -8px; }
+.crew .face:first-child { margin-left: 0; }
+.face { position: relative; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; line-height: 1; color: #fff; background: var(--blue); box-shadow: 0 0 0 1.5px #fff; margin-left: -5px; }
+.face:first-child { margin-left: 0; }
+.face[data-w=g2] { background: var(--red); } .face[data-w=g3] { background: var(--ochre); color: var(--ink); } .face[data-w=g4] { background: var(--ink); } .face[data-w=mid] { background: var(--ink); }
+.face.bump { animation: pop .4s var(--pop); }
+.grab { position: absolute; left: 50%; top: 2px; width: 64px; height: 14px; margin-left: -32px; display: none; justify-content: center; padding-top: 4px; }
+.grab i { width: 36px; height: 4px; border-radius: 2px; background: rgba(17, 17, 17, .2); }
+.tabs { display: none; }
+
+/* ---------- the carousel: each dish a framed print ---------- */
+.deck { flex: 1 1 auto; min-height: 0; display: flex; align-items: stretch; gap: 12px; padding: 8px calc((100% - var(--cw)) / 2) 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.deck::-webkit-scrollbar { display: none; }
+.deck.drag { scroll-snap-type: none; cursor: grabbing; }
+.plate { position: relative; flex: 0 0 var(--cw); min-width: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 32px; background: #DDD; box-shadow: 0 30px 46px -28px var(--shade); scroll-snap-align: center; scroll-snap-stop: always; transform: scale(.92); opacity: .55; transition: transform .22s var(--ease), opacity .22s; cursor: pointer; }
+.plate.on { transform: none; opacity: 1; }
+.plate.nudge { animation: nudge-in .7s var(--ease); }
+@keyframes nudge-in { 40% { transform: scale(.94) translateX(-14px); } }
+.shot { position: relative; display: block; width: 100%; flex: 1 1 auto; min-height: 140px; overflow: hidden; cursor: pointer; background: #EEE; }
+.shot::before { content: ""; position: absolute; inset: 55% 0 0; z-index: 1; background: linear-gradient(180deg, transparent, rgba(10, 8, 6, .62)); pointer-events: none; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+@supports (corner-shape: squircle) { .plate { corner-shape: squircle; border-radius: 52px; } }
+.badges { display: none; }
+.words { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 20px 22px; text-align: center; color: #fff; pointer-events: none; }
+.name { font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
+.words .price, .words .desc, .words .say { display: none; }
+.plate.added::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--blue); pointer-events: none; }
+.plate .tick { position: absolute; z-index: 4; right: 16px; top: 16px; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; display: none; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #fff; }
+.plate.added .tick { display: flex; animation: pop .3s var(--pop); }
+.told .bot svg { width: 100%; height: 100%; }
+.turn { position: absolute; top: 44%; z-index: 4; width: 36px; height: 36px; border-radius: 50%; background: var(--glass-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 0 0 1px var(--glass-line); display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s; }
+@media (hover: hover) and (pointer: fine) { .turn { display: flex; } .phone:hover .turn:not(:disabled) { opacity: 1; } .deck { cursor: grab; } }
+
+/* ---------- what goes with it: two tiles, always in view ---------- */
+.live { position: relative; z-index: 6; flex: none; padding: 0 max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px)); }
+.set { display: none !important; }
+.sugs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 76px; }
+.sug { position: relative; min-width: 0; height: 76px; padding: 8px 10px 8px 8px; border-radius: 22px; display: flex; align-items: center; gap: 10px; text-align: left; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px var(--glass-line), 0 16px 28px -22px var(--shade); animation: rise .25s var(--ease) backwards; transition: transform .12s; }
+.sug:nth-child(2) { animation-delay: .05s; }
+.sug:only-child { grid-column: 1 / -1; }
+.sug:active { transform: scale(.97); }
+.sug .stack { position: relative; display: flex; flex: none; }
+.sug .thumb { width: 54px; border-radius: 16px; }
+.sug .stack .thumb + .thumb { position: absolute; left: 10px; top: 10px; box-shadow: 0 0 0 2px #fff; }
+.sug .stack.many .thumb { width: 44px; } .sug .stack.many { width: 58px; height: 54px; }
+.sug .tx { min-width: 0; flex: 1 1 auto; }
+.sug b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.2; font-weight: 800; }
+.sug .pr { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sug .pr s { margin-left: 4px; font-size: 11.5px; }
+.sug .save { position: absolute; right: 8px; top: -8px; padding: 3px 8px; border-radius: 10px; background: var(--red); color: #fff; font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 4px 10px -4px rgba(194, 59, 46, .6); }
+.sug .save.hint { background: var(--blue); box-shadow: 0 4px 10px -4px rgba(42, 79, 184, .6); }
+.sug.done { opacity: .5; pointer-events: none; }
+
+/* ---------- the moment after a choice: what it unlocks ---------- */
+.reveal { position: absolute; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(247, 245, 241, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: fade .2s; }
+@keyframes fade { from { opacity: 0; } }
+.rv-card { position: relative; width: min(100%, 320px); padding: 22px 18px 10px; border-radius: 34px; text-align: center; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 0 0 1px #fff, 0 40px 70px -30px rgba(40, 30, 20, .5); animation: flip .55s var(--pop); transform-origin: 50% 60%; }
+@keyframes flip { from { transform: perspective(900px) rotateY(80deg) scale(.86); opacity: 0; } 60% { opacity: 1; } }
+.rv-k { font-size: 13px; font-weight: 800; color: var(--blue); }
+.rv-shot { width: 150px; height: 150px; margin: 14px auto 12px; }
+.rv-shot .thumb { width: 100%; border-radius: 40px; box-shadow: 0 18px 30px -18px var(--shade); }
+.rv-name { font-size: 22px; line-height: 1.15; font-weight: 800; }
+.rv-price { margin-top: 8px; display: flex; align-items: baseline; justify-content: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.rv-price b { font-size: 26px; font-weight: 800; color: var(--red); }
+.rv-price s { font-size: 15px; }
+.rv-why { margin-top: 6px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); font-weight: 600; }
+.rv-card .big { margin-top: 16px; justify-content: center; gap: 8px; }
+.rv-card { z-index: 1; }
+.confetti { position: absolute; z-index: 0; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.confetti i { position: absolute; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); background: var(--c); border: 2px solid var(--ink); animation: burst .95s cubic-bezier(.15, .7, .3, 1) forwards; }
+@keyframes burst { from { transform: translate(0, 0) rotate(0); opacity: 1; } 75% { opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+
+/* ---------- one action ---------- */
+.bar { flex: none; display: flex; gap: 10px; margin: 12px max(14px, env(safe-area-inset-right, 0px)) 14px max(14px, env(safe-area-inset-left, 0px)); }
+.tbl, .cta { position: relative; height: 56px; min-width: 0; border-radius: 28px; display: flex; align-items: center; font-weight: 800; transition: flex-grow .3s var(--ease), background-color .2s, color .2s, transform .12s; }
+.tbl:active, .cta:active { transform: scale(.97); }
+.tbl { flex: 0 0 56px; justify-content: center; gap: 10px; padding: 0; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 0 0 1px var(--glass-line), 0 12px 24px -18px var(--shade); font-size: 15px; }
+.tbl .stack { position: relative; display: flex; flex: none; }
+.tbl .thumb { width: 40px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+.tbl .thumb + .thumb { margin-left: -16px; }
+.tbl .thumb.new { animation: pop .3s var(--pop) backwards; }
+.tbl .n { position: absolute; right: -7px; top: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--red); color: #fff; font-style: normal; font-size: 11.5px; line-height: 20px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.tbl .none { display: flex; color: var(--ink); }
+.tbl .lbl { display: none; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.tbl .lbl small { display: block; font-size: 11.5px; font-weight: 600; opacity: .8; }
+.tbl.hit { animation: hit .3s var(--pop); }
+@keyframes hit { 40% { transform: scale(1.08); } }
+.cta { flex: 1 1 0; justify-content: space-between; gap: 8px; padding: 0 22px; background: var(--ink); color: #fff; font-size: 16px; white-space: nowrap; box-shadow: 0 14px 26px -16px rgba(17, 17, 17, .6); }
+.cta .amt { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+.cta .amt s { font-size: 12px; opacity: .6; }
+.cta.quiet { background: var(--glass); color: var(--ink); box-shadow: inset 0 0 0 1px var(--glass-line); }
+.bar.commit .tbl { flex: 1.5 1 0; justify-content: flex-start; padding: 0 18px 0 8px; background: var(--blue); color: #fff; box-shadow: 0 14px 26px -16px rgba(42, 79, 184, .8); }
+.bar.commit .tbl .lbl { display: block; }
+.bar.commit .tbl .thumb { box-shadow: 0 0 0 2px var(--blue); }
+.bar.commit .cta { flex: 1 1 0; min-width: fit-content; background: var(--glass); color: var(--ink); box-shadow: inset 0 0 0 1px var(--glass-line); }
+.phone[data-sent] .tbl { flex: 0 1 auto; padding: 0 18px; }
+.phone[data-sent] .tbl .lbl { display: block; }
+.pointed { position: relative; }
+.pointed::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: 0 0 0 2px #fff; pointer-events: none; animation: ripple 1s var(--ease) 2; }
+.fly { position: absolute; z-index: 40; pointer-events: none; transition: transform .4s var(--ease), opacity .2s .25s; }
+.thumb { position: relative; display: block; flex: none; width: 56px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #eee; }
+.thumb img { position: absolute; max-width: none; pointer-events: none; }
+
+/* ---------- sheets ---------- */
+.scrim { position: absolute; inset: 0; z-index: 20; background: rgba(10, 8, 6, .35); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.phone[data-sheet] .scrim { opacity: 1; pointer-events: auto; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; max-height: calc(100% - 56px); display: flex; flex-direction: column; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-radius: 30px 30px 0 0; box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .4); transform: translateY(104%); visibility: hidden; transition: transform .28s var(--ease), visibility 0s .28s; }
+.phone[data-sheet=detail] #sheetDetail, .phone[data-sheet=menu] #sheetMenu, .phone[data-sheet=table] #sheetTable { transform: none; visibility: visible; transition: transform .28s var(--ease), visibility 0s; }
+.sheet-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 14px 4px 20px; }
+.sheet-top h2 { font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; min-width: 0; }
+.x { position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; background: rgba(21, 22, 26, .07); display: flex; align-items: center; justify-content: center; }
+.x::after { content: ""; position: absolute; inset: -5px; }
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 20px 18px; scrollbar-width: none; }
+.sheet-body::-webkit-scrollbar { display: none; }
+.sheet-foot { flex: none; padding: 8px 14px 14px; }
+.big { width: 100%; height: 56px; border-radius: 20px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-size: 16px; font-weight: 800; transition: transform .12s, background-color .2s; position: relative; overflow: hidden; }
+.big:active { transform: scale(.98); }
+.big .amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+.big .amt s { font-size: 13px; margin-right: 7px; }
+.big:disabled { background: rgba(21, 22, 26, .1); color: var(--ink-3); cursor: default; }
+.big .fill { position: absolute; inset: 0; background: var(--blue); transform-origin: 0 50%; transform: scaleX(0); }
+.big.count .fill { transform: scaleX(1); transition: transform 4s linear; }
+.big > span { position: relative; }
+.big.offer { background: var(--blue); }
+.big.breathe { animation: breathe 2s ease-in-out infinite; }
+@keyframes breathe { 50% { box-shadow: 0 0 0 6px var(--blue-soft); } }
+.d-lead { font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
+.d-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; }
+.d-facts li { display: flex; flex-direction: column; gap: 1px; padding: 10px; border-radius: 14px; background: rgba(21, 22, 26, .05); }
+.d-facts b { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.d-facts span { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.d-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.d-tags li { height: 28px; padding: 0 11px; border-radius: 14px; background: var(--blue-soft); color: var(--blue); font-size: 13px; font-weight: 700; display: flex; align-items: center; }
+.with { margin-top: 16px; padding: 10px; border-radius: 18px; background: rgba(21, 22, 26, .04); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+.with .thumb { width: 54px; }
+.with h3 { font-size: 15.5px; font-weight: 800; }
+.with p { margin-top: 2px; font-size: 13px; line-height: 1.3; color: var(--blue); font-weight: 600; }
+.mini { position: relative; height: 38px; padding: 0 13px; border-radius: 13px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 800; white-space: nowrap; display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; transition: transform .12s; }
+.mini::after { content: ""; position: absolute; inset: -4px; }
+.mini:active { transform: scale(.95); }
+.mini:disabled { background: rgba(21, 22, 26, .08); color: var(--ink-2); }
+.for-you { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 6px; }
+.fy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.fy .thumb { width: 100%; border-radius: 18px; }
+.fy b { font-size: 13.5px; line-height: 1.2; font-weight: 800; }
+.fy span:last-child { font-size: 12px; line-height: 1.25; color: var(--blue); font-weight: 600; }
+.sec { margin-top: 18px; }
+.sec h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+.row { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding: 7px 0; }
+.row .thumb { width: 48px; border-radius: 14px; }
+.row b { display: block; font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row small { display: block; font-size: 12.5px; line-height: 1.3; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .p { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row[aria-current=true] b { color: var(--blue); }
+.row .on-t { color: var(--blue); font-weight: 800; }
+.bench-link { margin-top: 24px; height: 40px; padding: 0 16px; border-radius: 14px; background: rgba(21, 22, 26, .06); font-size: 13.5px; font-weight: 700; display: none; align-items: center; }
+
+/* the order, seen from above */
+.map { position: relative; margin: 4px -6px 0; border-radius: 24px; background: #F3F0E9; overflow: hidden; }
+.seat { position: absolute; display: flex; align-items: center; gap: 6px; transform: translate(-50%, -50%); font-size: 12.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.seat .face { margin: 0; width: 26px; height: 26px; font-size: 12px; }
+.seat.done .face { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--blue); }
+.seat.col { flex-direction: column; gap: 3px; }
+.tray { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 22px; background: rgba(255, 255, 255, .65); }
+.dish { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%; transition: left .3s var(--ease), top .3s var(--ease), width .3s, height .3s, margin .3s; }
+.dish .thumb { width: 100%; border-radius: 50%; box-shadow: 0 6px 12px -6px var(--shade), 0 0 0 2.5px #fff; }
+.dish.in { animation: land .35s var(--pop) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+.dish.ghost { cursor: pointer; }
+.dish.ghost .thumb { opacity: .55; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--blue); }
+.dish.ghost::after { content: "+"; position: absolute; right: -4px; top: -4px; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 14px; line-height: 17px; font-weight: 800; text-align: center; }
+@keyframes land { from { transform: translateY(-16px) scale(1.25); opacity: 0; } }
+.told { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 10px; align-items: start; margin-top: 14px; padding: 12px; border-radius: 16px; background: var(--blue-soft); color: var(--blue); font-size: 14px; line-height: 1.4; font-weight: 700; }
+.told .bot { width: 26px; height: 26px; }
+.who { display: flex; align-items: center; gap: 8px; margin: 16px 0 2px; font-size: 14px; font-weight: 800; }
+.who .face { margin: 0; }
+.who span:last-child { margin-left: auto; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.row .rm, .row .sw { position: relative; width: 30px; height: 30px; border-radius: 50%; background: rgba(21, 22, 26, .07); display: flex; align-items: center; justify-content: center; }
+.row .rm::after, .row .sw::after { content: ""; position: absolute; inset: -7px -3px; }
+.row .end { display: flex; align-items: center; gap: 8px; }
+.row .seatof { position: relative; display: block; margin-top: 1px; font-size: 12.5px; font-weight: 700; color: var(--blue); }
+.row .seatof::after { content: ""; position: absolute; inset: -8px -10px; }
+.row.sug small { color: var(--ink-2); white-space: normal; }
+.row.sug .mini { height: 34px; padding: 0 11px; background: var(--blue); }
+.empty { padding: 22px 0 8px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+.sum { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; row-gap: 5px; font-size: 14px; color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sum .t { font-size: 18px; font-weight: 800; color: var(--ink); padding-top: 4px; }
+.sum .less { color: var(--red); }
+.by { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+.undo { margin: 8px auto 0; display: block; height: 36px; padding: 0 16px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.pace { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 8px 8px 8px 12px; border-radius: 16px; background: rgba(21, 22, 26, .04); font-size: 14px; font-weight: 800; }
+.pace .seg button { background: #fff; }
+.pace .seg button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.meal { margin-top: 14px; display: grid; gap: 4px; }
+.stop { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: center; min-height: 56px; padding: 4px 0; border-top: 1px solid var(--line); }
+.stop > b { position: relative; padding-left: 16px; font-size: 13.5px; font-weight: 800; color: var(--ink-2); }
+.stop > b::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.stop.now > b { color: var(--ink); } .stop.now > b::before { background: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+.stop.past { opacity: .5; }
+.stop .plates { display: flex; flex-wrap: wrap; gap: 8px; }
+.meal .dish { position: relative; left: auto; top: auto; margin: 0; --s: 42px; }
+
+/* welcome: a frosted card over the room */
+.welcome { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 30; padding: 22px 20px 14px; border-radius: 32px; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: 0 -10px 50px -20px rgba(0, 0, 0, .5); transform: translateY(112%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; }
+.phone.greeting .welcome { transform: none; visibility: visible; transition: transform .32s var(--ease) .1s, visibility 0s; }
+.big-logo { width: 46px; height: 46px; border-radius: 13px; background: #F3F0E9; margin-bottom: 14px; }
+.welcome h1 { font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.welcome > p { margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--ink-2); font-weight: 500; }
+.ask { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.ask button { height: 76px; border-radius: 20px; background: rgba(21, 22, 26, .06); font-size: 13px; font-weight: 700; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .12s, background-color .15s; }
+.ask button b { font-size: 26px; line-height: 1; font-weight: 800; color: var(--ink); }
+.ask button:active { transform: scale(.96); background: var(--blue); color: #fff; }
+.ask button:active b { color: #fff; }
+.welcome footer { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; }
+.skip { position: relative; height: 36px; padding: 0 6px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.skip::after { content: ""; position: absolute; inset: -5px -8px; }
+.touch { position: absolute; z-index: 70; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(255, 255, 255, .4); box-shadow: 0 0 0 1.5px #fff; pointer-events: none; animation: touch .5s var(--ease) forwards; }
+@keyframes touch { from { transform: scale(.4); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1.1); opacity: 0; } }
+
+/* ---------- the test bench (outside the product) ---------- */
+.bench { flex: none; width: 330px; max-height: min(844px, 100%); overflow-y: auto; scrollbar-width: none; font-size: 13.5px; line-height: 1.4; color: var(--ink); }
+.bench::-webkit-scrollbar { display: none; }
+.bench header h1 { font-size: 24px; line-height: 1.1; font-weight: 800; }
+.bench header p { margin-top: 8px; opacity: .7; max-width: 36ch; }
+.bench section { margin-top: 20px; }
+.bench h2 { font-size: 13px; font-weight: 700; opacity: .7; margin-bottom: 8px; }
+.seg { display: flex; flex-wrap: wrap; gap: 5px; }
+.seg button { position: relative; height: 34px; padding: 0 13px; border-radius: 12px; background: rgba(255, 255, 255, .7); font-size: 13px; font-weight: 700; transition: background-color .15s, color .15s, transform .1s; }
+.seg button::after { content: ""; position: absolute; inset: -5px -2px; }
+.seg button:active { transform: scale(.95); }
+.seg button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.seg button:disabled { opacity: .4; cursor: default; }
+.seg + .seg { margin-top: 6px; }
+.pic { display: grid; grid-template-columns: 92px minmax(0, 1fr); row-gap: 9px; align-items: center; }
+.pic dt { opacity: .7; } .pic dd { margin: 0; font-weight: 700; min-width: 0; }
+.steps { display: flex; gap: 3px; }
+.steps i { flex: 1; height: 5px; border-radius: 3px; background: rgba(17, 17, 17, .1); }
+.steps i.on { background: var(--blue); }
+.meter { position: relative; height: 5px; border-radius: 3px; background: rgba(17, 17, 17, .1); }
+.meter i { position: absolute; top: -3.5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--blue); transition: left .4s var(--ease), opacity .2s; }
+.meter.unknown i { opacity: 0; }
+.ends { display: flex; justify-content: space-between; margin-top: 5px; font-size: 11.5px; font-weight: 600; opacity: .7; }
+.log { display: flex; flex-direction: column; gap: 7px; }
+.log li { display: grid; grid-template-columns: 38px 52px minmax(0, 1fr); column-gap: 4px; font-size: 12.5px; line-height: 1.3; }
+.log time { opacity: .5; font-variant-numeric: tabular-nums; } .log em { font-style: normal; opacity: .7; }
+.log li.says span { color: var(--blue); font-weight: 600; }
+.note { margin-top: 20px; font-size: 12px; opacity: .6; max-width: 38ch; }
+.bench-x { display: none; }
+
+@media (max-width: 800px) {
+  .stage { gap: 0; }
+  .grab { display: flex; }
+  .bench-link { display: inline-flex; }
+  .bench { position: fixed; inset: 0; z-index: 80; width: auto; max-height: none; background: var(--room); transform: translateY(-104%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; padding-top: calc(22px + env(safe-area-inset-top, 0px)); padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+  .bench.open { transform: none; visibility: visible; transition: transform .3s var(--ease), visibility 0s; }
+  .bench-x { display: flex; position: absolute; right: 16px; top: calc(16px + env(safe-area-inset-top, 0px)); background: rgba(17, 17, 17, .07); color: var(--ink); }
+}
+@media (max-width: 480px) { body { background: var(--room); } .stage { padding: 0; align-items: stretch; } .phone { width: 100%; height: 100%; border-radius: 0; box-shadow: none; } }
+@media (max-height: 700px) { .head { padding-top: 8px; padding-bottom: 2px; } .brand .logo { width: 24px; height: 24px; } .name { font-size: 22px; } .words { padding: 0 16px 16px; } .sug { height: 64px; } .sug .thumb { width: 46px; } .sugs { min-height: 64px; } .tbl, .cta { height: 50px; } .tbl { flex-basis: 50px; } .bar { margin: 10px 14px 10px; } .rv-shot { width: 110px; height: 110px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01s !important; } }
+/* embedded in the Bestshot site: the phone fills the frame, the test bench stays out of view */
+html.embed, html.embed body { background: #F7F5F1; }
+html.embed .stage { padding: 0; gap: 0; align-items: stretch; }
+html.embed .phone { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+html.embed .bench, html.embed .grab, html.embed .bench-link { display: none !important; }
+</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-sen" viewBox="0 0 1000 1000"><g transform="translate(0 880) scale(1 -1)"><path fill="currentColor" d="M47 287 56 258H282C240 142 151 31 30 -36L38 -49C210 11 325 119 385 248C407 250 416 252 423 261L334 337L281 287ZM448 850 424 723H287L185 765V352H200C239 352 281 373 281 382V402H451V39C451 26 446 20 428 20C405 20 296 27 296 27V13C348 6 373 -4 388 -19C403 -32 409 -55 411 -83C527 -74 544 -29 544 36V353C610 139 734 32 891 -45C903 0 929 34 967 43L969 54C877 78 777 117 694 181C775 216 856 261 909 297C932 292 941 296 948 305L840 378C805 328 736 255 672 200C617 248 572 308 544 385V402H715V359H731C764 359 811 380 812 388V677C832 681 846 690 853 697L753 775L705 723H468C496 746 533 778 556 799C578 800 592 808 596 824ZM281 431V548H715V431ZM281 576V694H715V576Z"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4.5 9.6a7.6 7.6 0 0 1 13.4-3.3M19.6 3.9v3.7h-3.7M19.5 14.4a7.6 7.6 0 0 1-13.4 3.3M4.4 20.1v-3.7h3.7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.2a1.6 1.6 0 0 1-1.6 1.5H8.1a1.6 1.6 0 0 1-1.6-1.5zM9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-bs" viewBox="0 0 36 36"><path d="M10.3463 6.84H19.4363C20.0853 6.84 20.728 6.96784 21.3277 7.21623C21.9273 7.46461 22.4722 7.82867 22.9311 8.28762C23.3901 8.74658 23.7541 9.29144 24.0025 9.89109C24.2509 10.4907 24.3788 11.1334 24.3788 11.7825V12.9788C24.3788 13.6278 24.2509 14.2705 24.0025 14.8702C23.7541 15.4698 23.3901 16.0147 22.9311 16.4736C22.4722 16.9326 21.9273 17.2966 21.3277 17.545C20.728 17.7934 20.0853 17.9213 19.4363 17.9213H10.3463V6.84ZM10.3463 16.725H20.0737C21.6797 16.726 23.2195 17.3644 24.3551 18.4999C25.4906 19.6355 26.129 21.1753 26.13 22.7813V23.1C26.13 24.7066 25.4921 26.2474 24.3564 27.3837C23.2207 28.5201 21.6803 29.159 20.0737 29.16H10.3463V16.725Z" fill="#111111"/><path d="M11.5425 8.03625H17.6813V16.725H11.5425V8.03625Z" fill="#F3F0E9"/><path d="M18.8775 8.03625H19.4363C20.4298 8.03625 21.3827 8.43094 22.0852 9.1335C22.7878 9.83606 23.1825 10.7889 23.1825 11.7825V12.9788C23.1825 13.4707 23.0856 13.9579 22.8973 14.4124C22.7091 14.8669 22.4331 15.2799 22.0852 15.6277C21.7374 15.9756 21.3244 16.2516 20.8699 16.4398C20.4154 16.6281 19.9282 16.725 19.4363 16.725H18.8775V8.03625Z" fill="#2A4FB8"/><path d="M11.5425 17.9212H17.6813V23.1037H11.5425V17.9212Z" fill="#F3F0E9"/><path d="M11.5425 24.2962H17.6813V27.9637H11.5425V24.2962Z" fill="#D9A43A"/><path d="M18.8775 17.9212H20.0738C21.3624 17.9222 22.598 18.4346 23.5092 19.3458C24.4204 20.257 24.9328 21.4926 24.9337 22.7812V23.1C24.9338 24.3893 24.4218 25.6258 23.5105 26.5379C22.5992 27.4499 21.363 27.9628 20.0738 27.9637H18.8775V17.9212Z" fill="#C23B2E"/></symbol>
+</defs></svg>
+
+<main class="stage">
+  <section class="phone greeting" id="phone" data-part="dinner" aria-label="Sen Izakaya menu">
+    <div class="bg" id="bg" aria-hidden="true"><i></i></div>
+    <header class="head">
+      <button class="round" id="menuBtn" aria-label="Full menu"><svg width="20" height="20" aria-hidden="true"><use href="#i-list"/></svg></button>
+      <div class="brand"><svg class="logo" aria-hidden="true"><use href="#i-bs"/></svg><b>Sen Izakaya</b></div>
+      <button class="round crew" id="crewBtn"></button>
+      <button class="grab" id="benchBtn" aria-label="Test controls"><i></i></button>
+    </header>
+    <div class="deck" id="deck" tabindex="0" role="group" aria-label="Dishes. Swipe, or use the left and right arrow keys."></div>
+    <button class="turn" id="prev" style="left:6px" aria-label="Previous dish"><svg width="18" height="18" aria-hidden="true"><use href="#i-l"/></svg></button>
+    <button class="turn" id="next" style="right:6px" aria-label="Next dish"><svg width="18" height="18" aria-hidden="true"><use href="#i-r"/></svg></button>
+    <div class="live"><button class="set" id="set" hidden></button><div class="sugs" id="sugs" aria-label="Goes with it"></div></div>
+    <div class="reveal" id="reveal" hidden>
+      <div class="rv-card" role="dialog" aria-label="Unlocked">
+        <p class="rv-k" id="rvK"></p>
+        <div class="rv-shot" id="rvShot"></div>
+        <h3 class="rv-name" id="rvName"></h3>
+        <p class="rv-price" id="rvPrice"></p>
+        <p class="rv-why" id="rvWhy"></p>
+        <button class="big offer" id="rvAdd"></button>
+        <button class="undo" id="rvNo">Not now</button>
+      </div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+    </div>
+    <div class="bar" id="bar">
+      <button class="tbl" id="tableBtn"></button>
+      <button class="cta" id="cta"></button>
+    </div>
+    <div class="scrim" id="scrim"></div>
+
+    <section class="sheet" id="sheetDetail" role="dialog" aria-label="About this dish">
+      <div class="sheet-top"><h2 id="detailName"></h2><button class="x" data-close aria-label="Close"><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="sheet-body" id="detailBody"></div>
+      <div class="sheet-foot"><button class="big" id="detailAdd"></button></div>
+    </section>
+
+    <section class="sheet" id="sheetMenu" role="dialog" aria-label="The whole menu">
+      <div class="sheet-top"><h2>Full menu</h2><button class="x" data-close aria-label="Close"><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="sheet-body" id="menuBody"></div>
+    </section>
+
+    <section class="sheet" id="sheetTable" role="dialog" aria-label="Your table">
+      <div class="sheet-top"><h2 id="tableTitle">Your order</h2><button class="x" data-close aria-label="Close"><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="sheet-body" id="tableBody"></div>
+      <div class="sheet-foot" id="tableFoot"></div>
+    </section>
+
+    <section class="welcome" id="welcome" role="dialog" aria-label="Welcome">
+      <svg class="logo big-logo" id="botHi" aria-hidden="true"><use href="#i-bs"/></svg>
+      <h1 id="hello">Good evening</h1>
+      <p>Welcome to Sen Izakaya, table 12. How many guests are at the table?</p>
+      <div class="ask" id="ask"><button data-party="1"><b>1</b>Just me</button><button data-party="2"><b>2</b>Guests</button><button data-party="4"><b>4</b>Guests</button></div>
+      <footer><span class="by">Menu by Bestshot</span><button class="skip" id="skip">Skip</button></footer>
+    </section>
+  </section>
+
+  <aside class="bench" id="bench" aria-label="Test bench">
+    <button class="x bench-x" id="benchX" aria-label="Close test controls"><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <header>
+      <h1>Behind the menu</h1>
+      <p>A test bench, not part of the product. Change the hour or the table, or let a sample guest play, and watch the same menu behave differently.</p>
+    </header>
+    <section><h2>Hour</h2><div class="seg" id="segPart"><button data-part="lunch">Lunch 12:30</button><button data-part="dinner">Dinner 19:40</button><button data-part="late">Late 22:20</button></div></section>
+    <section><h2>Table</h2><div class="seg" id="segParty"><button data-party="1">Alone</button><button data-party="2">Two</button><button data-party="4">Four</button></div></section>
+    <section><h2>Let a sample guest play</h2><div class="seg" id="segAuto"><button data-auto="set">Takes the suggestion</button><button data-auto="hesitant">Hesitant</button><button data-auto="browsing">Just looking</button></div>
+      <div class="seg"><button id="restart">Start over</button><button id="later" disabled>25 minutes later</button></div></section>
+    <section><h2>What the menu believes about this guest</h2><dl class="pic" id="pic"></dl></section>
+    <section><h2>What it did, and why</h2><ol class="log" id="log"></ol></section>
+    <p class="note">Sample data. In production the engine runs on the server; the phone only senses and draws.</p>
+  </aside>
+</main>
+<p class="sr" id="live2" aria-live="polite"></p>
+<script>
+/* The visit engine. No DOM in here: events go in, decisions come out.
+   In production this half runs on the server; the page only senses and draws. */
+(function (root) {
+'use strict';
+
+/* ---------- the menu (Sen Izakaya) ---------- */
+const SECTIONS = [
+  { id: 'appetizer', name: 'small plates' }, { id: 'sushi', name: 'sushi bar' }, { id: 'main', name: 'mains' },
+  { id: 'soup', name: 'soup' }, { id: 'dessert', name: 'dessert' }, { id: 'drink', name: 'drinks' }
+];
+// por: how it comes. serves: how many one plate is enough for. fx, fy, fz: where the plate sits in the photo.
+const DISHES = [
+  { id: 1, cat: 'sushi', name: 'Panorama Roll', short: 'panorama roll', desc: 'Shrimp tempura, crab, seared tuna, caviar', por: 'Eight pieces', serves: 4, price: 32000, kcal: 380, pr: 24, cb: 42, ft: 14, tags: ['signature', 'chef'], fl: ['raw', 'rich'], fx: 50, fy: 55, fz: 1.2 },
+  { id: 2, cat: 'sushi', name: 'Salmon Nigiri', short: 'nigiri', desc: 'Fresh Atlantic salmon, seasoned rice', por: 'Two pieces', serves: 1, price: 12000, kcal: 210, pr: 16, cb: 28, ft: 6, tags: [], fl: ['raw', 'light'], fx: 50, fy: 54, fz: 1.3 },
+  { id: 3, cat: 'sushi', name: 'Spicy Tuna Roll', short: 'spicy tuna roll', desc: 'Seared tuna, spicy mayo, tempura flakes', por: 'Eight pieces', serves: 4, price: 18000, kcal: 320, pr: 20, cb: 38, ft: 12, tags: ['popular'], fl: ['raw', 'spicy'], fx: 50, fy: 55, fz: 1.25 },
+  { id: 4, cat: 'sushi', name: 'Dragon Roll', short: 'dragon roll', desc: 'Eel, avocado, cucumber, eel sauce', por: 'Eight pieces', serves: 4, price: 28000, kcal: 410, pr: 18, cb: 48, ft: 16, tags: ['signature'], fl: ['rich'], fx: 52, fy: 52, fz: 1.25 },
+  { id: 5, cat: 'sushi', name: 'Ebi Tempura Roll', short: 'tempura roll', desc: 'Crispy shrimp tempura, avocado, tobiko', por: 'Six pieces', serves: 3, price: 22000, kcal: 350, pr: 14, cb: 44, ft: 14, tags: [], fl: ['fried', 'raw'], fx: 50, fy: 54, fz: 1.3 },
+  { id: 10, cat: 'appetizer', name: 'Edamame', short: 'edamame', desc: 'Steamed soybeans, sea salt', por: 'One bowl', serves: 3, price: 8000, kcal: 120, pr: 12, cb: 8, ft: 5, tags: [], fl: ['light', 'veg'], fx: 50, fy: 52, fz: 1.4 },
+  { id: 11, cat: 'appetizer', name: 'Gyoza', short: 'gyoza', desc: 'Pan-fried pork dumplings, ponzu dip', por: 'Five dumplings', serves: 2, price: 14000, kcal: 280, pr: 14, cb: 30, ft: 12, tags: ['popular'], fl: ['fried', 'warm'], fx: 49, fy: 56, fz: 1.3 },
+  { id: 12, cat: 'appetizer', name: 'Sen Homemade Chips', short: 'chips', desc: 'House-seasoned potato chips, truffle aioli', por: 'One bowl', serves: 3, price: 10000, kcal: 320, pr: 4, cb: 36, ft: 18, tags: ['signature'], fl: ['fried', 'veg'], fx: 44, fy: 54, fz: 1.3 },
+  { id: 13, cat: 'appetizer', name: 'Takoyaki', short: 'takoyaki', desc: 'Octopus balls, bonito flakes, okonomi sauce', por: 'Six pieces', serves: 2, price: 12000, kcal: 260, pr: 12, cb: 28, ft: 10, tags: [], fl: ['fried', 'warm'], fx: 50, fy: 55, fz: 1.3 },
+  { id: 20, cat: 'main', name: 'Wagyu Tenderloin', short: 'wagyu', desc: 'A5 wagyu, truffle mashed potato, red wine jus', por: '', serves: 1, price: 68000, kcal: 620, pr: 42, cb: 22, ft: 38, tags: ['signature', 'chef'], fl: ['grilled', 'rich'], fx: 52, fy: 53, fz: 1.2 },
+  { id: 21, cat: 'main', name: 'Duck Breast', short: 'duck', desc: 'Orange miso glaze, sweet potato purée', por: '', serves: 1, price: 42000, kcal: 480, pr: 34, cb: 28, ft: 24, tags: ['signature'], fl: ['grilled', 'rich'], fx: 50, fy: 53, fz: 1.2 },
+  { id: 22, cat: 'main', name: 'Miso Risotto', short: 'risotto', desc: 'Creamy risotto, grilled mackerel, miso broth', por: '', serves: 1, price: 28000, kcal: 520, pr: 26, cb: 58, ft: 18, tags: ['popular'], fl: ['rich', 'warm'], fx: 53, fy: 53, fz: 1.2 },
+  { id: 23, cat: 'main', name: 'Yakitori Platter', short: 'yakitori', desc: 'Grilled chicken skewers, tare and shio', por: 'Five skewers', serves: 2, price: 24000, kcal: 380, pr: 32, cb: 12, ft: 22, tags: [], fl: ['grilled'], fx: 53, fy: 55, fz: 1.2 },
+  { id: 30, cat: 'soup', name: 'Miso Soup', short: 'miso soup', desc: 'Tofu, wakame, scallion', por: '', serves: 1, price: 6000, kcal: 60, pr: 4, cb: 6, ft: 2, tags: [], fl: ['light', 'warm', 'veg'], fx: 56, fy: 56, fz: 1.35 },
+  { id: 31, cat: 'soup', name: 'Tonkotsu Ramen', short: 'ramen', desc: 'Pork bone broth, chashu, soft egg, noodles', por: '', serves: 1, price: 22000, kcal: 680, pr: 36, cb: 62, ft: 28, tags: ['popular'], fl: ['rich', 'warm'], fx: 58, fy: 57, fz: 1.3 },
+  { id: 40, cat: 'dessert', name: 'Matcha Tiramisu', short: 'tiramisu', desc: 'Green tea mascarpone, cocoa dust', por: '', serves: 1, price: 14000, kcal: 340, pr: 6, cb: 38, ft: 18, tags: ['signature'], fl: ['sweet', 'rich'], fx: 48, fy: 52, fz: 1.35 },
+  { id: 41, cat: 'dessert', name: 'Mochi Ice Cream', short: 'mochi', desc: 'Strawberry, mango and matcha', por: 'Three pieces', serves: 2, price: 12000, kcal: 240, pr: 4, cb: 32, ft: 10, tags: [], fl: ['sweet', 'light'], fx: 55, fy: 54, fz: 1.3 },
+  { id: 50, cat: 'drink', name: 'House Sake', short: 'sake', desc: 'Junmai, served warm or cold', por: '', serves: 1, price: 18000, kcal: 120, pr: 0, cb: 5, ft: 0, tags: ['signature'], fl: ['classic'], fx: 44, fy: 62, fz: 1.45 },
+  { id: 51, cat: 'drink', name: 'Saketine Cocktail', short: 'saketine', desc: 'Sake, gin, cucumber, fresh mint', por: '', serves: 1, price: 16000, kcal: 150, pr: 0, cb: 8, ft: 0, tags: ['signature'], fl: ['fresh'], fx: 40, fy: 46, fz: 1.45 },
+  { id: 52, cat: 'drink', name: 'Highball', short: 'highball', desc: 'Japanese whisky, sparkling water', por: '', serves: 1, price: 14000, kcal: 100, pr: 0, cb: 2, ft: 0, tags: [], fl: ['fresh'], fx: 50, fy: 50, fz: 1.3 },
+  { id: 53, cat: 'drink', name: 'Asahi Draft', short: 'asahi', desc: 'Japanese premium lager, 500 ml', por: '', serves: 1, price: 12000, kcal: 200, pr: 2, cb: 14, ft: 0, tags: [], fl: ['classic'], fx: 50, fy: 50, fz: 1.3 }
+];
+const ROLE = { sushi: 'main', appetizer: 'starter', main: 'main', soup: 'starter', dessert: 'dessert', drink: 'drink' };
+const D = {};
+DISHES.forEach(d => {
+  d.role = d.id === 31 ? 'main' : ROLE[d.cat];
+  d.share = (d.cat === 'sushi' && d.id !== 2) || d.cat === 'appetizer' || d.id === 23;
+  d.w = Math.max(0, Math.min(1, (d.kcal - 60) / 620));            // light 0 … hearty 1
+  D[d.id] = d;
+});
+['starter', 'main', 'dessert', 'drink'].forEach(r => {                // where a price sits inside its course, 0 … 1
+  const g = DISHES.filter(d => d.role === r), lo = Math.min(...g.map(d => d.price)), hi = Math.max(...g.map(d => d.price));
+  g.forEach(d => { d.rel = hi > lo ? (d.price - lo) / (hi - lo) : .5; });
+});
+
+/* ---------- sample signals (stand-ins for what the backend learns from real orders) ---------- */
+const POP = {   // how often a dish is ordered at this hour, 0 … 1
+  lunch:  { 1: .55, 2: .6, 3: .7, 4: .45, 5: .5, 10: .3, 11: .5, 12: .3, 13: .3, 20: .25, 21: .3, 22: .8, 23: .5, 30: .7, 31: .95, 40: .35, 41: .3, 50: .1, 51: .05, 52: .15, 53: .3 },
+  dinner: { 1: .9, 2: .6, 3: .75, 4: .7, 5: .6, 10: .7, 11: .85, 12: .55, 13: .6, 20: .95, 21: .8, 22: .65, 23: .7, 30: .4, 31: .55, 40: .75, 41: .5, 50: .85, 51: .6, 52: .6, 53: .65 },
+  late:   { 1: .5, 2: .4, 3: .5, 4: .4, 5: .45, 10: .85, 11: .8, 12: .8, 13: .75, 20: .3, 21: .2, 22: .2, 23: .85, 30: .3, 31: .7, 40: .3, 41: .35, 50: .8, 51: .75, 52: .95, 53: .9 }
+};
+const TABLES = { lunch: 16, dinner: 24, late: 14 };                    // tables served so far in this service
+const PAIR = {  // share of orders of A that also had B
+  20: { 50: .62, 40: .41, 10: .33, 52: .2 }, 21: { 51: .48, 50: .36, 41: .3, 11: .3 }, 22: { 30: .44, 50: .3, 53: .28 },
+  23: { 53: .6, 52: .5, 10: .4 }, 31: { 53: .55, 11: .5, 52: .3 }, 30: { 2: .4, 3: .35 },
+  1: { 50: .5, 51: .4, 10: .35, 40: .3 }, 2: { 30: .45, 50: .35, 3: .3 }, 3: { 53: .4, 52: .38, 30: .36, 11: .3 },
+  4: { 50: .42, 51: .36, 13: .25 }, 5: { 53: .42, 51: .3, 10: .3 },
+  10: { 53: .6, 52: .5, 23: .4 }, 11: { 53: .58, 31: .4, 52: .36 }, 12: { 52: .6, 53: .5, 23: .3 }, 13: { 53: .55, 52: .45 },
+  40: { 50: .3, 51: .25 }, 41: { 51: .2 },
+  50: { 10: .5, 1: .42, 20: .4, 23: .36 }, 51: { 12: .45, 10: .4, 4: .35 }, 52: { 12: .55, 23: .5, 10: .48, 13: .4 }, 53: { 11: .55, 10: .5, 23: .5, 13: .42 }
+};
+// the owner's sets (sample): ordered together these cost less, and the bigger the main, the bigger the saving
+const TOGETHER = { 20: { with: 50, off: 6000 }, 21: { with: 51, off: 4000 }, 1: { with: 50, off: 4000 }, 4: { with: 51, off: 4000 }, 22: { with: 30, off: 2000 }, 23: { with: 52, off: 3000 }, 31: { with: 11, off: 3000 } };
+const SLOT = ['first', 'with the mains', 'after the mains'];          // when a dish comes to the table
+const GATE = .4;                                                       // "most have it with" only above this
+const W = { pop: .9, need: 1.25, pair: 1.15, aff: .8, spend: .3, app: .3, share: .5 };
+const GUESTS = { you: { name: 'You', face: '🐰' }, g2: { name: 'Panda', face: '🐼' }, g3: { name: 'Fox', face: '🦊' }, g4: { name: 'Bear', face: '🐻' } };
+// a table of four: the others choose on their own phones. [seconds after sitting, who, dish]
+const COMPANY = {
+  dinner: [[9, 'g2', 31], [17, 'g4', 23], [24, 'g4', 53], [36, 'g3', 4], [52, 'g2', 53], [66, 'g3', 51]],
+  lunch: [[8, 'g2', 31], [16, 'g3', 22], [26, 'g4', 3]],
+  late: [[7, 'g2', 52], [13, 'g3', 53], [20, 'g4', 50], [40, 'g3', 13]]
+};
+
+const clamp = (v, a, b) => Math.max(a == null ? 0 : a, Math.min(b == null ? 1 : b, v));
+const WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const Cap = s => s[0].toUpperCase() + s.slice(1);
+const list = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1], list2 = list;
+const money = n => n.toLocaleString('en-US') + '₮';
+const join = b => b.length < 2 ? (b[0] || '') : b.length === 2 ? b[0] + (/ and /.test(b[0] + b[1]) ? ', and ' : ' and ') + b[1] : b.slice(0, -1).join(', ') + ', and ' + b[b.length - 1];
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const count = (part, id) => Math.round(POP[part][id] * TABLES[part] * .42);
+
+function create(ctx, opts) {
+  opts = opts || {};
+  const now = opts.now || (() => Date.now());
+  const rnd = mulberry32(opts.seed != null ? opts.seed : (Math.random() * 4294967296) >>> 0);
+  const noise = {}; DISHES.forEach(d => { noise[d.id] = (rnd() - .5) * .14; });   // each visit differs a little
+  const S = {
+    ctx: { part: (ctx && ctx.part) || 'dinner', party: (ctx && ctx.party) || 2, asked: !(ctx && ctx.unknown) },
+    stage: 'arrive', round: 1, t0: now(), cur: null,
+    seen: {}, trail: [], tray: [], sent: [], k: 0,
+    interest: {}, catInt: {}, appetite: .5, appN: 0, spend: .5, spendN: 0,
+    dwellAvg: null, views: 0, adds: 0, fast: 0, compares: 0, idles: 0, details: 0,
+    certainty: .5, drinksFirst: false, comparing: null,
+    offer: null, ignored: 0, quietFor: 0, accepted: 0, toldQuiet: false,
+    dismissed: {}, said: {}, lastFact: null, factN: {}, lastSettleView: -9, lastCompanionAt: -1e9, wasComplete: false, wasAll: false,
+    swap: {}, planAt: -1, log: [],
+    passed: {}, tries: {}, firstTry: {}, setSeen: {}, lastMain: 0, pin: null, phase: 'ordering', paced: false
+  };
+  const P = () => S.ctx.party, part = () => S.ctx.part;
+  const tonight = () => part() === 'lunch' ? 'today' : 'tonight';
+  const meal = () => S.round > 1 ? 'something to finish' : part() === 'lunch' ? 'lunch' : part() === 'late' ? 'a late table' : 'dinner';
+  const log = (ev, text) => { S.log.push({ t: now() - S.t0, ev, text }); if (S.log.length > 70) S.log.shift(); };
+  const seats = () => Object.keys(GUESTS).slice(0, P());
+  const own = () => P() === 2 ? ['you', 'g2'] : ['you'];               // the seats this phone orders for: two share one phone, four each have their own
+  const others = () => P() > 2 ? seats().slice(1) : [];
+  const here = x => x.who === 'mid' || own().includes(x.who);
+  const round = () => S.sent.filter(x => x.r === S.round).concat(S.tray);   // this round: already sent, plus what is waiting
+  const tonightAll = () => S.sent.concat(S.tray);
+  const onHere = id => round().some(x => x.id === id && here(x));
+  const inTray = id => S.tray.some(x => x.id === id && here(x));
+  const nameOf = w => w === 'you' ? 'you' : GUESTS[w].name;
+  const whose = id => { const x = tonightAll().find(x => x.id === id); return !x ? 'the' : x.who === 'you' ? 'your' : x.who === 'mid' ? 'the' : GUESTS[x.who].name + '’s'; };
+  const the = d => 'the ' + d.short;
+  const a = d => d.id === 53 ? 'an asahi' : d.id === 52 ? 'a highball' : d.id === 51 ? 'a saketine' : d.id === 50 ? 'sake' : d.id === 30 ? 'a miso soup' : the(d);
+  const LIKE = { fried: 'crisp', grilled: 'off the grill', raw: 'fresh', light: 'light', rich: 'rich', spicy: 'with some heat', sweet: 'sweet' };
+  function like(d) {               // "crisp, like your gyoza": only when the guest really chose something similar
+    const mine = round().filter(x => here(x) && x.id !== d.id && D[x.id].role !== 'drink').map(x => D[x.id]).reverse();
+    for (const m of mine) { const f = d.fl.find(f => LIKE[f] && m.fl.includes(f)); if (f) return `${LIKE[f]}, like ${whose(m.id)} ${m.short}`; }
+    return null;
+  }
+  const poss = x => !x.who || x.who === 'you' || x.who === 'mid' || own().includes(x.who) ? the(D[x.id]) : `${GUESTS[x.who].name}’s ${D[x.id].short}`;
+
+  /* ----- the picture of the guest ----- */
+  function mode() {
+    const avg = S.dwellAvg == null ? 2500 : S.dwellAvg;
+    if (S.fast >= 4 || (S.views >= 6 && S.adds === 0 && avg < 1900)) return 'browsing';
+    if (S.compares >= 1 || S.idles >= 2 || (avg > 6500 && S.adds === 0 && S.views >= 2)) return 'hesitant';
+    if (S.adds >= 1 && avg < 3400 && S.views <= S.adds * 3 + 2) return 'decisive';
+    return 'easy';
+  }
+  function pace() {       // the engine also owns the clock: how long a pause must be before it speaks
+    const m = mode();
+    return { mode: m, settle: m === 'decisive' ? 2000 : m === 'hesitant' ? 1200 : m === 'browsing' ? 2200 : 1500, idle1: m === 'hesitant' ? 5200 : 6400, idle2: m === 'hesitant' ? 10500 : 12500 };
+  }
+  function bump(d, v) { d.fl.forEach(f => { S.interest[f] = (S.interest[f] || 0) + v; }); S.catInt[d.cat] = (S.catInt[d.cat] || 0) + v; }
+  function learn(d, k) {  // appetite and spend drift toward what holds the guest's attention
+    const a = .15 + .35 * k;
+    if (d.role !== 'drink') { S.appetite = S.appN ? S.appetite * (1 - a) + d.w * a : d.w; S.appN++; }
+    S.spend = S.spendN ? S.spend * (1 - a) + d.rel * a : d.rel; S.spendN++;
+  }
+  function affinity(d) {
+    const max = Math.max(1, ...Object.values(S.interest).map(Math.abs));
+    let v = 0; d.fl.forEach(f => { v += (S.interest[f] || 0) / max; });
+    return clamp(v / d.fl.length + .25 * clamp((S.catInt[d.cat] || 0) / max, -1, 1), -.4, 1);
+  }
+
+  /* ----- the table: who sits where, where a dish goes, what is still missing ----- */
+  const isMid = d => P() > 1 && d.share && (d.role === 'starter' || (P() > 2 && d.cat === 'sushi'));   // plates for the middle
+  function placeFor(id) {
+    const d = D[id]; if (isMid(d)) return 'mid';
+    const r = round(); return own().find(w => !r.some(x => x.who === w && D[x.id].role === d.role)) || 'you';
+  }
+  const qtyFor = id => { const d = D[id]; return isMid(d) && d.role === 'starter' ? Math.min(3, Math.max(1, Math.ceil(P() / d.serves))) : 1; };
+  function gaps() {         // in the order this table usually fills them
+    const r = round(), p = P(), pt = part(), out = [];
+    const has = (w, role) => r.some(x => x.who === w && D[x.id].role === role);
+    const mid = r.filter(x => x.who === 'mid').length;
+    const midT = S.round > 1 ? 0 : pt === 'lunch' ? (p > 2 ? 2 : p > 1 ? 1 : 0) : pt === 'late' ? (p > 1 ? Math.ceil(p / 2) + 1 : 0) : (p > 2 ? 3 : p > 1 ? 1 : 0);
+    const G = {
+      mid: () => { for (let i = mid; i < midT; i++) out.push({ who: 'mid', role: 'starter', req: pt === 'late' && mid === 0 && i === 0 }); },
+      main: () => own().forEach(w => { if (!has(w, 'main')) out.push({ who: w, role: 'main', req: true }); }),
+      drink: req => own().forEach(w => { if (!has(w, 'drink')) out.push({ who: w, role: 'drink', req }); }),
+      snack: () => { if (p === 1 && !has('you', 'starter')) out.push({ who: 'you', role: 'starter', req: true }); },
+      dessert: () => own().forEach(w => { if (!has(w, 'dessert')) out.push({ who: w, role: 'dessert', req: false }); })
+    };
+    if (S.round > 1) { G.dessert(); G.drink(false); }
+    else if (pt === 'lunch') { if (S.drinksFirst) G.drink(false); G.main(); G.mid(); }
+    else if (pt === 'late') { G.drink(true); G.mid(); G.snack(); }
+    else if (S.drinksFirst) { G.drink(true); G.mid(); G.main(); }
+    else { G.mid(); G.main(); G.drink(true); }
+    return out;
+  }
+  function needs() {
+    const n = { starter: 0, main: 0, drink: 0, dessert: 0 }, seenR = [];
+    gaps().forEach(g => { if (!seenR.includes(g.role)) { n[g.role] = [1, .6, .38, .25][seenR.length] * (g.req || g.who === 'mid' ? 1 : .5); seenR.push(g.role); } });
+    if (S.round === 1 && !seenR.length) n.dessert = .3;
+    return n;
+  }
+  const myComplete = () => !gaps().some(g => g.req) && round().some(here);
+  function chosen(w) { const r = round(); return r.some(x => x.who === w && D[x.id].role === (part() === 'late' ? 'drink' : 'main')) || r.filter(x => x.who === w).length >= 2; }
+  const tableComplete = () => myComplete() && (S.round > 1 || others().every(chosen));
+
+  /* ----- scoring: one function ranks everything the menu could show next ----- */
+  function terms(d, cur, n) {
+    let pair = 0, pairWith = null, best = 0;
+    const all = round(), last = all.filter(here).slice(-1)[0];
+    all.forEach(x => { if (x.id === d.id) return; const v = ((PAIR[x.id] || {})[d.id] || 0) * (here(x) ? 1 : .55), e = v + (v > 0 && x === last ? .15 : 0); if (e > best) { best = e; pair = v; pairWith = x.id; } });
+    const t = { pop: POP[part()][d.id], need: n[d.role] || 0, pairRaw: pair, pair: pair / .62, pairWith, aff: affinity(d),
+      spendFit: S.spendN >= 2 ? 1 - Math.abs(d.rel - S.spend) : .5, appFit: d.role === 'drink' || !S.appN ? .5 : 1 - Math.abs(d.w - S.appetite), share: P() > 1 && d.share ? 1 : 0 };
+    let s = W.pop * t.pop + W.need * t.need + W.pair * t.pair + W.aff * t.aff + W.spend * t.spendFit + W.app * t.appFit + W.share * t.share * (d.role === 'starter' ? (t.need > 0 ? .5 : .15) : (P() > 2 ? .2 : 0)) + noise[d.id];
+    if (d.role === 'main') {            // a second main should differ from the first; a group wants variety
+      const mains = all.filter(x => D[x.id].role === 'main' && x.id !== d.id).map(x => D[x.id]);
+      if (P() === 2 && mains.length === 1) s += .45 * (d.cat !== mains[0].cat) + .4 * Math.min(1, Math.abs(d.w - mains[0].w) / .3);
+      if (P() > 2 && mains.length) s += all.some(x => x.id === d.id) ? -.5 : (mains.some(m => m.cat === d.cat) ? 0 : .3);
+    }
+    const seen = S.seen[d.id];
+    if (seen) s -= .7 + .2 * Math.min(3, seen.views);
+    if (onHere(d.id)) s -= 2.2;
+    if (S.dismissed[d.id]) s -= 1.2 * S.dismissed[d.id];
+    if (cur && d.cat === cur.cat) s += mode() === 'browsing' ? -.45 : (n[cur.role] > .3 ? .3 : 0);   // stay inside a course until it is settled; explorers get variety
+    t.s = s; return t;
+  }
+  /* What a swipe shows next (first), and the other directions the companion can offer when the guest is stuck. */
+  function paths(curId, fwdId) {
+    const cur = curId ? D[curId] : null, n = needs();
+    const cand = DISHES.filter(d => d.id !== curId).map(d => ({ d, t: terms(d, cur, n) })).sort((a, b) => b.t.s - a.t.s);
+    const fresh = cand.filter(c => !onHere(c.d.id)), out = [];
+    const push = (c, kind) => { if (!c || out.length >= 4 || out.some(o => o.id === c.d.id || o.kind === kind)) return; const t = c.t; out.push({ id: c.d.id, kind, pairRaw: t.pairRaw, pairWith: t.pairWith, why: `score ${t.s.toFixed(2)} · need ${t.need.toFixed(2)} · pair ${t.pairRaw.toFixed(2)} · popular ${t.pop.toFixed(2)} · taste ${t.aff.toFixed(2)}` }); };
+    if (fwdId && D[fwdId]) push(cand.find(c => c.d.id === fwdId), 'forward');
+    if (S.stage === 'sent') extras().forEach(x => { if (!S.seen[x.id]) push(cand.find(c => c.d.id === x.id), 'idea' + x.id); });        // after the order: what could still come leads the way
+    push(fresh[0], 'next');
+    const free = c => !out.some(o => o.id === c.d.id);
+    if (cur && cur.role !== 'drink') { push(fresh.find(c => free(c) && c.d.role === cur.role && c.d.w <= cur.w - .12), 'lighter'); push(fresh.find(c => free(c) && c.d.role === cur.role && c.d.w >= cur.w + .12), 'richer'); }
+    push(fresh.filter(c => free(c) && !S.seen[c.d.id] && (!cur || c.d.role === cur.role)).sort((a, b) => b.t.pop - a.t.pop)[0], 'favourite');
+    return out;
+  }
+  const opener = fresh => { const keep = S.seen; if (fresh) S.seen = {}; const m = S.stage === 'sent' ? null : compose().lines.find(l => D[l.id].role === 'main'), id = m ? m.id : paths(null)[0].id; S.seen = keep; return id; };     // the first plate for this table and hour
+
+  /* ----- the owner's sets, applied to whatever is on the table ----- */
+  function deals(items) {
+    const mine = items.filter(here), n = id => mine.filter(x => x.id === id).length, lines = []; let off = 0;
+    Object.keys(TOGETHER).forEach(m => { const t = TOGETHER[m], k = Math.min(n(+m), n(t.with)); if (k) { off += k * t.off; lines.push({ off: k * t.off, text: `${Cap(D[m].short)} and ${D[t.with].short} together` }); } });
+    if (P() > 1 && part() === 'dinner') {           // a full dinner around a signature main: one plate to share is on the house
+      const has = (w, role) => mine.some(x => x.who === w && D[x.id].role === role), mids = mine.filter(x => x.who === 'mid' && D[x.id].role === 'starter').map(x => D[x.id]).sort((a, b) => b.price - a.price);
+      if (mids.length && own().every(w => has(w, 'main') && has(w, 'drink')) && mine.some(x => D[x.id].role === 'main' && D[x.id].tags.includes('signature'))) { off += mids[0].price; lines.push({ off: mids[0].price, text: `${Cap(mids[0].short)} on the house with a full dinner` }); }
+    }
+    return { off, lines };
+  }
+  const gain = items => { const r = round(); return deals(r.concat(items)).off - deals(r).off; };       // what adding these would take off the bill
+  const priceIn = (id, who) => D[id].price - gain([{ id, who: who || placeFor(id) }]);
+
+  /* ----- what completes the dish in front: its set partner first, then other kinds. Never a main: a complement must not be another decision ----- */
+  function withIt(id) {
+    const d = D[id], n = needs(), g = gaps(), out = [], t = TOGETHER[id];
+    const dry = own().some(w => !round().some(x => x.who === w && D[x.id].role === 'drink'));
+    const ok = x => x.id !== id && x.role !== 'main' && !(x.role === 'drink' && !dry) && !onHere(x.id) && !(x.role === 'dessert' && g.some(q => q.req));
+    const mk = (x, raw, line, off) => out.push({ id: x.id, raw, who: placeFor(x.id), qty: 1, line, off: off || 0 });
+    if (t && ok(D[t.with]) && D[t.with].role !== d.role) mk(D[t.with], (PAIR[id] || {})[t.with] || 0, `${money(t.off)} less together`, t.off);
+    Object.keys(PAIR[id] || {}).map(k => ({ d: D[k], raw: PAIR[id][k] })).filter(x => ok(x.d) && x.d.role !== d.role)
+      .sort((a, b) => (b.raw + .2 * (n[b.d.role] > 0)) - (a.raw + .2 * (n[a.d.role] > 0)))
+      .forEach(x => { if (out.length < 3 && !out.some(o => o.id === x.d.id || D[o.id].role === x.d.role)) mk(x.d, x.raw, x.raw >= GATE ? `${WORD[Math.round(x.raw * 10)]} in ten have the two together` : x.d.role === 'starter' ? (P() > 1 ? 'a plate to share while it’s made' : 'something small while it’s made') : x.d.role === 'dessert' ? 'to finish on' : 'they go well together'); });
+    g.map(q => q.role).filter((r, i, a) => a.indexOf(r) === i && r !== d.role && r !== 'main' && !out.some(o => D[o.id].role === r)).forEach(r => {
+      if (out.length >= 3) return;
+      const c = DISHES.filter(x => x.role === r && ok(x)).map(x => ({ d: x, t: terms(x, null, n) })).sort((a, b) => b.t.s - a.t.s)[0];
+      if (c) mk(c.d, 0, r === 'starter' ? (P() > 1 ? 'to share' : 'to start') : r === 'drink' ? 'a drink' : 'something sweet');
+    });
+    return out;
+  }
+
+  /* ----- composing: the rest of this table, from what is chosen, liked, usually ordered, and what the owner sells as a set ----- */
+  function compose(pin) {
+    pin = pin || S.pin; const pt = part(), p = P(), n = needs(), lines = [], r = round(); let pinned = !pin || onHere(pin.id) || D[pin.id].role !== 'main';
+    const plan = () => r.map(x => ({ id: x.id, who: x.who })).concat(lines.map(l => ({ id: l.id, who: l.who })));
+    const mainOf = w => { const x = plan().filter(x => x.who === w && D[x.id].role === 'main').slice(-1)[0]; return x ? D[x.id] : null; };
+    const pairTo = (d, pool) => { let v = 0, w = null; pool.forEach(x => { const q = (PAIR[x.id] || {})[d.id] || 0; if (q > v) { v = q; w = x; } }); return { v, w }; };
+    const dishes = f => plan().filter(x => f(D[x.id])), pen = d => 1.2 * (S.dismissed[d.id] || 0);
+    const bold = S.spendN >= 2 ? .25 + .75 * S.spend : .85;           // how far up the card to reach: to the top, until the guest shows otherwise
+    if (S.stage !== 'sent') gaps().forEach(g => {
+      const key = g.who + g.role + lines.filter(l => l.who === g.who && D[l.id].role === g.role).length;
+      const taken = plan(), mains = taken.filter(x => D[x.id].role === 'main').map(x => D[x.id]), midN = taken.filter(x => x.who === 'mid').length;
+      let cands = [];
+      if (g.role === 'starter') {
+        cands = DISHES.filter(d => d.role === 'starter' && (g.who !== 'mid' || d.share) && !taken.some(x => x.id === d.id)).map(d => {
+          const q = pairTo(d, dishes(x => x.role === 'main' || x.role === 'drink'));
+          return { d, s: POP[pt][d.id] + .9 * q.v + noise[d.id] - pen(d), why: q.v >= .3 ? `good with ${poss(q.w)}` : count(pt, d.id) >= 6 ? `on ${WORD[count(pt, d.id)]} tables ${tonight()}` : g.who === 'mid' ? 'easy to share' : 'something small to start' };
+        });
+      } else if (g.role === 'main') {
+        if (!pinned) { pinned = true; lines.push({ key, who: g.who, id: pin.id, qty: 1, why: 'the one in front of you', alts: 1, req: g.req, midN, slot: 1 }); return; }
+        const first = g.who !== 'you' ? mainOf('you') : null;
+        cands = DISHES.filter(d => d.role === 'main' && !(first && d.id === first.id)).map(d => {
+          const t = terms(d, null, n), set = TOGETHER[d.id] ? .2 : 0; let s = W.pop * t.pop + W.aff * t.aff + W.spend * t.spendFit + W.app * t.appFit + .7 * bold * d.rel + set + noise[d.id] - pen(d), why = '';
+          if (first) { s = W.pop * t.pop + .5 * (d.cat !== first.cat) + .5 * Math.min(1, Math.abs(d.w - first.w) / .3) + .6 * (1 - Math.abs(d.rel - first.rel)) + .3 * bold * d.rel + .3 * t.aff + set + noise[d.id] - pen(d); why = d.w <= first.w - .1 ? `lighter than ${the(first)}` : d.w >= first.w + .1 ? `richer than ${the(first)}` : d.cat !== first.cat ? `from the ${SECTIONS.find(x => x.id === d.cat).name}, for variety` : ''; }
+          else if (p > 2 && mains.length) { const dup = taken.some(x => x.id === d.id), newCat = !mains.some(m => m.cat === d.cat); s += dup ? -.6 : newCat ? .35 : 0; if (newCat) why = `nobody has ${d.cat === 'sushi' ? 'sushi' : d.cat === 'soup' ? 'a bowl' : 'a main from the grill'} yet`; }
+          if (!why) why = like(d) || (t.aff > .45 && S.views >= 4 ? 'close to what you’ve been looking at' : (d.tags.includes('chef') || d.tags.includes('signature')) ? 'what the kitchen is known for' : `a favourite ${tonight()}`);
+          return { d, s, why };
+        });
+      } else if (g.role === 'drink') {
+        const m = mainOf(g.who), pool = m ? [m] : taken.map(x => D[x.id]), set = m && TOGETHER[m.id];
+        cands = DISHES.filter(d => d.role === 'drink').map(d => { const q = pairTo(d, pool.map(x => ({ id: x.id }))), mine = set && set.with === d.id; return { d, s: 1.3 * q.v / .62 + .5 * POP[pt][d.id] + .3 * affinity(d) + (mine ? .7 : 0) + noise[d.id] - pen(d) - (m && S.passed[m.id + ':' + d.id] ? 5 : 0), why: mine ? `${money(set.off)} less with ${the(m)}` : q.v >= GATE ? `what most have with ${the(D[q.w.id])}` : q.v > 0 ? `good with ${the(D[q.w.id])}` : `${tonight()}’s favourite drink` }; });
+      } else cands = DISHES.filter(d => d.role === 'dessert' && !taken.some(x => x.id === d.id && x.who === g.who)).map(d => ({ d, s: POP[pt][d.id] + noise[d.id] - pen(d), why: 'how most tables finish' }));
+      cands.sort((a, b) => b.s - a.s); cands = cands.slice(0, 4); if (!cands.length) return;
+      const c = cands[(S.swap[key] || 0) % cands.length];
+      lines.push({ key, who: g.who, id: c.d.id, qty: 1, why: c.why, alts: cands.length, req: g.req, midN, slot: slotOf(c.d.id) });
+    });
+    if (S.stage !== 'sent' && S.paced) own().forEach(w => {          // drinks one by one: room for a second glass when the mains land
+      const mine = plan().filter(x => x.who === w && D[x.id].role === 'drink'), m = mainOf(w); if (mine.length !== 1 || lines.some(l => l.who === w && D[l.id].role === 'drink')) return;
+      const d = DISHES.filter(x => x.role === 'drink' && x.id !== mine[0].id).map(x => ({ d: x, s: ((m && (PAIR[m.id] || {})[x.id]) || 0) + .5 * POP[pt][x.id] + noise[x.id] })).sort((a, b) => b.s - a.s)[0].d;
+      lines.push({ key: 'pace' + w, who: w, id: d.id, qty: 1, why: `a second glass, brought ${m ? 'with ' + the(m) : 'with the mains'}`, alts: 1, req: false, slot: 1 });
+    });
+    if (S.stage === 'sent') extras().forEach(x => lines.push(x));
+    const list = lines.reduce((s, l) => s + D[l.id].price * l.qty, 0), off = gain(lines), total = list - off;
+    const title = S.stage === 'sent' ? 'for later' : r.some(here) ? 'to round out the table' : `${meal()} for ${WORD[p]}`;
+    const L = f => lines.filter(l => f(D[l.id], l)), bits = [];
+    const mids = L((d, l) => l.who === 'mid' && d.role === 'starter').map(l => D[l.id].short), mainL = L(d => d.role === 'main'), drinkL = L(d => d.role === 'drink'), sweets = L(d => d.role === 'dessert');
+    const snacks = L((d, l) => l.who !== 'mid' && d.role === 'starter').map(l => D[l.id].short);
+    const forWho = l => p === 2 && l.who !== 'mid' ? ` for ${nameOf(l.who)}` : '';
+    if (mids.length) bits.push(`${list2(mids)} ${p > 2 ? 'for the middle' : 'to share'}`);
+    if (p > 2 && (mainL.length || drinkL.length)) bits.push(`${mainL.concat(drinkL).map((l, i) => i || !mainL.length ? a(D[l.id]) : the(D[l.id])).join(' and ')} for you`);
+    else {
+      mainL.forEach(l => bits.push(the(D[l.id]) + forWho(l)));
+      if (snacks.length) bits.push(`${list2(snacks)} on the side`);
+      if (drinkL.length === 2 && drinkL[0].id === drinkL[1].id) bits.push(`${a(D[drinkL[0].id])} each`); else drinkL.forEach(l => bits.push(a(D[l.id]) + forWho(l)));
+    }
+    sweets.forEach(l => bits.push(the(D[l.id]) + (l.who === 'mid' ? ' to share' : forWho(l))));
+    const picks = others().map(w => { const x = r.filter(x => x.who === w); return x.length ? `${GUESTS[w].name} took ${the(D[x[0].id])}` : null; }).filter(Boolean);
+    const say = !lines.length ? '' : (picks.length ? list2(picks) + '. ' : '') + (S.stage === 'sent' ? 'Still to come, if you like: ' : r.some(here) || picks.length ? 'To round it out: ' : `For ${p === 1 ? 'one' : p === 2 ? 'two' : 'the table'}: `) + join(bits) + '.' + (off ? ` Together ${money(total)}, ${money(off)} less.` : '');
+    return { title, lines, list, off, total, say, picks: picks.length };
+  }
+  function swap(key) { S.swap[key] = (S.swap[key] || 0) + 1; log('senses', 'asked for a different suggestion'); }
+
+  /* ----- the live line: one plain statement on the page, about this guest and this moment. It never asks and never waits ----- */
+  const once = key => { if (S.said[key]) return false; S.said[key] = 1; return true; };
+  const GENERIC = { share: 2, light: 1, hearty: 1, sig: 0, chef: 0, count: 0 };        // popularity and the house tags are on the photo as badges, so the line never repeats them          // how often a general remark may be made in one visit
+  const freshFact = (d, x) => !S.said['f' + d.id + x[0]] && x[0] !== S.lastFact && !(x[0] in GENERIC && (S.factN[x[0]] || 0) >= GENERIC[x[0]]);
+  const used = (d, x) => { S.said['f' + d.id + x[0]] = 1; S.lastFact = x[0]; S.factN[x[0]] = (S.factN[x[0]] || 0) + 1; };
+  const addR = (id, who, qty, label) => ({ act: 'add', id, who: who || placeFor(id), qty: qty || 1, label: label || `Add ${the(D[id])}` });
+  function facts(d) {            // what can truthfully be said about this dish for this table, most specific first
+    const n = needs(), t = terms(d, null, n), out = [], pt = part(), p = P(), r = round();
+    const who = r.find(x => x.id === d.id && !here(x));
+    if (who) out.push(['has', `${GUESTS[who.who].name} already ordered this. Something different gives the table more to taste.`, 'someone at the table has it']);
+    const firstMain = p === 2 && d.role === 'main' ? r.filter(x => here(x) && D[x.id].role === 'main').map(x => D[x.id])[0] : null;
+    if (firstMain && firstMain.id !== d.id && r.filter(x => here(x) && D[x.id].role === 'main').length === 1) {
+      const seat = placeFor(d.id), diff = d.w <= firstMain.w - .1 ? `lighter than ${the(firstMain)}` : d.w >= firstMain.w + .1 ? `richer than ${the(firstMain)}` : d.cat !== firstMain.cat ? `a different direction from ${the(firstMain)}` : null;
+      if (diff) out.push(['second', `For ${nameOf(seat)}: this is ${diff}, so you two can taste both.`, 'the second main at a table of two']);
+    }
+    if (p > 2 && d.role === 'main' && !who) { const mains = r.filter(x => D[x.id].role === 'main').map(x => D[x.id]); if (mains.length && !mains.some(m => m.cat === d.cat)) out.push(['variety', `Nobody at the table has ${d.cat === 'sushi' ? 'sushi' : d.cat === 'soup' ? 'a bowl' : 'anything from the grill'} yet. This would give you all more to taste.`, 'what the others chose']); }
+    if (t.pairRaw >= .25 && D[t.pairWith]) out.push(['pair', t.pairRaw >= GATE ? `This is what most tables have with ${whose(t.pairWith)} ${D[t.pairWith].short}.` : `This goes well with ${whose(t.pairWith)} ${D[t.pairWith].short}.`, `pairing ${t.pairRaw.toFixed(2)} with ${D[t.pairWith].short}`]);
+    if (d.share && d.por && isMid(d)) { const q = qtyFor(d.id); out.push(['share', q > 1 ? `${d.por} a plate. ${Cap(WORD[q])} plates are about right for ${WORD[p]}.` : `${d.por}: about right for ${p === 2 ? 'two to share' : 'the table'}.`, 'party size']); }
+    const rank = DISHES.filter(x => x.cat === d.cat).sort((a, b) => POP[pt][b.id] - POP[pt][a.id]).findIndex(x => x.id === d.id);
+    if (count(pt, d.id) >= 6 && rank <= 1) out.push(['count', `${Cap(WORD[count(pt, d.id)] || String(count(pt, d.id)))} tables have ordered this ${tonight()}.`, 'popularity at this hour']);
+    if (d.tags.includes('chef')) out.push(['chef', 'This is the chef’s own pick.', 'owner tag']);
+    else if (d.tags.includes('signature')) out.push(['sig', 'This one is a house signature.', 'owner tag']);
+    if (S.appN >= 2 && d.role !== 'drink') { if (d.w <= .36 && S.appetite <= .48) out.push(['light', 'On the lighter side, if you want room for more.', 'appetite so far']); else if (d.w >= .74) out.push(['hearty', 'One of the heartier plates. You won’t need much with it.', 'dish profile']); }
+    return out;
+  }
+  function compareLine(aId, bId) {
+    const a = D[aId], b = D[bId], pt = part(), bits = [];
+    if (Math.abs(a.w - b.w) >= .1) bits.push(`${Cap(the(a.w < b.w ? a : b))} is lighter`);
+    const pa = POP[pt][a.id], pb = POP[pt][b.id];
+    if (Math.abs(pa - pb) >= .08) bits.push(`${the(pa > pb ? a : b)} is ordered more ${tonight()}`);
+    else if (a.price !== b.price) bits.push(`${the(a.price < b.price ? a : b)} is ${money(Math.abs(a.price - b.price))} less`);
+    if (!bits.length) return null;
+    return `Between the two: ${bits.join(', and ').replace(/^./, c => c.toLowerCase())}.`;
+  }
+  /* ----- what the page turns to after a choice: what, why and when ----- */
+  // A main was just chosen: first what completes it (the owner's set, if there is one). Passed over: one alternative of another kind. Passed again: on to what the table still lacks.
+  function chain(anchor, skip) {
+    const tries = S.tries[anchor] || 0; if (!anchor || tries >= 2 || !onHere(anchor)) return null;
+    const w = withIt(anchor).filter(x => !S.passed[anchor + ':' + x.id] && x.id !== skip); if (!w.length) return null;
+    const first = S.firstTry[anchor], c = tries && first ? (w.find(x => D[x.id].role !== D[first].role) || w[0]) : w[0];
+    return { id: c.id, who: c.who, kind: tries ? 'alt' : 'supplement', anchor, raw: c.raw, off: c.off, why: c.line };
+  }
+  function nextOffer(skip) {
+    if (S.quietFor > 0 || S.stage === 'sent') return null;
+    let o = chain(S.lastMain, skip);
+    if (!o) { const l = compose().lines.find(l => l.id !== skip); if (l) o = { id: l.id, who: l.who, kind: 'gap', why: l.why, midN: l.midN }; }
+    return o;
+  }
+  function offer(o) {             // the page is turning to this: remember it, so that passing it over means something
+    S.offer = Object.assign({ view: S.views, at: now(), seen: S.cur === o.id }, o); if (o.anchor && !S.firstTry[o.anchor]) S.firstTry[o.anchor] = o.id;
+    log('decides', `what: ${D[o.id].short}${o.who === 'mid' ? ' to share' : P() === 2 ? ' for ' + nameOf(o.who) : ''} · why: ${o.kind === 'gap' ? 'the table still lacks it, ' + o.why : (o.kind === 'alt' ? 'the first idea was passed over, ' : 'it completes ' + the(D[o.anchor]) + ', ') + o.why} · when: right after the choice`);
+  }
+  function offerNote(o) {
+    const d = D[o.id], p = P(), seat = o.who;
+    if (o.kind === 'supplement') return `With ${whose(o.anchor)} ${D[o.anchor].short}: ${o.why}.`;
+    if (o.kind === 'alt') return `Or this with ${the(D[o.anchor])}: ${o.why}.`;
+    const why = o.why, taste = /lighter|richer/.test(why) ? ', so you can taste both' : '';
+    if (d.role === 'starter') return `${seat === 'mid' ? (p > 2 ? 'For the middle' : 'To share') : 'To start'}: ${why}.`;
+    if (d.role === 'main') return `${p === 2 ? (seat === 'you' ? 'Your main' : 'For ' + nameOf(seat)) : 'Your main'}: ${why}${taste}.`;
+    if (d.role === 'drink') return `To drink${p === 2 ? ', for ' + nameOf(seat) : ''}: ${why}.`;
+    return `Something sweet: ${why}.`;
+  }
+  /* the set shown under the dish in front: the dish with what completes it, at the price they make together */
+  function setFor(id) {
+    if (S.quietFor > 0 || S.stage === 'sent' || (S.offer && S.offer.id === id)) return null;
+    const d = D[id], r = round(), on = onHere(id), p = P();
+    const mk = (items, title, why, big) => { const list = items.reduce((s, x) => s + D[x.id].price, 0), off = gain(items); return { key: (big ? 'T' : '') + items.map(x => x.id + x.who).join('|'), items, title, why, list, price: list - off, off, big, partner: big ? 0 : items[items.length - 1].id }; };
+    if (!on && d.role === 'main' && p > 1 && !r.some(x => here(x) && D[x.id].role === 'main')) {        // the table is still open: a whole table built around this main
+      const c = compose({ id }); if (c.lines.length > 2) return mk(c.lines.map(l => ({ id: l.id, who: l.who })), p === 2 ? `${meal()} for two` : 'set for the table', c.off ? `${money(c.off)} less together` : 'built around this one', true);
+    }
+    const c = withIt(id).filter(x => !S.passed[id + ':' + x.id])[0]; if (!c) return null;
+    return mk((on ? [] : [{ id, who: placeFor(id) }]).concat([{ id: c.id, who: c.who }]), on ? `${a(D[c.id])} with it` : `with ${a(D[c.id])}`, c.line, false);
+  }
+  function sawSet(id, partner) { if (partner) S.setSeen[id] = partner; }
+
+  /* ----- once the order is in: what can still come, and when ----- */
+  const PH = { ordering: 0, cooking: 0, eating: 1, after: 2 };
+  function slotOf(id) { const r = D[id].role, base = r === 'main' ? 1 : r === 'dessert' ? 2 : 0; return Math.max(base, PH[S.phase]); }
+  function extras() {
+    const mine = tonightAll().filter(here), pt = part(), p = P(), ph = PH[S.phase], out = [];
+    const mainsM = mine.filter(x => D[x.id].role === 'main'), has = f => mine.some(x => f(D[x.id]));
+    const best = (role, f) => DISHES.filter(d => d.role === role && (!f || f(d))).map(d => { let v = 0; mainsM.forEach(m => { v = Math.max(v, (PAIR[m.id] || {})[d.id] || 0); }); return { d, s: POP[pt][d.id] + 1.2 * v + noise[d.id] - 2 * (S.dismissed[d.id] || 0) }; }).sort((a, b) => b.s - a.s).map(x => x.d);
+    const mk = (d, who, slot, why) => { if (d) out.push({ key: 'x' + d.id + who, id: d.id, who, qty: 1, slot, why, alts: 1, req: false }); };
+    if (ph < 2 && p > 1) own().forEach(w => {            // a second glass, timed to the mains
+      const m = mainsM.filter(x => x.who === w).map(x => D[x.id])[0], had = mine.filter(x => x.who === w && D[x.id].role === 'drink');
+      if (had.length < 2) mk(best('drink', d => !had.some(x => x.id === d.id))[0], w, Math.max(1, ph), ph ? 'the first glass is likely empty' : `brought when ${m ? the(m) : 'the mains'} lands`);
+    });
+    else if (ph < 2 && mine.filter(x => D[x.id].role === 'drink').length < 2) mk(best('drink', d => !mine.some(x => x.id === d.id))[0], 'you', Math.max(1, ph), ph ? 'the first glass is likely empty' : 'brought when the main lands');
+    if (!has(d => d.role === 'dessert')) mk(best('dessert')[0], p === 2 ? 'mid' : 'you', 2, p === 2 ? 'two spoons, the usual way to finish' : 'how most tables finish');
+    if (ph === 0) { const side = best('starter', d => !mine.some(x => x.id === d.id) && mainsM.some(m => ((PAIR[m.id] || {})[d.id] || 0) >= .3))[0], m = side && mainsM.find(m => ((PAIR[m.id] || {})[side.id] || 0) >= .3); mk(side, p > 1 && side && side.share ? 'mid' : 'you', 1, m ? `good with ${poss(m)}, and it arrives with it` : ''); }
+    if (ph === 2 && !mine.some(x => D[x.id].role === 'drink' && x.slot === 2)) mk(best('drink')[0], 'you', 2, 'one to finish on');
+    return out.filter(x => !S.tray.some(y => y.id === x.id && y.who === x.who)).slice(0, 4);
+  }
+
+  function speak(ev, p) {
+    p = p || {};
+    const d = p.id ? D[p.id] : null, m = mode(), party = P(), pt = part();
+    const say = (key, text, why, o) => { o = o || {}; log('says', `“${text}” (${why})`); return { key, text, why, mood: o.mood || 'calm', look: o.look || null, alt: o.alt || null }; };
+    switch (ev) {
+      case 'arrive': {
+        if (!S.ctx.asked) return say('hello', 'Set for two for now. The faces up top change the table.', 'the party is not known yet', { look: 'crew' });
+        if (pt === 'late') return say('hello', party === 1 ? 'Late: a drink and something small is the usual.' : `A late table for ${WORD[party]}: drinks first, then plates for the middle.`, 'time of day and party size', { mood: 'hi' });
+        if (pt === 'lunch') return say('hello', party === 1 ? 'Lunch for one: today’s most ordered bowl first.' : `Lunch for ${WORD[party]}: a main each and ${party > 2 ? 'a couple of plates' : 'one plate'} to share.`, 'time of day and party size', { mood: 'hi' });
+        return say('hello', party === 1 ? 'Dinner for one, starting with what the kitchen is known for.' : party === 2 ? 'Dinner for two, starting with what the kitchen is known for.' : 'A table of four: your own plate here, the middle shared with the others.', 'time of day and party size', { mood: 'hi' });
+      }
+      case 'offer': { const o = S.offer; if (!o) return null; return say('offer', offerNote(o), `${o.kind === 'gap' ? 'what the table still lacks' : o.kind === 'alt' ? 'an alternative, after the first idea was passed over' : 'what completes the main just chosen'}`, { mood: 'idea' }); }
+      case 'idea': { const x = extras().find(x => x.id === p.id); if (!x) return null; const when = x.slot === PH[S.phase] ? 'now' : SLOT[x.slot], lead = x.who === 'mid' ? 'To share' : party === 2 ? `For ${nameOf(x.who)}` : ''; return say('idea', `${lead ? lead + ', ' + when : Cap(when)}: ${x.why}.`, 'the order is in: something that could still come, and when', { mood: 'idea' }); }
+      case 'settle': {
+        if (!d) return null;
+        if (S.quietFor > 0) { if (!S.toldQuiet) { S.toldQuiet = true; return say('quiet', 'Staying out of the way for a while.', 'two ideas were passed over', {}); } return null; }
+        if (S.comparing && S.comparing.includes(d.id)) {
+          const line = compareLine(S.comparing[0], S.comparing[1]), key = 'cmp' + S.comparing.slice().sort().join('-');
+          if (line && once(key)) return say('compare', line, 'went back and forth between two', { mood: 'idea' });
+        }
+        if (onHere(d.id) || m === 'browsing') return null;
+        const f = facts(d), strong = f.find(x => ['has', 'second', 'variety', 'pair'].includes(x[0]) && !S.said['f' + d.id + x[0]]);
+        const pick = strong || (m === 'decisive' ? null : (m === 'easy' && S.views - S.lastSettleView < 2 && S.views > 1) ? null : f.find(x => freshFact(d, x)));
+        if (!pick) return null;
+        used(d, pick); S.lastSettleView = S.views;
+        return say('fact', pick[1], pick[2], {});
+      }
+      case 'idle1': {
+        if (!d || onHere(d.id) || S.quietFor > 0) return null;
+        S.idles++; S.certainty = clamp(S.certainty - .08); log('senses', `hesitating on ${d.short}`);
+        const x = facts(d).find(x => freshFact(d, x));
+        if (x) { used(d, x); return say('reassure', `No rush. ${x[1]}`, 'paused a long time: ' + x[2], {}); }
+        return null;
+      }
+      case 'idle2': {               // still undecided: the next page becomes the way out
+        if (!d || onHere(d.id) || S.quietFor > 0) return null;
+        const alt = (p.paths || []).find(x => ['lighter', 'richer', 'favourite'].includes(x.kind)); if (!alt) return null;
+        const a2 = D[alt.id], pd = priceIn(d.id), pa = priceIn(a2.id), diff = pa < pd ? `, and ${money(pd - pa)} less` : '';
+        return say('wayout', `Not sure? Next is ${the(a2)}: ${alt.kind === 'lighter' ? 'lighter' : alt.kind === 'richer' ? 'the richer choice' : tonight() + '’s favourite'}${diff}.`, 'still undecided: one other direction, placed on the next page', { mood: 'idea', alt: a2.id });
+      }
+      case 'scan': return once('scan') ? say('scan', 'Everything at once is under menu, top left.', 'several quick flicks in a row', { look: 'menu' }) : null;
+      case 'add': {                 // the reward: short, and it names where the dish went
+        const where = p.who === 'mid' ? (party > 2 ? ' for the middle' : ' to share') : party === 2 ? ` for ${nameOf(p.who)}` : '';
+        const what = (p.ids || [p.id]).map(id => D[id].short), head = `${Cap(list(what))}${p.ids && p.ids.length > 1 ? '' : where}.`;
+        if (S.stage === 'sent') return say('reward', `${head} It comes ${p.slot === PH[S.phase] ? 'as soon as it’s ready' : SLOT[p.slot]}.`, 'an extra, with its time', { mood: 'happy' });
+        const praise = p.off ? ` ${money(p.off)} less together.` : p.accepted ? [' Good call.', ' Done.', ' Nice.'][S.accepted % 3] : d && (d.tags.includes('chef') || d.tags.includes('signature')) ? ' What the kitchen is known for.' : d && count(pt, d.id) >= 8 ? ` A favourite ${tonight()}.` : '';
+        return say('reward', head + praise, 'confirmation', { mood: 'happy' });
+      }
+      case 'companion': {
+        const picked = others().filter(w => round().some(x => x.who === w));
+        if (picked.length >= 2 && once('round')) { const c = compose(); if (c.lines.length) return say('plan', `${list(picked.map(w => `${GUESTS[w].name} took ${the(D[round().find(x => x.who === w).id])}`))}. The table below is rebuilt around them.`, 'the others have chosen: the composed table now follows their picks', { mood: 'idea', look: 'table' }); }
+        if (now() - S.lastCompanionAt < 6000) return null; S.lastCompanionAt = now();
+        return say('companion', `${GUESTS[p.who].name} just ordered ${the(d)}.`, 'someone else at the table chose', { look: 'crew' });
+      }
+      case 'complete': {
+        if (S.stage === 'sent') return say('complete', 'Noted as an extra. It goes to the staff when you send it.', 'an extra after the order', { look: 'table' });
+        const still = others().filter(w => !chosen(w)).map(w => GUESTS[w].name), t = table();
+        if (still.length) return say('complete', `Your part is set. ${still.length > 2 ? 'The others are' : list(still) + (still.length > 1 ? ' are' : ' is')} still choosing.`, 'your part of the table is complete', { mood: 'happy', look: 'crew' });
+        return say('complete', `A full ${pt === 'late' ? 'table' : meal()}${party > 1 ? ' for ' + WORD[party] : ''}: ${money(t.total)} with service${t.off ? ', ' + money(t.off) + ' less together' : ''}.`, 'everything this table usually orders is chosen', { mood: 'happy', look: 'table' });
+      }
+      case 'everyone': return say('complete', 'Everyone has chosen. Ready when you are.', 'the last person at the table chose', { mood: 'happy', look: 'table' });
+      case 'planned': return say('planned', tableComplete() || !others().length ? 'All on the table. Change anything, then send it.' : 'On the table. The others are still choosing.', 'took the composed table', { mood: 'happy', look: 'table' });
+      case 'sent': return say('sent', 'Sent. A waiter confirms at the table. Look around at your own pace.', 'the list went to the staff', { mood: 'happy' });
+      case 'phase': return say('phase', S.phase === 'eating' ? 'The mains are on the table.' : 'Plates cleared.', 'time passed', {});
+    }
+    return null;
+  }
+
+  /* ----- events in ----- */
+  function passOffer() {          // an offer the guest saw and did not take
+    if (!S.offer) return; const o = S.offer; S.offer = null;
+    if (onHere(o.id)) return;
+    S.ignored++; S.dismissed[o.id] = (S.dismissed[o.id] || 0) + .5; log('senses', `passed over ${D[o.id].short}`);
+    if (o.anchor) { S.passed[o.anchor + ':' + o.id] = 1; S.tries[o.anchor] = (S.tries[o.anchor] || 0) + 1; }
+    if (S.ignored >= 3) { S.quietFor = 3; S.ignored = 0; S.toldQuiet = false; log('decides', 'three ideas passed over: stops proposing for three plates, the guest explores freely'); }
+  }
+  function arrive(id) {
+    const d = D[id]; S.cur = id;
+    const seen = S.seen[id] || (S.seen[id] = { views: 0, dwell: 0, cred: 0 }); seen.views++; seen.cred = 0; S.views++; S.trail.push(id);
+    if (S.quietFor > 0 && S.toldQuiet) S.quietFor--;
+    if (S.offer && S.offer.id !== id && S.offer.seen) passOffer(); else if (S.offer && S.offer.id === id) S.offer.seen = true;       // seen and left without taking it: passed
+    const tr = S.trail, n = tr.length; S.comparing = null;
+    if (n >= 3 && tr[n - 1] === tr[n - 3] && tr[n - 1] !== tr[n - 2] && D[tr[n - 1]].role === D[tr[n - 2]].role && !onHere(tr[n - 1]) && !onHere(tr[n - 2])) {
+      S.compares++; S.comparing = [tr[n - 1], tr[n - 2]]; S.certainty = clamp(S.certainty - .12); if (S.stage === 'discover') S.stage = 'choose';
+      log('senses', `comparing ${D[tr[n - 1]].short} and ${D[tr[n - 2]].short}`);
+    }
+    if (S.stage === 'arrive' && S.views > 1) S.stage = 'discover';
+    log('shows', d.name);
+  }
+  function credit(d, seen, ms) {          // interest grows with the time spent looking, up to 8 s
+    if (ms < 1500) return; const g = Math.min(ms, 8000) / 8000, v = .25 + .6 * g, add = v - (seen.cred || 0);
+    if (add > .01) { bump(d, add); learn(d, .5 * g * (add / v)); seen.cred = v; }
+  }
+  function linger(id, ms) { const seen = S.seen[id]; if (seen) credit(D[id], seen, ms); if (ms >= 3000 && S.stage === 'discover') S.stage = 'choose'; }
+  function leave(id, ms) {
+    const d = D[id], seen = S.seen[id]; if (!seen) return;
+    seen.dwell += ms; S.dwellAvg = S.dwellAvg == null ? ms : S.dwellAvg * .6 + ms * .4;
+    if (ms < 1300) { S.fast++; bump(d, -.12); if (S.fast === 4) log('senses', 'scanning quickly'); } else S.fast = 0;
+    credit(d, seen, ms);
+    if (ms >= 3000 && S.stage === 'discover') S.stage = 'choose';
+  }
+  function detail(id) { const d = D[id]; S.details++; bump(d, .35); S.certainty = clamp(S.certainty - .04); if (S.stage === 'discover' || S.stage === 'arrive') S.stage = 'choose'; log('senses', `opened ${d.short}`); }
+  function add(id, who, qty, slot) {
+    const d = D[id], idea = !who && slot == null ? ideaFor(id) : null; qty = qty || 1; let accepted = false;
+    if (idea) { who = idea.who; slot = idea.slot; }
+    if (!who) who = placeFor(id);
+    const off = who === 'mid' || own().includes(who) ? gain([{ id, who }]) : 0; if (slot == null) slot = slotOf(id);
+    for (let i = 0; i < qty; i++) S.tray.push({ k: ++S.k, id, who, r: S.round, slot });
+    if (who === 'mid' || own().includes(who)) {
+      const quick = S.cur === id && S.views <= 2;
+      S.adds++; bump(d, 1); learn(d, 1); S.certainty = clamp(S.certainty + (quick ? .3 : .2)); S.compares = 0; S.idles = Math.max(0, S.idles - 1); S.fast = 0;
+      if (d.role === 'drink' && !round().some(x => here(x) && D[x.id].role !== 'drink') && part() !== 'late' && S.stage !== 'sent' && !S.drinksFirst) { S.drinksFirst = true; log('senses', 'started with a drink: drinks-first visit'); }
+      if (S.offer && S.offer.id === id) { accepted = true; S.accepted++; S.ignored = 0; if (S.offer.anchor) S.tries[S.offer.anchor] = 2; S.offer = null; }
+      if (d.role === 'main' && S.stage !== 'sent') {            // a main is the moment for what completes it
+        S.lastMain = id; const seen = S.setSeen[id];
+        if (seen && !onHere(seen)) { S.passed[id + ':' + seen] = 1; S.tries[id] = 1; S.firstTry[id] = seen; log('senses', `took ${d.short} without the ${D[seen].short} shown with it`); }
+      }
+      Object.keys(TOGETHER).forEach(m => { if (TOGETHER[m].with === id && onHere(+m)) S.tries[m] = 2; });        // its partner is here: that main is complete
+      if (S.paced && S.stage !== 'sent') repace();
+      if (['arrive', 'discover', 'choose'].includes(S.stage)) S.stage = 'upgrade';
+      log('senses', `added ${qty > 1 ? qty + ' × ' : ''}${d.short}${who === 'mid' ? (P() > 2 ? ' for the middle' : ' to share') : P() === 2 ? ' for ' + nameOf(who) : ''}${S.stage === 'sent' ? ', ' + SLOT[slot] : ''}`);
+    } else log('table', `${GUESTS[who].name} ordered ${d.short}`);
+    return { accepted, who, qty, off, slot };
+  }
+  function repace() {            // drinks one by one: each seat's glasses are spread over the meal
+    own().forEach(w => S.tray.filter(x => x.who === w && D[x.id].role === 'drink').forEach((x, i) => { x.slot = S.paced ? Math.min(2, Math.max(PH[S.phase], i)) : slotOf(x.id); }));
+  }
+  function addSet(items) {        // a set taken whole: nothing in it was declined, and its main needs nothing more
+    let off = 0; items.forEach(x => { delete S.setSeen[x.id]; off += add(x.id, x.who, 1, x.slot).off; }); items.forEach(x => { if (D[x.id].role === 'main') S.tries[x.id] = 2; }); return { off };
+  }
+  function setPaced(v) { S.paced = v; repace(); log('senses', v ? 'asked for drinks one by one' : 'drinks all together'); }
+  function reslot(k) { const x = S.tray.find(x => x.k === k); if (x) { x.slot = x.slot >= 2 ? PH[S.phase] : x.slot + 1; log('senses', `${D[x.id].short} moved to ${SLOT[x.slot]}`); } }
+  function remove(k) { const i = S.tray.findIndex(x => x.k === k); if (i < 0) return; const x = S.tray.splice(i, 1)[0]; S.certainty = clamp(S.certainty - .1); S.dismissed[x.id] = (S.dismissed[x.id] || 0) + .5; S.wasComplete = myComplete(); S.wasAll = tableComplete(); log('senses', `took ${D[x.id].short} off`); }
+  function move(k) {             // at a table of two, a dish can change seats
+    const x = S.tray.find(x => x.k === k); if (!x || P() !== 2) return;
+    const d = D[x.id], opts = (d.share ? ['mid'] : []).concat(own()); x.who = opts[(opts.indexOf(x.who) + 1) % opts.length]; log('senses', `moved ${d.short} to ${x.who === 'mid' ? 'the middle' : nameOf(x.who)}`);
+  }
+  function jump(id, via, kind) {
+    const d = D[id];
+    if (via === 'index') { S.catInt[d.cat] = (S.catInt[d.cat] || 0) + 1; if (d.role === 'drink' && S.adds === 0 && S.views <= 3 && part() !== 'late') { S.drinksFirst = true; log('senses', 'went straight to drinks: drinks-first visit'); } else log('senses', `went straight to ${d.short}`); }
+    if (via === 'reply') { if (kind === 'lighter') { S.appetite = clamp(S.appetite - .15); S.appN++; } if (kind === 'richer') { S.appetite = clamp(S.appetite + .15); S.appN++; } log('senses', `asked to see ${d.short}`); }
+  }
+  /* did something just become true? the page asks after every change to the table */
+  function milestones() {
+    const out = [], mc = myComplete(), all = tableComplete();
+    if (mc && !S.wasComplete) { out.push('complete'); if (S.stage !== 'sent') S.stage = 'commit'; }
+    else if (all && !S.wasAll && mc && others().length) out.push('everyone');
+    S.wasComplete = mc; S.wasAll = all; return out;
+  }
+  function tableOpen() { if (S.tray.length && ['upgrade', 'choose', 'discover'].includes(S.stage)) S.stage = 'commit'; log('senses', 'opened the table'); }
+  function send() { S.sent = S.sent.concat(S.tray); S.tray = []; S.stage = 'sent'; if (S.phase === 'ordering') S.phase = 'cooking'; S.wasComplete = false; S.wasAll = false; S.offer = null; S.pin = null; S.seen = {}; S.trail = []; S.fast = 0; S.quietFor = 0; log('senses', 'sent the list'); }
+  function later() { S.phase = S.phase === 'cooking' ? 'eating' : 'after'; S.tray.forEach(x => { x.slot = Math.max(x.slot, PH[S.phase]); }); S.seen = {}; S.trail = []; S.offer = null; S.ignored = 0; S.quietFor = 0; S.fast = 0; log('time', S.phase === 'eating' ? 'the mains arrive' : 'plates are cleared'); }
+  function setParty(n) { S.ctx.party = n; S.ctx.asked = true; S.swap = {}; log('context', `table of ${WORD[n]}`); }
+  function ok() { if (S.offer) passOffer(); }
+  function pinMain(id) { S.pin = id ? { id } : null; }
+  /* ----- views for the page ----- */
+  function portion(id) {
+    const d = D[id], p = P(); if (!d.por) return '';
+    if (p === 1 || !isMid(d)) return d.por + '.';
+    const q = qtyFor(id); return q > 1 ? `${d.por} a plate. ${Cap(WORD[q])} plates for ${WORD[p]}.` : `${d.por}, enough for ${p === 2 ? 'two' : 'the table'}.`;
+  }
+  const ideaFor = id => S.stage === 'sent' ? extras().find(x => x.id === id) : null;
+  function seatFor(id) {
+    const idea = ideaFor(id), who = idea ? idea.who : placeFor(id), p = P(), price = priceIn(id, who), slot = idea ? idea.slot : slotOf(id);
+    const label = S.stage === 'sent' ? (slot === PH[S.phase] ? 'add now' : slot === 1 ? 'with the mains' : 'for after') : onHere(id) ? 'one more' : who === 'mid' ? 'add to share' : p === 2 ? `add for ${nameOf(who)}` : 'add';
+    return { who, label, price, was: D[id].price, slot };
+  }
+  function table() {
+    const mineT = S.tray.filter(here), sub = mineT.reduce((s, x) => s + D[x.id].price, 0), sentH = S.sent.filter(here);
+    const dl = deals(round()), off = dl.off - (sentH.length ? deals(sentH).off : 0), svc = Math.round((sub - off) * .08);
+    return { items: S.tray.slice(), sent: S.sent.slice(), round: round(), plan: compose(), sub, off, deals: dl.lines, svc, total: sub - off + svc, count: mineT.length, myComplete: S.stage === 'sent' ? mineT.length > 0 : myComplete(), allComplete: tableComplete(), phase: S.phase, paced: S.paced,
+      drinks: mineT.filter(x => D[x.id].role === 'drink').length,
+      seats: seats().map(w => ({ who: w, name: GUESTS[w].name, face: GUESTS[w].face, own: own().includes(w), done: own().includes(w) ? !gaps().some(g => g.who === w && g.req) && round().some(x => x.who === w) : chosen(w), has: round().some(x => x.who === w) })) };
+  }
+  function index() {
+    const n = needs(), base = { dinner: ['appetizer', 'sushi', 'main', 'soup', 'drink', 'dessert'], lunch: ['main', 'soup', 'sushi', 'appetizer', 'drink', 'dessert'], late: ['drink', 'appetizer', 'sushi', 'main', 'soup', 'dessert'] }[part()];
+    const max = Math.max(1, ...Object.values(S.catInt));
+    const weight = c => -base.indexOf(c) * .5 + 1.6 * (S.catInt[c] || 0) / max + 2 * Math.max(...DISHES.filter(d => d.cat === c).map(d => n[d.role] || 0)) * (S.tray.length ? 1 : 0);
+    const order = SECTIONS.map(s => s.id).sort((a, b) => weight(b) - weight(a));
+    const c = compose();
+    return { order, forYou: c.lines.slice(0, 3).map(l => ({ id: l.id, label: l.why })) };
+  }
+  function picture() {
+    const lean = Object.keys(S.interest).filter(f => S.interest[f] > .45).sort((a, b) => S.interest[b] - S.interest[a]).slice(0, 2);
+    const g = gaps()[0];
+    return { phase: S.phase, stage: S.stage, mode: mode(), certainty: S.certainty, appetite: S.appN ? S.appetite : null, spend: S.spendN >= 2 ? S.spend : null, lean, next: g ? g : null, drinksFirst: S.drinksFirst, quiet: S.quietFor, views: S.views, adds: S.adds, part: part(), party: P(), round: S.round };
+  }
+
+  return { S, D, opener, paths, withIt, compose, swap, speak, nextOffer, offer, setFor, sawSet, addSet, extras, deals, priceIn, pinMain, setPaced, reslot, slotOf, pace, arrive, leave, linger, detail, add, remove, move, jump, ok, milestones, tableOpen, send, later, setParty, table, index, picture, onHere, inTray, placeFor, qtyFor, gaps, facts, log, own, seats, portion, seatFor, here };
+}
+
+root.MenuEngine = { create, DISHES, D, SECTIONS, GUESTS, COMPANY, POP, PAIR, TOGETHER, SLOT, count, WORD, money };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* The page: it senses (pauses, flicks, going back, taps) and draws what the engine decides. Nothing here asks the guest a question. */
+(() => {
+'use strict';
+const E = window.MenuEngine, D = E.D, G = E.GUESTS, $ = id => document.getElementById(id);
+const phone = $('phone'), deck = $('deck'), bench = $('bench'), root = document.documentElement, setBtn = $('set');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IMG = id => `img/${id}.webp`;
+const EMB = root.classList.contains('embed');
+const emit = (type, o) => { if (!EMB) return; try { parent.postMessage(Object.assign({ mh: 1, type }, o || {}), '*'); } catch (e) {} };        // the site around the phone draws the engine from these
+const tg = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/₮/g, '<span class="tg">₮</span>');
+const money = n => tg(E.money(n));
+const tug = n => `${n.toLocaleString('en-US')} tugrik`;
+const Cap = s => s[0].toUpperCase() + s.slice(1);
+const icon = (n, s) => `<svg width="${s || 16}" height="${s || 16}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const HELLO = { lunch: 'good afternoon', dinner: 'good evening', late: 'good evening' };
+// the small face that marks the live line: Bestshot's colours. Eyes and mouth are separate so it can blink, look and smile.
+const BOT = '<svg viewBox="0 0 36 36" aria-hidden="true"><use href="#i-bs"/></svg>';        // the Bestshot mark: the menu's voice
+// the linen in each photo, sampled just under the plate; the page takes a lighter tone of it
+Object.keys(G).forEach(w => { G[w].face = G[w].name[0]; });        // guests as coloured initials
+// each dish lends the room a colour
+const SECT = { appetizer: ['#D9A43A', '#C23B2E'], sushi: ['#2A4FB8', '#D9A43A'], main: ['#C23B2E', '#2A4FB8'], soup: ['#D9A43A', '#2A4FB8'], dessert: ['#C23B2E', '#D9A43A'], drink: ['#2A4FB8', '#C23B2E'] };        // each section takes two of Bestshot's colours
+const MOOD = { 1: '#D8603B', 2: '#E06A43', 3: '#C42F3D', 4: '#23805A', 5: '#D9952E', 10: '#4F9A33', 11: '#C97A22', 12: '#D9A321', 13: '#B9592A', 20: '#86262D', 21: '#C9562A', 22: '#B98A28', 23: '#A84A27', 30: '#B97C35', 31: '#C85A2A', 40: '#5E8C34', 41: '#D85C82', 50: '#33509E', 51: '#2E9470', 52: '#D7961B', 53: '#C99417' };
+const SEC = { appetizer: 'Small plates', sushi: 'Sushi', main: 'Mains', soup: 'Soup', dessert: 'Dessert', drink: 'Drinks' };
+const LINEN = { 1: '#d1c9be', 2: '#cec4b5', 3: '#b7ab9c', 4: '#e0dcd6', 5: '#cfc6b8', 10: '#a3917c', 11: '#b7ac9b', 12: '#b0a492', 13: '#aa9c88', 20: '#9c9284', 21: '#9b8e7e', 22: '#8c8073', 23: '#b5aca0', 30: '#a0907b', 31: '#7f715f', 40: '#bdb5a7', 41: '#c6beb2', 50: '#c7c1b7', 51: '#c3baa9', 52: '#c2b7a4', 53: '#c8bba9' };
+const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const cloth = id => mix(LINEN[id], '#F3EEE5', .74);
+
+let ctx = { part: 'dinner', party: 2 };
+let eng, slides = [], at = 0, look = 0, arrivedAt = 0, paths = [], T = {}, CT = [];
+let moving = false, pending = false, dragging = false, flash = 0, sentState = null, lastSay = 0, follow = null, auto = null, noClick = 0, pin = 0, fwdId = 0, said = null, had = new Set(), curSet = null, touchedAt = 0, addAt = 0;
+
+/* ---------- pieces ---------- */
+function thumb(id, cls) {       // a round crop centred on the plate: a dish seen from above
+  const d = D[id], t = el('span', 'thumb' + (cls ? ' ' + cls : '')), im = new Image(), z = d.fz;
+  const pos = f => Math.min(0, Math.max(100 - z * 100, 50 - f * z));
+  im.src = IMG(id); im.alt = ''; im.draggable = false; im.decoding = 'async';
+  im.style.cssText = `width:${z * 100}%;height:${z * 100}%;left:${pos(d.fx)}%;top:${pos(d.fy)}%`;
+  t.append(im); return t;
+}
+function makeSlide(id) {
+  const d = D[id], s = el('article', 'plate'); s.dataset.id = id; s.setAttribute('aria-label', `${d.name}, ${tug(d.price)}`);
+  const shot = el('button', 'shot'); shot.setAttribute('aria-label', `About ${d.name}`);
+  const im = new Image(); im.src = IMG(id); im.alt = d.name; im.draggable = false; im.style.objectPosition = `${d.fx}% ${Math.min(62, d.fy + 2)}%`; shot.append(im);
+  // photo and name only: everything else is one tap away
+  shot.onclick = e => { if (slides[at] && slides[at].el === s && performance.now() - noClick > 450) { e.stopPropagation(); openDetail(id); } };
+  s.onclick = () => { const k = slides.findIndex(x => x.el === s); if (k >= 0 && k !== at && performance.now() - noClick > 450) go(k - at); };       // a card at the side comes to the middle when touched
+  const words = el('div', 'words'), desc = el('p', 'desc', d.desc + '.'), price = el('p', 'price'); price.innerHTML = money(d.price);
+  desc.append(el('span', 'for', eng.portion(id)));                 // the portion, said for this table
+  const note = el('p', 'say'), face = el('span', 'bot'); face.innerHTML = BOT; note.append(face, el('span')); note.setAttribute('aria-live', 'polite');       // the live line
+  const tick = el('span', 'tick'); tick.innerHTML = icon('check', 16); tick.setAttribute('aria-hidden', 'true');
+  words.append(el('h2', 'name', d.name), price, desc, note); s.append(shot, words, tick); if (eng.onHere(id)) s.classList.add('added'); return s;
+}
+function pushSlide(id) { const node = makeSlide(id); deck.append(node); slides.push({ id, el: node, seen: false }); }
+function setNext(id) { while (slides.length > at + 1) slides.pop().el.remove(); if (id) pushSlide(id); }
+let bgId = 0, bgK = 0;
+function paint(id) {            // the room takes the dish's colour, with its photo blurred behind the glass
+  const c = SECT[D[id].cat]; phone.style.setProperty('--tint', c[0]); phone.style.setProperty('--tint-2', c[1]); drawSugs();
+}
+function drawTabs(id) {         // the section tabs show where this dish sits, and jump between sections
+  const box = $('tabs'), cat = D[id].cat;
+  if (!box.children.length) E.SECTIONS.forEach(sec => { const b = el('button', 'tab', SEC[sec.id]); b.dataset.cat = sec.id; b.onclick = () => { const ix = eng.index(), pick = E.DISHES.filter(d => d.cat === sec.id).map(d => d.id).find(x => !eng.onHere(x)) || E.DISHES.find(d => d.cat === sec.id).id; jumpTo(pick); }; box.append(b); });
+  [...box.children].forEach(b => { const on = b.dataset.cat === cat; if ((b.getAttribute('aria-current') === 'true') !== on) { b.setAttribute('aria-current', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth' }); } });
+}
+function mark() { slides.forEach((s, k) => s.el.classList.toggle('on', k === at)); paint(slides[at].id); look = at; }
+function portions() { slides.forEach(s => { s.el.querySelector('.for').textContent = eng.portion(s.id); }); }
+const clampI = i => Math.max(0, Math.min(slides.length - 1, i));
+const step = () => slides.length ? slides[0].el.offsetWidth + (parseFloat(getComputedStyle(deck).columnGap) || 0) : deck.clientWidth;        // one card and its gap        // one card and its gap
+let home = 0;
+function openDeck(id, rise) {     // the carousel opens with a card on each side where it can: another way to go on the left, what comes next on the right
+  deck.textContent = ''; slides = []; const alt = sentState ? null : (eng.paths(id).find(p => ['favourite', 'lighter', 'richer'].includes(p.kind)) || {}).id;
+  if (alt) pushSlide(alt); pushSlide(id); at = home = alt ? 1 : 0; deck.scrollLeft = at * step(); mark();
+  if (rise && !still) slides[at].el.style.animation = 'rise .7s var(--ease)';
+}
+const blocked = () => !!phone.dataset.sheet || phone.classList.contains('greeting') || sentState === 'sending' || !$('reveal').hidden;
+const onOffer = () => !!eng.S.offer && eng.S.offer.id === slides[at].id;
+
+/* ---------- the visit ---------- */
+function start(next, opts) {
+  opts = opts || {};
+  Object.values(T).forEach(clearTimeout); T = {}; stopCompany(); if (!opts.keepAuto) stopAuto();
+  ctx = Object.assign({}, ctx, next || {});
+  eng = E.create({ part: ctx.part, party: ctx.party, unknown: !!opts.welcome }, opts.seed != null ? { seed: opts.seed } : {});
+  phone.dataset.part = ctx.part; delete phone.dataset.sheet; bench.classList.remove('open');
+  sentState = null; flash = 0; at = 0; look = 0; follow = null; moving = false; pending = false; paths = []; pin = 0; fwdId = 0; barKey = ''; had = new Set(); said = null;
+  openDeck(eng.opener());
+  drawSugs(true); drawLater(); $('hello').textContent = HELLO[ctx.part];
+  drawCrew(); drawBar();
+  emit('start', { part: ctx.part, party: ctx.party, welcome: !!opts.welcome });
+  if (opts.welcome) { phone.classList.add('greeting'); $('botHi').dataset.mood = ''; setTimeout(() => { $('botHi').dataset.mood = 'hi'; }, 700); } else begin(ctx.party);
+  drawBench();
+}
+function firstPlate() {          // the answer changes the first plate
+  const o = eng.opener(true); if (o === slides[home].id && at === home) { portions(); return; }
+  openDeck(o, true);
+}
+function begin(party) {          // the welcome is answered or skipped: the visit starts
+  phone.classList.remove('greeting');
+  if (party) { ctx.party = party; eng.setParty(party); }
+  firstPlate(); drawCrew(); barKey = '';
+  eng.arrive(slides[at].id); slides[at].seen = true; arrivedAt = performance.now(); mark(); refresh();
+  clearTimeout(T.hello); T.hello = setTimeout(() => { if (!blocked()) say(eng.speak('arrive')); }, 200);
+  schedule(2600); company(); drawBench();
+  emit('signin', { party: ctx.party, part: ctx.part, id: slides[at].id });
+}
+function setParty(n) {           // changed later, from the table
+  ctx.party = n; eng.setParty(n);
+  if (!eng.S.tray.length && at === home) { firstPlate(); if (!slides[at].seen) { eng.arrive(slides[at].id); slides[at].seen = true; arrivedAt = performance.now(); mark(); } }
+  portions(); drawCrew(); barKey = ''; drawSugs(true); refresh();
+  clearTimeout(T.hello); T.hello = setTimeout(() => { if (!blocked()) say(eng.speak('arrive')); }, 520);
+  schedule(2600); company(); drawBench();
+  emit('party', { party: n });
+}
+function refresh() {            // ask the engine what comes next, and draw it
+  if (moving) { pending = true; return; }
+  const cur = slides[at], nx = slides[at + 1], seen = nx && nx.seen, fwd = seen ? nx.id : (pin && pin !== cur.id ? pin : null);
+  paths = eng.paths(cur.id, fwd);
+  if (!seen && paths[0] && (!nx || nx.id !== paths[0].id)) setNext(paths[0].id);
+  drawBar(); drawBench();
+  $('prev').disabled = at === 0; $('next').disabled = !slides[at + 1];
+}
+function moveTo(i) {
+  const now = performance.now(), id = slides[i].id, turned = fwdId === id; eng.leave(slides[at].id, now - arrivedAt);
+  at = i; arrivedAt = now; slides[i].seen = true; pin = 0; fwdId = 0; eng.arrive(id); mark(); clearNote(i); pending = false;
+  if (turned && sentState !== 'sent') { const o = eng.nextOffer(); if (o && o.id === id) eng.offer(o); }        // the page the menu turned to: its reason goes on the page at once
+  if (onOffer()) { say(eng.speak('offer')); const nx = eng.nextOffer(id); if (nx) pin = fwdId = nx.id; }             // and the page after it is already the next idea
+  else if (sentState === 'sent') say(eng.speak('idea', { id }));
+  drawSugs();        // a plate already on the table keeps its company; a new one is shown alone first
+  refresh();
+  if (eng.picture().mode === 'browsing') { const v = eng.speak('scan'); if (v) T.scan = setTimeout(() => say(v), 450); }
+  schedule();
+  emit('view', { id, offer: onOffer() });
+}
+function go(d) { const i = at + d; if (i < 0 || i >= slides.length || blocked()) return; deck.scrollTo({ left: i * step(), behavior: still ? 'auto' : 'smooth' }); }
+function jumpTo(id, via) {
+  closeSheet(true); if (id === slides[at].id) { schedule(); return; }
+  eng.jump(id, via || 'index'); const k = slides.findIndex(s => s.id === id); if (k >= 0) go(k - at); else { setNext(id); go(1); }       // a card already in the carousel is returned to, not doubled
+}
+function advance() {            // after a choice the page turns by itself to what the table needs next. A touch in between cancels the turn, not the idea
+  if (blocked() || moving || sentState) return false; const o = eng.nextOffer(slides[at].id); if (!o) return false;
+  const k = slides.findIndex(s => s.id === o.id); pin = fwdId = o.id; if (k < 0) setNext(o.id); refresh(); if (touchedAt > addAt + 60) return false; go(k < 0 ? 1 : k - at); return true;
+}
+
+/* ---------- timing: the menu acts in pauses, never over movement ---------- */
+function schedule(hold) {
+  ['settle', 'setrow'].forEach(k => clearTimeout(T[k])); const id = slides[at].id, p = eng.pace(); hold = hold || 0;
+  T.setrow = setTimeout(() => { if (blocked() || moving || slides[at].id !== id) return; eng.linger(id, performance.now() - arrivedAt); drawSugs(); }, 60);       // what completes it arrives once the guest has settled on the plate
+  T.settle = setTimeout(() => {
+    if (blocked() || moving || slides[at].id !== id || onOffer()) return;
+    const v = eng.speak('settle', { id }); refresh(); if (v) say(v);
+  }, 420 + Math.min(hold, 900));
+  armIdle(hold);
+}
+function armIdle(hold) {
+  clearTimeout(T.idle1); clearTimeout(T.idle2); if (!slides.length || sentState === 'sent') return;
+  const id = slides[at].id, p = eng.pace(); hold = hold || 0;
+  T.idle1 = setTimeout(() => { if (blocked() || moving || slides[at].id !== id || onOffer()) return; eng.linger(id, performance.now() - arrivedAt); const v = eng.speak('idle1', { id }); refresh(); if (v) say(v); }, p.idle1 + hold);
+  T.idle2 = setTimeout(() => {         // still undecided: the way out is placed on the next page, and the page shows its edge
+    if (blocked() || moving || slides[at].id !== id) return; refresh(); const v = eng.speak('idle2', { id, paths }); if (!v) return;
+    if (!(slides[at + 1] && slides[at + 1].seen)) { pin = v.alt; fwdId = 0; refresh(); }
+    say(v); const nx = slides[at + 1]; if (nx && !still) { nx.el.classList.remove('nudge'); void nx.el.offsetWidth; nx.el.classList.add('nudge'); setTimeout(() => nx.el.classList.remove('nudge'), 1300); }
+  }, p.idle2 + hold);
+}
+
+/* ---------- the live line ---------- */
+const LOOK = { crew: [1.7, -1.9], table: [-1.5, 1.9], menu: [-1.7, -1.9] };
+function point(n) { if (!n) return; n.classList.remove('pointed'); void n.offsetWidth; n.classList.add('pointed'); setTimeout(() => n.classList.remove('pointed'), 4400); }
+function clearNote(i) { const n = slides[i].el.querySelector('.say'); clearTimeout(T.voice); clearTimeout(T.scan); n.classList.remove('on'); n.lastChild.textContent = ''; said = null; }
+function say(v) {
+  if (!v || !slides[at]) return; emit('say', { text: v.text }); const n = slides[at].el.querySelector('.say'), face = n.firstChild, span = n.lastChild; lastSay = performance.now(); said = v;
+  const show = () => {
+    span.innerHTML = tg(v.text); n.classList.add('on');
+    face.dataset.mood = v.mood === 'calm' && eng.picture().quiet ? 'quiet' : v.mood; face.classList.remove('talk'); void face.offsetWidth; if (v.mood !== 'happy' && v.mood !== 'hi') face.classList.add('talk');
+    const g = LOOK[v.look] || [0, 0]; face.style.setProperty('--lx', g[0] + 'px'); face.style.setProperty('--ly', g[1] + 'px');
+    if (v.look === 'crew') point($('crewBtn')); else if (v.look === 'table') point($('tableBtn')); else if (v.look === 'menu') point($('menuBtn'));
+    clearTimeout(T.mood); if (v.mood !== 'calm') T.mood = setTimeout(() => { face.dataset.mood = eng.picture().quiet ? 'quiet' : 'calm'; }, 2200);
+    drawBench();
+  };
+  clearTimeout(T.voice);
+  if (n.classList.contains('on') && !still) { n.classList.remove('on'); T.voice = setTimeout(show, 120); } else show();
+}
+
+/* ---------- what completes the plate in front, at the price they make together ---------- */
+let setKey = '';
+function drawSet(s) {
+  curSet = s; const key = s ? s.key + '|' + s.price : ''; if (key === setKey) return; setKey = key; setBtn.textContent = '';
+  if (!s) { setBtn.hidden = true; return; }
+  const cur = slides[at].id, st = el('span', 'stack'), tx = el('span', 'tx'), why = el('small'), pr = el('span', 'pr'), pl = el('span', 'pl');
+  s.items.filter(x => x.id !== cur).filter((x, i, all) => all.findIndex(y => y.id === x.id) === i).slice(0, 3).forEach(x => st.append(thumb(x.id)));
+  why.innerHTML = (s.off ? `<span class="save">Save ${tg(E.money(s.off))}</span><span>${s.big ? 'Tap to see it' : 'as a set'}</span>` : `<span>${tg(Cap(s.why))}</span>`); tx.append(el('b', '', Cap(s.title)), why);
+  pr.innerHTML = money(s.price) + (s.off ? `<s>${money(s.list)}</s>` : ''); pl.innerHTML = icon(s.big ? 'r' : 'plus', 16);
+  setBtn.append(st, tx, pr, pl); setBtn.hidden = false; setBtn.className = 'set' + (s.big ? ' whole' : ''); void setBtn.offsetWidth; setBtn.classList.add('in');
+  setBtn.setAttribute('aria-label', `${s.big ? 'See' : 'Add'} ${s.title}: ${s.items.map(x => D[x.id].name).join(', ')}. ${tug(s.price)}${s.off ? ', ' + tug(s.off) + ' less together' : ''}`);
+  if (!s.big && !eng.onHere(cur)) eng.sawSet(cur, s.partner);
+}
+function drawSugs(off) {         // what goes with the dish in front: two tiles, the saving in red, always in view
+  const box = $('sugs'); if (!slides[at]) return; const id = slides[at].id;
+  if (off || blocked() || moving) { if (off) { box.textContent = ''; box.dataset.k = ''; } return; }
+  const tiles = [], quiet = eng.picture().quiet > 0;
+  if (sentState === 'sent') eng.extras().filter(x => x.id !== id).slice(0, 2).forEach(x => tiles.push({ k: 'x' + x.id, items: [{ id: x.id, who: x.who, slot: x.slot }], name: D[x.id].name, price: D[x.id].price, tag: Cap(E.SLOT[x.slot]), hint: true }));
+  else if (!quiet) {
+    const s = eng.setFor(id);
+    if (s && s.big) tiles.push({ k: 'T' + s.key, big: true, set: s, items: s.items, name: Cap(s.title), price: s.price, list: s.list, tag: s.off ? `Save ${E.money(s.off)}` : '' });
+    else if (s) { tiles.push({ k: 'S' + s.key, set: s, items: s.items, name: `With ${D[s.partner].short}`, price: s.price, list: s.list, tag: s.off ? `Save ${E.money(s.off)}` : '' }); }
+    eng.withIt(id).filter(c => !tiles.some(t => t.items.some(x => x.id === c.id && x.id !== id))).slice(0, 2 - tiles.length).forEach(c => tiles.push({ k: 'W' + c.id, items: [{ id: c.id, who: c.who }], name: D[c.id].name, price: eng.priceIn(c.id, c.who), list: D[c.id].price, tag: c.off ? `Save ${E.money(c.off)}` : c.raw >= .4 ? 'Most add it' : '', hint: !c.off }));
+  }
+  const key = tiles.map(t => t.k + t.price).join('|'); if (box.dataset.k === key) return; box.dataset.k = key; box.textContent = '';
+  tiles.forEach(t => {
+    const b = el('button', 'sug'), st = el('span', 'stack' + (t.items.length > 2 ? ' many' : '')), tx = el('span', 'tx'), pr = el('span', 'pr');
+    t.items.filter(x => x.id !== id || t.items.length === 1).filter((x, i, a) => a.findIndex(y => y.id === x.id) === i).slice(0, 2).forEach(x => st.append(thumb(x.id)));
+    pr.innerHTML = money(t.price) + (t.list > t.price ? `<s>${money(t.list)}</s>` : ''); tx.append(el('b', '', t.name), pr); b.append(st, tx);
+    if (t.tag) b.append(el('span', 'save' + (t.hint ? ' hint' : ''), t.tag));
+    b.setAttribute('aria-label', `${t.big ? 'See' : 'Add'} ${t.name}, ${tug(t.price)}${t.tag ? '. ' + t.tag : ''}`);
+    b.onclick = () => {
+      if (t.big) { openTable(true, id); return; }
+      b.classList.add('done');
+      if (t.set) { curSet = t.set; takeSet(st.firstChild); }
+      else add(t.items[0].id, st.firstChild, t.items[0].who, 1, t.items[0].slot);
+    };
+    box.append(b);
+  });
+}
+function takeSet() {
+  const s = curSet; if (!s) return;
+  if (s.big) { openTable(true, slides[at].id); return; }
+  const cur = slides[at].id;
+  s.items.forEach(x => fly(x.id, x.id === cur ? slides[at].el.querySelector('.shot') : $('sugs').querySelector('.thumb')));
+  const r = eng.addSet(s.items); emit('add', { id: cur, ids: s.items.map(x => x.id), off: r.off }); after(cur, eng.speak('add', { ids: s.items.map(x => x.id), id: cur, who: s.items[0].who, off: r.off }));
+}
+
+/* ---------- adding: reward, then the page turns to the next thing this table needs ---------- */
+function fly(id, from) {
+  if (still || !from) return;
+  const a = from.getBoundingClientRect(), b = $('tableBtn').getBoundingClientRect(), p = phone.getBoundingClientRect(), size = Math.max(40, Math.min(150, Math.min(a.width, a.height) * .55));
+  const f = thumb(id, 'fly'); f.style.cssText = `width:${size}px;left:${a.left - p.left + a.width / 2 - size / 2}px;top:${a.top - p.top + a.height / 2 - size / 2}px`; phone.append(f);
+  const dx = b.left + 29 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transform = `translate(${dx}px,${dy}px) scale(${42 / size})`; f.style.opacity = 0; }));
+  setTimeout(() => f.remove(), 520);
+}
+function add(id, from, who, qty, slot) {
+  const r = eng.add(id, who, qty, slot);
+  emit('add', { id, who: r.who, accepted: r.accepted, off: r.off });
+  fly(id, from || slides[at].el.querySelector('.shot'));
+  after(id, eng.speak('add', { id, who: r.who, qty: r.qty, accepted: r.accepted, off: r.off, slot: r.slot }));
+  if (!sentState && D[id].role === 'main' && !r.accepted) { const o = eng.nextOffer(); if (o && o.anchor === id) { follow = null; clearTimeout(T.follow); T.reveal = setTimeout(() => reveal(o), still ? 0 : 420); } }
+}
+const BURST = ['#C23B2E', '#2A4FB8', '#D9A43A', '#FFFFFF', '#111111'];
+function reveal(o) {             // the moment after a choice: the dish that completes it, unlocked at its set price
+  eng.offer(o); const d = D[o.id], a = D[o.anchor], price = eng.priceIn(o.id, o.who), box = $('reveal');
+  $('rvK').textContent = o.off ? `Unlocked with your ${a.short}` : `Goes with your ${a.short}`;
+  $('rvShot').textContent = ''; $('rvShot').append(thumb(o.id)); $('rvName').textContent = d.name;
+  $('rvPrice').innerHTML = `<b>${money(price)}</b>` + (price < d.price ? `<s>${money(d.price)}</s>` : '');
+  $('rvWhy').innerHTML = tg(Cap(o.why) + '.');
+  $('rvAdd').innerHTML = `${icon('plus', 18)}<span>Add ${d.short}${ctx.party === 2 ? (o.who === 'mid' ? ' to share' : o.who === 'you' ? ' for you' : ' for ' + G[o.who].name) : ''}</span>`;
+  const cf = $('confetti'); cf.textContent = '';
+  if (!still) for (let i = 0; i < 26; i++) { const p = el('i'), ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 120, w = 8 + Math.random() * 16; p.style.cssText = `--c:${BURST[i % 5]};--w:${w}px;--h:${Math.random() < .5 ? w : w * .45}px;--x:${Math.cos(ang) * dist}px;--y:${Math.sin(ang) * dist - 40}px;--r:${(Math.random() - .5) * 400}deg;animation-delay:${Math.random() * 80}ms`; cf.append(p); }
+  box.hidden = false; drawBench();
+  emit('upsell', { id: o.id, anchor: o.anchor, off: o.off || 0, why: o.why, price });
+  $('rvAdd').onclick = () => { box.hidden = true; add(o.id, $('rvAdd'), o.who, 1); };
+  $('rvNo').onclick = () => { emit('pass', { id: o.id }); box.hidden = true; eng.ok(); drawBench(); addAt = performance.now(); if (!advance()) drawSugs(); };
+}
+function after(id, reward) {
+  const tb = $('tableBtn'), cur = slides[at].id; addAt = performance.now();
+  if (id === cur) { flash = id; clearTimeout(T.flash); T.flash = setTimeout(() => { flash = 0; drawBar(); }, 1000); }
+  setTimeout(() => { tb.classList.remove('hit'); void tb.offsetWidth; tb.classList.add('hit'); }, still ? 0 : 340);
+  say(reward);
+  const ms = eng.milestones();
+  ['settle', 'setrow', 'idle1', 'idle2'].forEach(k => clearTimeout(T[k])); drawSugs(true); refresh(); drawCrew(); slides.forEach(x => x.el.classList.toggle('added', eng.onHere(x.id)));
+  follow = () => {
+    follow = null; const v = ms.includes('complete') ? eng.speak('complete') : ms.includes('everyone') ? eng.speak('everyone') : null;
+    if (v) { say(v); refresh(); return; }
+    if (sentState) { refresh(); return; }
+    if (!advance()) { drawSugs(); armIdle(); }
+  };
+  clearTimeout(T.follow); T.follow = setTimeout(() => { if (follow && !blocked()) follow(); }, 800);
+}
+
+/* ---------- the bar ---------- */
+let barKey = '';
+const commit0 = t => t.myComplete && sentState !== 'sending';
+function drawBar() {
+  if (!slides.length) return;
+  const cur = D[slides[at].id], t = eng.table(), tb = $('tableBtn'), c = $('cta'), mine = t.items.filter(eng.here), commit = commit0(t);
+  const show = mine.slice(commit ? -2 : -1), sent = sentState === 'sent' && !t.items.length;
+  const key = show.map(x => x.k).join(',') + '|' + mine.length + '|' + commit + '|' + sent + '|' + ctx.party + '|' + t.off;
+  if (key !== barKey) {
+    const hadK = barKey.split('|')[0].split(','); barKey = key; tb.textContent = '';
+    if (show.length) { const st = el('span', 'stack'); show.forEach(x => { const th = thumb(x.id); if (!hadK.includes(String(x.k))) th.classList.add('new'); st.append(th); }); if (!commit && mine.length) st.append(el('i', 'n', mine.length)); tb.append(st); }
+    else if (!sent) { const nn = el('span', 'none'); nn.innerHTML = icon('bag', 22); tb.append(nn); }
+    phone.toggleAttribute('data-sent', sent);
+    const lbl = el('span', 'lbl');
+    if (sent) { lbl.innerHTML = icon('check', 18); tb.style.paddingLeft = '16px'; tb.append(lbl, el('span', 'lbl', 'Order sent')); }
+    else { tb.style.paddingLeft = ''; const items = `${mine.length} item${mine.length === 1 ? '' : 's'}`; if (commit) lbl.innerHTML = `${sentState === 'sent' ? 'Send extras' : 'Review order'}<small>${items} · ${tg(E.money(t.sub - t.off))}</small>`; else if (mine.length) lbl.innerHTML = `${tg(E.money(t.sub - t.off))}<small>${items} · View order</small>`; else lbl.innerHTML = 'Your order<small>Empty</small>'; tb.append(lbl); }
+    tb.setAttribute('aria-label', sent ? 'Sent. Open the table' : mine.length ? `The table: ${mine.length} dishes, ${tug(t.sub - t.off)}. ${commit ? 'Ready to send' : 'Open'}` : 'The table is empty. Open');
+    $('bar').classList.toggle('commit', commit);
+  }
+  const seat = eng.seatFor(cur.id), has = eng.onHere(cur.id), tight = commit || phone.clientWidth < 384;
+  const short = Cap(sentState === 'sent' ? seat.label : has ? 'add another' : 'add'), long = Cap(has && sentState !== 'sent' ? 'add another' : seat.label === 'add' ? 'add to order' : seat.label);
+  c.classList.toggle('quiet', has && flash !== cur.id && sentState !== 'sent');
+  c.innerHTML = flash === cur.id ? `<span>Added</span><span class="amt">${icon('check', 20)}</span>` : `<span>${tight ? short : long}</span><span class="amt">${commit ? icon('plus', 18) : (seat.price < seat.was ? `<s>${money(seat.was)}</s>` : '') + money(seat.price)}</span>`;
+  c.setAttribute('aria-label', `${Cap(seat.label)}: ${cur.name}, ${tug(seat.price)}`);
+  const pe = slides[at].el.querySelector('.price'), ph = money(seat.price) + (seat.price < seat.was ? `<s>${money(seat.was)}</s>` : ''); if (pe.innerHTML !== ph) pe.innerHTML = ph;       // the price on the page is the price at this table
+}
+function drawCrew(bump) {
+  const box = $('crewBtn'), t = eng.table(); box.textContent = '';
+  const fs = el('span', 'faces'); t.seats.forEach(s => { const f = el('span', 'face' + (s.who === bump ? ' bump' : '') + (s.done ? ' done' : ''), s.face); f.dataset.w = s.who; f.setAttribute('aria-hidden', 'true'); fs.append(f); });
+  box.append(fs);
+  box.setAttribute('aria-label', `Table 12, ${ctx.party} ${ctx.party === 1 ? 'guest' : 'guests'}. Open the order`);
+}
+
+/* ---------- at a table of four, the others choose on their own phones ---------- */
+function company() {
+  stopCompany(); if (ctx.party < 3) return;
+  E.COMPANY[ctx.part].forEach(([s, who, id]) => CT.push(setTimeout(() => {
+    if (sentState) return;
+    eng.add(id, who); drawCrew(who); emit('company', { who, id }); const ms = eng.milestones();
+    const v = ms.includes('everyone') ? eng.speak('everyone') : eng.speak('companion', { who, id });
+    if (v && !blocked() && !follow && !moving && (v.key !== 'companion' || (performance.now() - lastSay > 4000 && !onOffer()))) say(v); else point($('crewBtn'));
+    if (phone.dataset.sheet === 'table') drawTable(); else if (!blocked() && !onOffer() && curSet) drawSugs();       // what sits under the plate follows their picks
+    refresh();
+  }, s * (EMB ? 320 : 1000))));        // embedded, the others choose a little faster
+}
+function stopCompany() { CT.forEach(clearTimeout); CT = []; }
+
+/* ---------- sheets ---------- */
+function openSheet(name) { phone.dataset.sheet = name; ['settle', 'setrow', 'idle1', 'idle2', 'tidle', 'hello'].forEach(k => clearTimeout(T[k])); }
+function closeSheet(quiet) {
+  if (!phone.dataset.sheet) return; const was = phone.dataset.sheet; delete phone.dataset.sheet; if (was === 'table') emit('close', {}); clearTimeout(T.tidle); eng.pinMain(null);
+  if (sentState === 'sending') undo();
+  drawBar(); if (quiet) return;
+  refresh(); drawCrew();
+  if (follow) { clearTimeout(T.follow); T.follow = setTimeout(() => { if (follow && !blocked()) follow(); }, 450); return; }
+  const id = slides[at].id; setKey = '?'; drawSugs(); schedule();
+}
+function openDetail(id) {
+  const d = D[id], body = $('detailBody'); eng.detail(id); $('detailName').textContent = d.name; body.textContent = '';
+  const dp = el('p', 'd-price'); dp.innerHTML = money(eng.priceIn(id)); body.append(dp, el('p', 'd-lead', `${d.desc}. ${eng.portion(id)}`));
+  const fct = eng.facts(D[id])[0]; if (fct) { const t = el('p', 'told'), f = el('span', 'bot'), tx = el('span'); f.innerHTML = BOT; tx.innerHTML = tg(fct[1]); t.append(f, tx); body.append(t); }
+  const facts = el('ul', 'd-facts'); [[d.kcal, 'kcal'], [d.pr + ' g', 'protein'], [d.cb + ' g', 'carbs'], [d.ft + ' g', 'fat']].forEach(([n, u]) => { const li = el('li'); li.append(el('b', '', n), el('span', '', u)); facts.append(li); }); body.append(facts);
+  const tags = d.tags.map(t => ({ chef: 'chef’s pick', signature: 'house signature', popular: 'popular' })[t]).concat(d.share ? ['good to share'] : []);
+  if (tags.length) { const ul = el('ul', 'd-tags'); tags.forEach(t => ul.append(el('li', '', t))); body.append(ul); }
+  const pr = sentState ? null : eng.withIt(id)[0];
+  if (pr) {            // the one thing that goes with it, with its reason
+    const p = D[pr.id], w = el('div', 'with'), tx = el('div'), b = el('button', 'mini'), th = thumb(p.id), why = el('p'); why.innerHTML = tg(Cap(pr.line) + '.');
+    tx.append(el('h3', '', p.name), why);
+    b.innerHTML = `${icon('plus', 14)}${money(p.price)}`; b.setAttribute('aria-label', `Add ${p.name}, ${tug(p.price)}`);
+    b.onclick = () => { eng.add(p.id, pr.who); eng.milestones(); drawBar(); b.disabled = true; b.innerHTML = icon('check', 16); };
+    w.append(th, tx, b); body.append(w);
+  }
+  const big = $('detailAdd'), seat = eng.seatFor(id);
+  big.innerHTML = `<span>${Cap(seat.label === 'add' ? 'add to order' : seat.label)}</span><span class="amt">${seat.price < seat.was ? `<s>${money(seat.was)}</s>` : ''}${money(seat.price)}</span>`;
+  big.onclick = () => { closeSheet(true); add(id); };
+  body.scrollTop = 0; openSheet('detail'); drawBench();
+}
+function openMenu() {
+  const ix = eng.index(), body = $('menuBody'), cur = slides[at].id; body.textContent = '';
+  if (ix.forYou.length) {
+    const fy = el('div', 'sec'); fy.style.marginTop = '2px'; fy.append(el('h3', '', sentState ? 'Still to come' : ctx.party > 1 ? 'Picked for your table' : 'Picked for you'));
+    const grid = el('div', 'for-you');
+    ix.forYou.forEach(p => { const b = el('button', 'fy'), lb = el('span'); lb.innerHTML = tg(Cap(p.label)); b.dataset.id = p.id; b.append(thumb(p.id), el('b', '', D[p.id].name), lb); b.onclick = () => jumpTo(p.id); grid.append(b); });
+    fy.append(grid); body.append(fy);
+  }
+  ix.order.forEach(c => {
+    const sec = el('div', 'sec'); sec.append(el('h3', '', SEC[c]));
+    E.DISHES.filter(d => d.cat === c).forEach(d => {
+      const b = el('button', 'row'), tx = el('span'), p = el('span', 'p'), pi = eng.priceIn(d.id); b.dataset.id = d.id;
+      tx.append(el('b', '', d.name), el('small', '', d.desc));
+      if (eng.onHere(d.id)) { p.className = 'p on-t'; p.textContent = 'on the table'; } else p.innerHTML = (pi < d.price ? `<s>${money(d.price)}</s> ` : '') + money(pi);       // the menu reprices around what is already chosen
+      b.append(thumb(d.id), tx, p); b.setAttribute('aria-current', d.id === cur); b.onclick = () => jumpTo(d.id); sec.append(b);
+    });
+    body.append(sec);
+  });
+  const link = el('button', 'bench-link', 'Test controls'); link.onclick = () => { closeSheet(true); bench.classList.add('open'); }; body.append(link);
+  body.scrollTop = 0; openSheet('menu');
+}
+
+/* ---------- the table, from above: seats, plates, what the menu would add, and when things come ---------- */
+function openTable(fresh, pinId) { eng.tableOpen(); eng.pinMain(pinId || null); if (fresh) had = new Set(); drawTable(); $('tableBody').scrollTop = 0; openSheet('table'); armTableIdle(); drawBench(); emit('table', {}); }
+function armTableIdle() { clearTimeout(T.tidle); T.tidle = setTimeout(() => { const r = $('ready'); if (r && !r.disabled && !sentState && eng.table().myComplete) r.classList.add('breathe'); }, 5000); }
+function drawMap(t, lines) {
+  const p = ctx.party, W = Math.min(phone.clientWidth, 390) - 28, z = phone.clientHeight < 700 ? .8 : 1, H = Math.round((p === 1 ? 160 : p === 2 ? 296 : 316) * z), cx = W / 2, cy = H / 2, map = el('div', 'map'); map.style.height = H + 'px';
+  const SEAT = p === 1 ? { you: [cx, H - 24] } : p === 2 ? { g2: [cx, 24], you: [cx, H - 24] } : { g3: [cx, 23], you: [cx, H - 23], g2: [28, cy], g4: [W - 28, cy] };
+  t.seats.forEach(s => { const n = el('div', 'seat' + (s.done ? ' done' : '') + (p > 2 && SEAT[s.who][1] === cy ? ' col' : '')); n.style.left = SEAT[s.who][0] + 'px'; n.style.top = SEAT[s.who][1] + 'px'; const f = el('span', 'face', s.face); f.dataset.w = s.who; n.append(f, el('span', '', s.who === 'you' ? 'You' : s.name)); map.append(n); });
+  const all = t.round.map(x => ({ id: x.id, who: x.who, k: 'k' + x.k })).concat(lines.map(l => ({ id: l.id, who: l.who, k: l.key + ':' + l.id, ghost: l })));
+  const ORD = { starter: 0, main: 1, dessert: 2, drink: 3 }, of = w => all.filter(x => x.who === w).sort((a, b) => ORD[D[a.id].role] - ORD[D[b.id].role]);
+  const place = (list, x0, y0, across, room, base) => {       // a row or column of plates, shrunk to fit
+    const s = list.map(x => Math.round(base * z * (D[x.id].role === 'drink' ? .74 : D[x.id].role === 'dessert' ? .88 : 1))), gap = 7, tot = s.reduce((a, b) => a + b, 0) + gap * (list.length - 1), k = Math.min(1, room / tot); let pos = -tot * k / 2;
+    list.forEach((x, i) => { const zz = s[i] * k, c = pos + zz / 2; x.s = zz; x.x = across ? x0 + c : x0; x.y = across ? y0 : y0 + c; pos += zz + gap * k; });
+  };
+  const mids = of('mid'), two = p > 2 && mids.length > 3, top = two ? mids.slice(0, Math.ceil(mids.length / 2)) : mids, low = two ? mids.slice(top.length) : [], mw = p === 2 ? W - 60 : W - 222;
+  if (p > 1) { const tray = el('div', 'tray'); tray.style.width = (p === 2 ? Math.max(120, Math.min(mw, mids.length * 58) + 30) : mw + 16) + 'px'; tray.style.height = Math.round((two ? 112 : 66) * z) + 'px'; map.append(tray); }       // the middle of the table: what is shared sits here
+  if (p === 1) place(of('you'), cx, 64 * z, true, W - 36, 66);
+  else if (p === 2) { place(of('g2'), cx, 82 * z + 4, true, W - 44, 60); place(mids, cx, cy, true, mw, 50); place(of('you'), cx, H - 82 * z - 4, true, W - 44, 60); }
+  else { place(of('g3'), cx, 74 * z + 4, true, W - 150, 46); place(of('you'), cx, H - 76 * z - 4, true, W - 120, 54); place(of('g2'), 70, cy, false, H - 150 * z, 40); place(of('g4'), W - 70, cy, false, H - 150 * z, 40); place(top, cx, two ? cy - 24 * z : cy, true, mw, 42); place(low, cx, cy + 24 * z, true, mw, 42); }
+  let i = 0;
+  all.forEach(x => {
+    const fresh = !had.has(x.k), b = el(x.ghost ? 'button' : 'span', 'dish' + (x.ghost ? ' ghost' : '') + (fresh ? ' in' : ''));
+    b.style.cssText = `--s:${x.s.toFixed(1)}px;left:${x.x.toFixed(1)}px;top:${x.y.toFixed(1)}px;--i:${fresh ? i++ : 0}`; b.append(thumb(x.id));
+    if (x.ghost) { b.setAttribute('aria-label', `Add ${D[x.id].name}`); b.onclick = () => addLine(x.ghost); } else b.setAttribute('aria-hidden', 'true');
+    map.append(b);
+  });
+  had = new Set(all.map(x => x.k)); return map;
+}
+function drawMeal(t, lines) {    // once the order is in: what comes when, and what could still join it
+  const box = el('div', 'meal'), ph = { cooking: 0, eating: 1, after: 2 }[t.phase] || 0, all = t.sent.concat(t.items).filter(eng.here);
+  E.SLOT.forEach((name, i) => {
+    const row = el('div', 'stop' + (i === ph ? ' now' : i < ph ? ' past' : '')), pl = el('div', 'plates');
+    all.filter(x => x.slot === i).forEach(x => { const s = el('span', 'dish'); s.append(thumb(x.id)); pl.append(s); });
+    lines.filter(l => l.slot === i).forEach(l => { const b = el('button', 'dish ghost'); b.append(thumb(l.id)); b.setAttribute('aria-label', `Add ${D[l.id].name}, ${name}`); b.onclick = () => addLine(l); pl.append(b); });
+    row.append(el('b', '', i === ph && ph ? 'Now' : Cap(name)), pl); box.append(row);
+  });
+  return box;
+}
+const PHI = { ordering: 0, cooking: 0, eating: 1, after: 2 };
+const seatName = w => w === 'mid' ? (ctx.party > 2 ? 'the middle' : 'to share') : w === 'you' ? 'You' : G[w].name;
+function rowsFor(items, editable, timed) {
+  const frag = document.createDocumentFragment();
+  ['mid'].concat(Object.keys(G)).forEach(w => {
+    const list = items.filter(x => x.who === w); if (!list.length) return;
+    const head = el('div', 'who'), sum = el('span'); sum.innerHTML = money(list.reduce((s, x) => s + D[x.id].price, 0));
+    const hf = el('span', 'face', w === 'mid' ? '+' : G[w].face); hf.dataset.w = w; head.append(hf, el('span', '', w === 'mid' ? 'Shared' : Cap(seatName(w))), sum); frag.append(head);
+    list.forEach(x => {
+      const d = D[x.id], r = el('div', 'row'), tx = el('span'), end = el('span', 'end'), p = el('span', 'p'); p.innerHTML = money(d.price);
+      tx.append(el('b', '', d.name)); end.append(p);
+      if (editable && eng.here(x)) {
+        if (timed && (d.role === 'drink' || sentState === 'sent')) { const sn = sentState === 'sent' && x.slot === PHI[eng.picture().phase] ? 'now' : E.SLOT[x.slot], wn = el('button', 'seatof', sn); wn.setAttribute('aria-label', `${d.name} comes ${sn}. Change`); wn.onclick = () => { eng.reslot(x.k); drawTable(); }; tx.append(wn); }       // when it comes
+        else if (ctx.party === 2 && !sentState) { const o = (d.share ? ['mid'] : []).concat(['you', 'g2']), nx = o[(o.indexOf(w) + 1) % o.length], mv = el('button', 'seatof', nx === 'mid' ? 'Share it instead' : `Move to ${nx === 'you' ? 'you' : G[nx].name}`); mv.onclick = () => { eng.move(x.k); eng.milestones(); drawTable(); refresh(); drawCrew(); }; tx.append(mv); }
+        const rm = el('button', 'rm'); rm.innerHTML = icon('x', 12); rm.setAttribute('aria-label', `Take ${d.name} off the table`); rm.onclick = () => { eng.remove(x.k); drawTable(); refresh(); drawCrew(); armTableIdle(); }; end.append(rm);
+      }
+      r.append(thumb(d.id), tx, end); frag.append(r);
+    });
+  });
+  return frag;
+}
+function landed(ms, key) { if (ms.length || key) follow = () => { follow = null; say(eng.speak(key || ms[0])); drawSugs(true); refresh(); }; drawTable(); refresh(); drawCrew(); armTableIdle(); }
+function addLine(l) { eng.add(l.id, l.who, 1, l.slot); emit('add', { id: l.id, who: l.who }); landed(eng.milestones()); }
+function addAll(lines) { eng.addSet(lines); emit('addall', { ids: lines.map(l => l.id) }); eng.milestones(); landed([], 'planned'); $('tableBody').scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); }
+function drawTable() {
+  const t = eng.table(), body = $('tableBody'), foot = $('tableFoot'), p = ctx.party; body.textContent = ''; foot.textContent = '';
+  const sent = sentState === 'sent', sending = sentState === 'sending', lines = sending ? [] : t.plan.lines;
+  $('tableTitle').textContent = sent ? 'Order sent' : !t.round.some(eng.here) && lines.length ? Cap(t.plan.title) : 'Your order';
+  if (!eng.S.ctx.asked && !sent && !sending) {            // skipped at the door: the table can still be told how many it seats
+    const row = el('div', 'pace'), seg = el('div', 'seg'); row.style.margin = '0 0 12px'; row.append(el('span', '', 'How many are you'));
+    [['one', 1], ['two', 2], ['four', 4]].forEach(([name, n]) => { const b = el('button', '', name); b.onclick = () => { setParty(n); drawTable(); }; seg.append(b); }); row.append(seg); body.append(row);
+  }
+  if (sent) body.append(el('p', 'd-lead', 'A waiter comes over to confirm. You pay at the table, as usual.'), drawMeal(t, lines));        // sending is not ordering
+  else body.append(drawMap(t, lines));
+  if (!sent && !sending && t.drinks >= 1 && ctx.part !== 'lunch') {        // drinks can come all at once, or one by one over the meal
+    const pace = el('div', 'pace'), seg = el('div', 'seg'); pace.append(el('span', '', 'Drinks come'));
+    [['All together', false], ['One by one', true]].forEach(([name, v]) => { const b = el('button', '', name); if (v) b.id = 'paceOn'; b.setAttribute('aria-pressed', t.paced === v); b.onclick = () => { eng.setPaced(v); drawTable(); }; seg.append(b); });
+    pace.append(seg); body.append(pace);
+  }
+  if (lines.length) {      // what the menu would add, each with its reason and its time; nothing lands without a tap
+    const told = el('p', 'told'), face = el('span', 'bot'), tx = el('span'); face.innerHTML = BOT; face.dataset.mood = 'calm'; tx.innerHTML = tg(t.plan.say); told.append(face, tx); body.append(told);
+    lines.forEach(l => {
+      const d = D[l.id], r = el('div', 'row sug'), tx = el('span'), end = el('span', 'end'), b = el('button', 'mini'), why = el('small');
+      why.innerHTML = tg((l.who !== 'mid' && p === 2 ? `For ${l.who === 'you' ? 'you' : G[l.who].name}. ` : '') + Cap(l.why) + '.' + (sent ? ` ${l.slot === PHI[t.phase] ? 'Now' : Cap(E.SLOT[l.slot])}.` : '')); tx.append(el('b', '', d.name), why);
+      if (l.alts > 1) { const sw = el('button', 'sw'); sw.innerHTML = icon('swap', 15); sw.setAttribute('aria-label', `Something else instead of ${d.name}`); sw.onclick = () => { eng.swap(l.key); drawTable(); }; end.append(sw); }
+      b.innerHTML = `${icon('plus', 13)}${money(d.price)}`; b.setAttribute('aria-label', `Add ${d.name}, ${tug(d.price)}`); b.onclick = () => addLine(l); end.append(b);
+      r.append(thumb(d.id), tx, end); body.append(r);
+    });
+  } else if (!t.round.length) body.append(el('p', 'empty', 'Nothing here yet. Add a dish and it lands on the table.'));
+  body.append(rowsFor(sent ? t.items : t.round.filter(x => eng.here(x) || p > 2), !sending, sent || t.paced));
+  if (t.count) {
+    const sum = el('div', 'sum'), line = (a, b, cls, neg) => { const x = el('span', cls, a), y = el('span', cls); y.innerHTML = (neg ? '−' : '') + money(b); sum.append(x, y); };
+    line(sent ? 'Extras' : p > 2 ? 'Your dishes and the middle' : 'Dishes', t.sub); if (t.off) t.deals.forEach(d => line(d.text, d.off, 'less', true)); line('Service 8%', t.svc); line('Total', t.total, 't'); body.append(sum);
+  }
+  const b = el('button', 'big'), offer = !sent && lines.length && (!t.count || lines.some(l => l.req));
+  if (sending) { b.id = 'ready'; b.innerHTML = '<i class="fill"></i><span>Sending to kitchen</span>'; b.classList.add('count'); b.onclick = undo; const u = el('button', 'undo', 'Undo'); u.onclick = undo; foot.append(b, u); }
+  else if (offer) {
+    b.id = 'addAll'; b.classList.add('offer'); b.innerHTML = `<span>${t.count ? 'Add the rest' : 'Add all to order'}</span><span class="amt">${t.plan.off ? `<s>${money(t.plan.list)}</s>` : ''}${money(t.plan.total)}</span>`; b.onclick = () => addAll(lines); foot.append(b);
+    if (t.count) { const u = el('button', 'undo', 'Send what’s here'); u.id = 'ready'; u.onclick = ready; foot.append(u); }
+  } else if (sent && !t.count) { b.innerHTML = '<span>Back to menu</span>'; b.onclick = () => closeSheet(); foot.append(b); }
+  else { b.id = 'ready'; b.disabled = !t.count; b.innerHTML = `<span>${sent ? 'Send extras' : 'Send to kitchen'}</span>${t.count ? `<span class="amt">${money(t.total)}</span>` : ''}`; b.onclick = ready; foot.append(b); }
+}
+let wasSent = null;
+function ready() {               // four seconds to change your mind, then it goes to the staff
+  if (sentState === 'sending' || !eng.table().count) return;
+  wasSent = sentState; sentState = 'sending'; drawTable(); const b = $('ready'); b.classList.remove('count'); void b.offsetWidth; b.classList.add('count');
+  T.send = setTimeout(() => { const first = !wasSent; eng.send(); sentState = 'sent'; stopCompany(); drawTable(); drawBar(); drawSugs(true); drawLater(); emit('sent', {}); follow = first ? () => { follow = null; casual('sent'); } : null; drawBench(); $('tableBody').scrollTop = 0; }, still ? 500 : 4000);
+}
+function undo() { clearTimeout(T.send); if (sentState === 'sending') sentState = wasSent; if (phone.dataset.sheet === 'table') { drawTable(); armTableIdle(); } }
+function casual(key) {           // the order is in: the menu opens on what could still come, and leaves the guest to look around
+  ['settle', 'setrow', 'idle1', 'idle2', 'idea'].forEach(k => clearTimeout(T[k])); pin = 0; fwdId = 0;
+  const first = eng.extras()[0]; openDeck(first ? first.id : eng.paths(null)[0].id, true);
+  eng.arrive(slides[at].id); slides[at].seen = true; arrivedAt = performance.now(); mark(); drawSugs(true); barKey = ''; refresh();
+  say(eng.speak(key)); T.idea = setTimeout(() => { if (!blocked() && at === home) say(eng.speak('idea', { id: slides[at].id })); }, 3400);
+}
+function drawLater() { const b = $('later'), ph = eng.picture().phase; b.disabled = sentState !== 'sent' || ph === 'after'; b.textContent = ph === 'eating' || ph === 'after' ? 'Plates are cleared' : 'The mains arrive'; }
+function later() {               // time passes at the table
+  if (sentState !== 'sent') return; closeSheet(true); bench.classList.remove('open'); eng.later(); follow = null; casual('phase'); drawLater(); emit('phase', { phase: eng.picture().phase });
+}
+
+/* ---------- the test bench ---------- */
+const STAGES = ['arrive', 'discover', 'choose', 'upgrade', 'commit', 'sent'];
+const MODE = { decisive: 'decisive', easy: 'at ease', hesitant: 'hesitating', browsing: 'just looking' };
+const WANT = { starter: 'a plate', main: 'a main', drink: 'a drink', dessert: 'something sweet' };
+let benchRaf = 0, logKey = '';
+function drawBench() {
+  if (benchRaf || !eng) return;
+  benchRaf = requestAnimationFrame(() => {
+    benchRaf = 0; const p = eng.picture();
+    document.querySelectorAll('#segPart button').forEach(b => b.setAttribute('aria-pressed', b.dataset.part === ctx.part));
+    document.querySelectorAll('#segParty button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.party === ctx.party));
+    document.querySelectorAll('#segAuto button').forEach(b => b.setAttribute('aria-pressed', !!auto && auto.name === b.dataset.auto));
+    const pic = $('pic'); if (!pic.children.length) pic.innerHTML = `<dt>Stage</dt><dd><div class="steps">${STAGES.map(() => '<i></i>').join('')}</div><div class="ends"><span id="pStage"></span><span id="pNext"></span></div></dd><dt>Tempo</dt><dd id="pMode"></dd><dt>Certainty</dt><dd><div class="meter" id="mCert"><i></i></div><div class="ends"><span>unsure</span><span>sure</span></div></dd><dt>Appetite</dt><dd><div class="meter" id="mApp"><i></i></div><div class="ends"><span>light</span><span>hearty</span></div></dd><dt>Spend</dt><dd><div class="meter" id="mSpend"><i></i></div><div class="ends"><span>gentle</span><span>generous</span></div></dd><dt>Leaning</dt><dd id="pLean"></dd><dt>Proposing</dt><dd id="pQuiet"></dd>`;
+    const si = STAGES.indexOf(p.stage); pic.querySelectorAll('.steps i').forEach((n, k) => n.classList.toggle('on', k <= si));
+    $('pStage').textContent = p.stage === 'sent' ? ({ cooking: 'sent, cooking', eating: 'mains on the table', after: 'plates cleared' })[p.phase] : p.stage;
+    $('pNext').textContent = p.stage === 'sent' ? '' : p.next ? `missing: ${WANT[p.next.role]} ${p.next.who === 'mid' ? 'to share' : p.party === 2 ? 'for ' + (p.next.who === 'you' ? 'you' : G[p.next.who].name) : ''}` : 'table complete';
+    $('pMode').textContent = MODE[p.mode];
+    const meter = (id, v) => { const m = $(id); m.classList.toggle('unknown', v == null); if (v != null) m.firstChild.style.left = Math.round(v * 100) + '%'; };
+    meter('mCert', p.certainty); meter('mApp', p.appetite); meter('mSpend', p.spend);
+    $('pLean').textContent = p.lean.length ? p.lean.join(', ') : 'not clear yet';
+    $('pQuiet').textContent = p.stage === 'sent' ? 'only what could still come' : p.quiet ? `stopped for ${p.quiet} more plate${p.quiet > 1 ? 's' : ''}` : p.drinksFirst ? 'yes, drinks first' : 'yes';
+    const L = eng.S.log, key = L.length + '|' + (L.length ? L[L.length - 1].t : 0); if (key === logKey) return; logKey = key;
+    const box = $('log'); box.textContent = '';
+    L.slice(-10).reverse().forEach(x => { const li = el('li', x.ev), s = Math.floor(x.t / 1000); li.append(el('time', '', `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`), el('em', '', x.ev), el('span', '', x.text)); box.append(li); });
+  });
+}
+
+/* ---------- sample guests: hands-off scripts, played through the same menu ---------- */
+const SCRIPTS = {
+  set: [['greet', 1], 3600, ['set'], 4400, ['all'], 3200, ['pace'], 2600, ['ghost'], 2600, ['ready'], 6400, ['close'], 6400, ['add'], 3600, ['table']],
+  hesitant: [['greet', 1], 4600, ['next'], 4400, ['back'], 4200, ['next'], 14200, ['next'], 4200, ['add'], 5600, ['next'], 3800, ['add'], 5400, ['add'], 4200, ['table']],
+  browsing: [['greet', 0], 1400, ['next'], 800, ['next'], 800, ['next'], 800, ['next'], 800, ['next'], 3200, ['menu'], 2400, ['pick', 52], 4400, ['add'], 5200, ['add'], 4600, ['table']]
+};
+function tap(n, fn) { if (!n) return; const a = n.getBoundingClientRect(), p = phone.getBoundingClientRect(), d = el('i', 'touch'); d.style.left = a.left - p.left + a.width / 2 + 'px'; d.style.top = a.top - p.top + Math.min(a.height / 2, 220) + 'px'; phone.append(d); setTimeout(() => d.remove(), 720); setTimeout(fn || (() => n.click()), 160); }
+const ACT = {
+  greet: k => tap($('ask').children[k]), next: () => tap(deck, () => go(1)), back: () => tap(deck, () => go(-1)), add: () => tap($('cta')),
+  set: () => tap(setBtn.hidden ? $('cta') : setBtn), all: () => tap($('addAll') || $('ready')), pace: () => tap($('paceOn')), ghost: () => tap(document.querySelector('#tableBody .row.sug .mini')),
+  close: () => tap(document.querySelector('#sheetTable [data-close]'), () => closeSheet()), menu: () => tap($('menuBtn')), table: () => tap($('tableBtn')), ready: () => tap($('ready')),
+  pick: id => { const b = $('menuBody').querySelector(`.row[data-id="${id}"]`); if (b) { const box = $('menuBody'); box.scrollTo({ top: b.offsetTop - box.offsetTop - box.clientHeight / 2 + 40, behavior: still ? 'auto' : 'smooth' }); setTimeout(() => tap(b), 600); } }
+};
+async function play(name) {
+  stopAuto(); const me = auto = { name }; start(null, { welcome: true, keepAuto: true });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  await wait(1100);
+  for (const step of SCRIPTS[name]) { if (auto !== me) return; if (typeof step === 'number') await wait(step); else if (!$('reveal').hidden) tap(name === 'hesitant' ? $('rvNo') : $('rvAdd')); else ACT[step[0]](step[1]); }        // the reveal is answered first
+  if (auto === me) { auto = null; drawBench(); }
+}
+function stopAuto() { if (auto) { auto = null; drawBench(); } }
+
+/* ---------- senses ---------- */
+let raf = 0;
+deck.addEventListener('scroll', () => {
+  moving = true;
+  if (!raf) raf = requestAnimationFrame(() => { raf = 0; const i = clampI(Math.round(deck.scrollLeft / step())); if (i !== look) { look = i; paint(slides[i].id); slides.forEach((s, k) => s.el.classList.toggle('on', k === i)); } });       // the card nearest the middle steps forward as it passes
+  clearTimeout(T.rest); T.rest = setTimeout(rest, 120);
+}, { passive: true });
+function rest() {
+  const w = step(), i = clampI(Math.round(deck.scrollLeft / w));
+  if (dragging || Math.abs(deck.scrollLeft - i * w) > 3) { T.rest = setTimeout(rest, 90); return; }
+  moving = false;
+  if (i !== at) moveTo(i); else if (pending) { pending = false; refresh(); }
+}
+let dragX = 0, dragL = 0, dragBy = 0;          // a mouse can drag the plates too
+deck.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button || blocked()) return; dragging = true; dragX = e.clientX; dragL = deck.scrollLeft; dragBy = 0; });
+addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - dragX; if (Math.abs(dx) > 5) deck.classList.add('drag'); if (deck.classList.contains('drag')) { dragBy = dx; deck.scrollLeft = dragL - dx; } });
+addEventListener('pointerup', () => {
+  if (!dragging) return; dragging = false; if (!deck.classList.contains('drag')) return;
+  noClick = performance.now(); const i = clampI(at + (dragBy < -48 ? 1 : dragBy > 48 ? -1 : 0));
+  deck.scrollTo({ left: i * step(), behavior: still ? 'auto' : 'smooth' }); setTimeout(() => deck.classList.remove('drag'), 520);
+});
+const touched = e => { if (e && e.isTrusted) { touchedAt = performance.now(); if (auto) stopAuto(); if (e.type !== 'wheel') emit('user', {}); } if (eng && slides.length && !blocked()) armIdle(); };
+['pointerdown', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, touched, { passive: true }));
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (bench.classList.contains('open')) bench.classList.remove('open'); else closeSheet(); return; }
+  if (blocked() || (e.target.closest && e.target.closest('.bench'))) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } else if (e.key === 'Enter' && e.target === deck) openDetail(slides[at].id);
+});
+addEventListener('resize', () => { if (slides.length) deck.scrollLeft = at * step(); });
+if (EMB) addEventListener('wheel', e => {        // embedded: a vertical wheel scrolls the page around the phone, not the phone
+  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || (e.target.closest && e.target.closest('.sheet-body'))) return;
+  e.preventDefault(); emit('wheel', { dy: e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1) });
+}, { passive: false });
+
+$('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+$('cta').onclick = () => add(slides[at].id);
+setBtn.onclick = takeSet;
+$('tableBtn').onclick = () => openTable(); $('crewBtn').onclick = () => openTable(); $('menuBtn').onclick = openMenu;
+$('scrim').onclick = () => closeSheet();
+document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => closeSheet(); });
+$('ask').querySelectorAll('button').forEach(b => { b.onclick = () => begin(+b.dataset.party); });
+$('skip').onclick = () => begin();
+$('benchBtn').onclick = () => bench.classList.add('open'); $('benchX').onclick = () => bench.classList.remove('open');
+document.querySelectorAll('#segPart button').forEach(b => { b.onclick = () => start({ part: b.dataset.part }); });
+document.querySelectorAll('#segParty button').forEach(b => { b.onclick = () => start({ party: +b.dataset.party }); });
+document.querySelectorAll('#segAuto button').forEach(b => { b.onclick = () => { bench.classList.remove('open'); play(b.dataset.auto); }; });
+$('restart').onclick = () => { bench.classList.remove('open'); start(null, { welcome: true }); };
+$('later').onclick = later;
+
+E.DISHES.forEach(d => { new Image().src = IMG(d.id); });
+start(null, { welcome: true });
+window.__menu = { get eng() { return eng; }, get at() { return at; }, get slides() { return slides.map(s => s.id); }, get paths() { return paths; }, get said() { return said; }, get set() { return curSet; }, start, play, go, add, begin, setParty, tap, act: ACT, later, openTable, closeSheet, $ };
+emit('ready', {});
+})();
+</script>
+</body></html>
+
+</body></html>

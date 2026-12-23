@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestshot · Ontology-Driven Applied AI</title>
+<meta name="claude:search" content="Illustrated, interactive research article on ontology-driven applied AI for hospitality. It opens with a guest who orders dinner by the digits of pi, then uses a cork with three shadows, a six-guest Ramsey game, a Venn diagram of four diners and a small decision engine a reader can play with. White journal pages with Newsreader type and full-width blue, yellow, red and black figures. Also called a working paper, explorable explanation or research framing.">
+<meta name="description" content="Ontology-Driven Applied AI: An Experience Engine for the Hospitality Industry. From Human Choice to Intelligent Experiences.">
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Satoshi";src:url(../fonts/satoshi-variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--ink:#111;--mut:#5B5B62;--hair:#DCDCDF;--blue:#2A4FB8;--red:#C23B2E;--yel:#F4C64E;--night:#050507;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Satoshi","Helvetica Neue",Arial,sans-serif;--pad:clamp(18px,4vw,48px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:#fff;color:var(--ink);font:400 19px/1.6 var(--serif);font-optical-sizing:auto;overflow-x:clip}
+a{color:inherit}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{width:min(1200px,100%);margin:0 auto;padding:0 var(--pad)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px)}
+
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--ink)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:56px}
+.top img{height:20px;width:auto;display:block}
+.dig{display:flex;align-items:center;font:500 25px/1 var(--serif)}
+.dig a{display:grid;place-items:center;min-width:30px;height:55px;padding-top:7px;text-decoration:none;border-bottom:3px solid transparent}
+.dig a:hover,.dig a.on{color:var(--blue);border-color:var(--blue)}
+.dig span{margin:7px -7px 0 -7px}
+
+.hero{background:var(--blue);color:#fff;overflow:hidden}
+.hero .g{padding-top:clamp(26px,4vw,52px)}
+.q{grid-column:1/10;font:400 clamp(35px,5.1vw,68px)/1.04 var(--serif);letter-spacing:-.022em;text-wrap:balance}
+.ti{grid-column:10/13;align-self:end;font:500 15px/1.45 var(--sans)}
+.ti h1{font:700 20px/1.25 var(--sans);letter-spacing:-.005em}
+.ti p{margin-top:8px}.ti .by{padding-top:10px;margin-top:12px;border-top:1px solid rgba(255,255,255,.45)}
+#pies{display:block;width:100%;height:348px;margin-top:clamp(24px,3.4vw,42px)}
+.under{padding:10px 0 20px;font:500 14px/1.5 var(--sans)}
+
+section{padding-top:clamp(58px,8vw,112px)}
+.num{grid-column:1/3;font:300 clamp(120px,15vw,212px)/.7 var(--serif);letter-spacing:-.05em;margin-left:-.05em;padding-top:.1em;font-feature-settings:"lnum"}
+.main{grid-column:3/9}.side{grid-column:9/13;padding-top:8px}
+h2{font:500 clamp(34px,4.1vw,54px)/1.04 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.main p{margin-top:18px;max-width:64ch;text-wrap:pretty}
+.main h2+p{margin-top:24px}
+.main p.big{font-size:clamp(24px,2.4vw,31px);line-height:1.28;letter-spacing:-.01em}
+.after{padding-top:clamp(30px,4vw,48px)}
+.note{font:400 15px/1.5 var(--sans);color:#3c3c42;padding-top:12px;border-top:1px solid var(--ink)}
+.note+.note{margin-top:24px}
+.note b{display:block;color:var(--ink);font-weight:700}
+sup{white-space:nowrap;font:600 .62em/0 var(--sans);vertical-align:.5em;margin-left:1px}sup a{text-decoration:none;color:var(--blue);padding:4px 1px}
+figure sup a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.nil{display:inline-block;width:.74em;height:.74em;vertical-align:-.06em}
+
+figure{margin-top:clamp(34px,4.6vw,60px)}
+.field{padding:clamp(24px,3.6vw,46px) 0 clamp(20px,2.6vw,32px)}
+.blue{background:var(--blue);color:#fff}.yel{background:var(--yel)}.red{background:var(--red);color:#fff}.night{background:var(--night);color:#fff}
+.plain{border-top:7px solid var(--ink);border-bottom:7px solid var(--ink)}
+figcaption{margin-top:clamp(20px,2.6vw,30px);padding-top:12px;border-top:1px solid currentColor;font:400 14px/1.5 var(--sans)}
+figcaption span{display:block;max-width:92ch}
+figcaption b{font-weight:700}
+.ft{font:500 clamp(25px,2.7vw,36px)/1.12 var(--serif);letter-spacing:-.015em}
+.fs{font:400 16px/1.5 var(--sans);margin-top:8px;max-width:54ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;font:700 15.5px/1.15 var(--sans);border:1.5px solid currentColor;border-radius:0;transition:background .15s,color .15s}
+.btn:disabled{opacity:.42;cursor:default}
+.bts{display:flex;flex-wrap:wrap;gap:10px}
+.blue .btn.p,.blue .btn[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.red .btn.p,.red .btn[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+.yel .btn[aria-pressed=true],.plain .btn.p,.plain .btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.night .btn[aria-pressed=true]{background:#fff;color:var(--night);border-color:#fff}
+
+/* figure 1 */
+#strip{display:grid;gap:clamp(8px,1.4vw,20px);margin:clamp(22px,3vw,38px) 0}
+#strip div{text-align:center;font:500 14px/1.35 var(--sans);opacity:.72}
+#strip svg{display:block;width:100%;height:auto;margin-bottom:8px}
+#strip .now{opacity:1;font-weight:700}#strip .next svg{opacity:.55}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,44px);align-items:end}
+#memo{font:400 clamp(23px,2.5vw,33px)/1.2 var(--serif);min-height:2.4em}
+.lab{font:700 14px/1.4 var(--sans);margin-bottom:6px}
+
+/* figure 2 */
+.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin-top:clamp(16px,2.4vw,28px)}
+.ck canvas{display:block;width:100%;height:clamp(210px,31vw,390px);touch-action:pan-y}
+#cork{cursor:grab}#cork:active{cursor:grabbing}
+.ck>div>.lab{border-top:1px solid var(--ink);padding-top:10px;margin:0}
+.vis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.vis .btn{justify-content:flex-start;gap:14px;padding:12px 16px;font-weight:500;line-height:1.4}
+.vis b{display:block;font-weight:700}.vis svg{flex:none;width:30px;height:30px}
+
+/* figure 3 */
+.ram{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+#tbl{display:block;width:100%;height:auto;max-width:600px;margin:0 auto}
+#tbl text{font:700 17px var(--sans);text-anchor:middle;dominant-baseline:central;fill:#fff}
+#tbl.sm text{font-size:23px}
+#ask{font:500 clamp(26px,3vw,40px)/1.12 var(--serif);letter-spacing:-.015em;min-height:2.3em}
+#say{font:400 16px/1.5 var(--sans);margin-top:14px;min-height:4.5em}
+.ram .bts{margin-top:18px}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:20px;font:500 14px/1.6 var(--sans)}
+.key svg{width:34px;height:10px;margin-right:8px}
+.k1{background:var(--blue);border-color:var(--blue)!important;color:#fff}.k0{background:var(--red);border-color:var(--red)!important;color:#fff}
+
+/* figure 4 */
+.sets{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3.6vw,52px);align-items:center;margin-top:20px}
+#venn{display:block;width:100%;height:auto}
+#venn text{font-family:var(--sans);fill:#fff;text-anchor:middle}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#menu{list-style:none;padding:0;border-top:1px solid rgba(255,255,255,.5)}
+#menu button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:44px;border-bottom:1px solid rgba(255,255,255,.32);font:500 15.5px/1.2 var(--sans);transition:opacity .2s}
+#menu button[aria-pressed=true]{background:#fff;color:var(--red);padding:0 8px;margin:0 -8px;width:calc(100% + 16px)}
+#menu svg{width:26px;height:26px}#menu i{font:600 14px/1 var(--sans);letter-spacing:.14em}
+#menu .off{opacity:.62}
+#res{font:400 clamp(23px,2.5vw,33px)/1.2 var(--serif);margin-top:20px;min-height:2.4em}
+
+/* figure 5 */
+.eng{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,2.8vw,40px);margin-top:28px;align-items:start}
+.eng h3{font:700 21px/1.2 var(--sans);letter-spacing:-.02em}
+.eng .d{font:400 15px/1.45 var(--sans);color:rgba(255,255,255,.72);margin-top:6px;min-height:4.4em}
+#kg{display:block;width:100%;margin-top:14px;overflow:visible}
+#kg text{font:500 14px var(--sans);dominant-baseline:central}
+#led{list-style:none;padding:0;margin-top:14px;font:400 15px/1.4 var(--sans)}
+#led li{padding:9px 0;border-top:1px solid rgba(255,255,255,.2)}#led b{display:block}
+#led .no{color:rgba(255,255,255,.62)}#led .no b{text-decoration:line-through;font-weight:500}
+#out{margin-top:14px;border:1px solid rgba(255,255,255,.4);padding:18px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+#out q{quotes:none;font:400 24px/1.25 var(--serif)}#out small{font:500 14px/1.45 var(--sans);color:rgba(255,255,255,.72)}
+#out .nil{width:120px;height:120px;margin:8px auto 0;display:block}
+
+/* nine */
+.cq{font:400 clamp(29px,3.9vw,52px)/1.12 var(--serif);letter-spacing:-.02em;grid-column:1/12;text-wrap:balance}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:clamp(30px,4vw,48px);font:400 15.5px/1.48 var(--sans)}
+th{text-align:left;font-weight:700;font-size:15px;padding:0 20px 10px 0;border-bottom:7px solid var(--ink)}
+td{vertical-align:top;padding:18px 20px 20px 0;border-bottom:1px solid var(--ink)}
+th:nth-child(1){width:14%}th:nth-child(2){width:19%}th:nth-child(4){width:26%}th:nth-child(5){width:18%}
+td:first-child{font:500 24px/1.15 var(--serif)}
+td:last-child{color:var(--red);font-weight:500}
+.end{background:var(--yel);margin-top:clamp(64px,8vw,112px);padding:clamp(48px,7vw,96px) 0}
+.end p{grid-column:3/11;font:400 clamp(25px,2.9vw,38px)/1.22 var(--serif);letter-spacing:-.012em}
+.end p+p{margin-top:.8em}
+.two2{padding-bottom:clamp(50px,7vw,90px)}
+.two2 .num{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.refs{padding:clamp(34px,5vw,60px) 0;border-top:7px solid var(--ink);font:400 14.5px/1.5 var(--sans)}
+.refs h2{font:700 21px/1.2 var(--sans);letter-spacing:-.01em}
+.refs ol{columns:2;column-gap:44px;margin-top:18px;padding-left:1.7em}
+.refs li{break-inside:avoid;margin-bottom:10px;padding-left:4px}.refs a{text-underline-offset:2px}
+footer{border-top:1px solid var(--ink);padding:18px 0 32px;font:400 14px/1.5 var(--sans)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}footer nav{display:flex;gap:20px}footer nav a{padding:10px 0;margin:-10px 0}.home{display:flex;align-items:center;min-height:44px}.by a{text-underline-offset:3px;padding:8px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:940px){
+.q,.ti,.main,.side,.end p,.cq{grid-column:1/-1}.num{grid-column:1/-1;margin-bottom:.16em;line-height:.8;padding-top:0}
+.ti{margin-top:22px}.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 28px;padding-top:30px}.note+.note{margin-top:0}
+.eng{grid-template-columns:repeat(2,minmax(0,1fr))}.eng>div:first-child{grid-column:1/-1}.eng .d{min-height:0}
+}
+@media(max-width:860px){
+table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--ink);padding:20px 0}tbody tr:first-child{border-top:7px solid var(--ink)}
+td,td:first-child{width:auto;border:0;padding:0}td+td{margin-top:12px}td[data-l]::before{content:attr(data-l);display:block;font-weight:700;color:var(--ink)}
+}
+@media(max-width:700px){
+body{font-size:18px}.top img{height:17px}.dig{font-size:22px}.dig a{min-width:29px}
+.two,.ram,.sets,.vis,.eng{grid-template-columns:minmax(0,1fr)}
+.two{align-items:start}.vis{gap:8px}
+.refs ol{columns:1}
+#ask,#say{min-height:0}#say{min-height:4.5em}#ask{min-height:2.3em}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="../index.html" aria-label="Bestshot home"><img src="../img/logo.svg" alt="Bestshot"></a>
+<nav class="dig" aria-label="Sections"><a href="#pi" aria-label="3, the guest who orders by pi">3</a><span aria-hidden="true">.</span><a href="#cork-section" aria-label="1, one guest, three shapes">1</a><a href="#six" aria-label="4, six guests walk into a restaurant">4</a><a href="#empty" aria-label="1, the empty set is hungry">1</a><a href="#engine" aria-label="5, give the machine the reasons">5</a><a href="#wrong" aria-label="9, what would prove us wrong">9</a></nav>
+</div></header>
+
+<main>
+<div class="hero">
+<div class="wrap g">
+<p class="q">Would you believe that someone who loves the number π could live their entire life following it?</p>
+<div class="ti"><h1>Ontology-Driven Applied AI: An Experience Engine for the Hospitality Industry</h1><p>From Human Choice to Intelligent Experiences</p><p class="by"><a href="index.html">Bestshot Research</a><br>December 2026</p></div>
+</div>
+<canvas id="pies" role="img" aria-label="Rows of pies. Each pie is one digit of pi: the slice shows the digit in tenths, from an empty plate for 0 to nine tenths for 9."></canvas>
+<div class="wrap"><p class="under" id="pietip">π, served as pies. Each plate is one digit, and the slice is that digit in tenths. It goes on like this forever.</p></div>
+</div>
+
+<section id="pi">
+<div class="wrap g">
+<div class="num" aria-hidden="true">3</div>
+<div class="main">
+<h2>The guest who orders by π</h2>
+<p>Picture a guest who loves π so much that they let it order dinner. The menu has ten dishes, numbered 0 to 9. On night one they eat dish 1. On night two, dish 4. Then 1, 5, 9, 2, 6, 5, 3, 5, and so on, forever.</p>
+<p>To the kitchen, this person is chaos. No favorite, no habit, no pattern anyone could name. Yet every dinner they’ll ever eat was settled before they sat down. The kitchen just hasn’t been told the rule.</p>
+<p>So the restaurant buys some clever software. It watches, it counts, it waits for a pattern. Then comes night 762.</p>
+</div>
+<aside class="side">
+<div class="note"><b>What about the 3?</b>The 3 before the decimal point is an amuse-bouche. It doesn’t count as dinner.</div>
+<div class="note"><b>Will they ever order the soup again?</b>Soup is dish 0, and nobody can promise it comes back. The known digits of π pass every test for evenness,<sup><a href="#r1" aria-label="Source 1">1</a></sup> but no one has proved that they’re even, or that any particular digit keeps turning up forever.<sup><a href="#r2" aria-label="Source 2">2</a></sup> So the famous claim that π contains your birthday, your phone number and every menu ever printed is a very popular guess.</div>
+</aside>
+</div>
+<figure class="field blue"><div class="wrap">
+<p class="ft">Watch the software fall in love</p>
+<div id="strip" aria-hidden="true"></div>
+<div class="two">
+<div><p class="lab" id="night"></p><p id="memo" aria-live="polite"></p></div>
+<div class="bts"><button class="btn p" id="nx">Serve the next night</button><button class="btn" id="rule" aria-pressed="false">Tell it the rule</button><button class="btn" id="re">Back to night 761</button></div>
+</div>
+<figcaption><span><b>Figure 1.</b> The dinners are real mathematics: decimal places 762 to 767 of π are 999999.<sup><a href="#r3" aria-label="Source 3">3</a></sup> In the 761 nights before that, this guest never ordered the same dish more than three nights running. The software and its feelings are invented.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">The software saw the pattern. It missed the reason.</p>
+<p>Our choices are, in many ways, extraordinary. We change our minds between the door and the table. We order what a friend ordered, or refuse to, because a friend ordered it. We want soup because of a phone call. From the outside it looks like noise.</p>
+<p>People aren’t π. No hidden rule fixes your dinner in advance, and no engine should pretend it does. But orders do have reasons, and reasons, unlike moods, can be written down, connected and checked. That’s the bet behind this research.</p>
+</div>
+</div>
+</section>
+
+<section id="cork-section">
+<div class="wrap g">
+<div class="num" aria-hidden="true">1</div>
+<div class="main">
+<h2>One guest, three shapes</h2>
+<p>An old puzzle asks for a single cork that can plug three holes: one round, one square, one triangular.<sup><a href="#r4" aria-label="Source 4">4</a></sup> It sounds impossible until you stop looking at the holes and start turning the cork.</p>
+</div>
+</div>
+<figure class="field yel"><div class="wrap">
+<p class="ft">Turn the guest</p>
+<p class="fs">Drag the cork, or pick a visit. The wall records only the shadow.</p>
+<div class="ck">
+<div><canvas id="cork" tabindex="0" role="img" aria-label="A three-dimensional cork. Drag or use the arrow keys to turn it."></canvas><p class="lab">The guest</p></div>
+<div><canvas id="shade" role="img" aria-label="The shadow of the cork"></canvas><p class="lab" id="shname" aria-live="polite"></p></div>
+</div>
+<div class="vis" id="vis"></div>
+<figcaption><span><b>Figure 2.</b> The cork is one solid: a cylinder as tall as it is wide, cut by two sloping planes. Its three shadows are exactly a circle, a square and a triangle. The visits are invented.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">An order is a shadow. The guest is the solid, and context is where the light stands.</p>
+<p>Keep only the shadows and you’ll file three different customers. A projection throws a dimension away, and no amount of staring at the wall brings it back.</p>
+<p>In people, moving the light can change a lot. In one study, 200 office workers chose a snack a week ahead. Of those asked while hungry, about a hungry hour, 78% took junk food over fruit. Of those asked after lunch, about another after-lunch hour, 26% did.<sup><a href="#r5" aria-label="Source 5">5</a></sup> Company counts too: people eat more with friends than alone, while the evidence for strangers is inconclusive.<sup><a href="#r6" aria-label="Source 6">6</a></sup></p>
+<p>So the useful question is never “What does this guest like?” It’s “What does this guest like now, here, with these people?” Researchers have argued for putting context into recommendations for years.<sup><a href="#r7" aria-label="Source 7">7</a></sup> We want to give it a proper home.</p>
+</div>
+<aside class="side"><div class="note"><b>In symbols</b>Not order = <i>f</i>(guest), but order = <i>f</i>(guest, context). One extra variable, and three customers turn back into one.</div></aside>
+</div>
+</section>
+
+<section id="six">
+<div class="wrap g">
+<div class="num" aria-hidden="true">4</div>
+<div class="main">
+<h2>Six guests walk into a restaurant</h2>
+<p>Each pair either knows each other or doesn’t. You decide which. Your only job is to avoid a trio: no three guests who all know each other, and no three who are all strangers.</p>
+</div>
+</div>
+<figure class="field plain"><div class="wrap">
+<div class="ram">
+<svg id="tbl" viewBox="0 0 600 560" role="img" aria-label="Guests around a table, joined by a line for each pair"></svg>
+<div>
+<p id="ask" aria-live="polite"></p>
+<div class="bts"><button class="btn k1" id="yes">They know each other</button><button class="btn k0" id="no">They’re strangers</button></div>
+<p id="say" aria-live="polite"></p>
+<div class="bts"><button class="btn" id="undo">Undo</button><button class="btn" id="again">Start over</button><button class="btn" id="five" aria-pressed="false">Send one guest home</button><button class="btn" id="show" hidden>Show me a way out</button></div>
+<div class="key"><span><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M0 5h34" stroke="#2A4FB8" stroke-width="4"/></svg>Know each other</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M0 5h34" stroke="#C23B2E" stroke-width="4" stroke-dasharray="7 5"/></svg>Strangers</span></div>
+</div>
+</div>
+<figcaption><span><b>Figure 3.</b> Six guests make 15 pairs, so there are 32,768 possible tables. We checked them all: every one contains at least two trios, as Goodman proved in 1959.<sup><a href="#r8" aria-label="Source 8">8</a></sup> With five guests, exactly 12 of the 1,024 tables escape.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">Nobody planned that trio. It says nothing about these guests. It simply had to be there.</p>
+<p>This is Ramsey theory: enough of anything will contain a pattern, whether or not the pattern means something. Calude and Longo used it to prove an awkward fact about big data. Large enough databases must contain correlations that come from their size and not from what they describe.<sup><a href="#r9" aria-label="Source 9">9</a></sup></p>
+<p>A restaurant with enough receipts will always find something. People at window tables order more fish. Tuesdays love tiramisu. An engine that only counts can’t tell which of these is a fact about people and which is the trio at table six. An engine that must give a reason at least has something we can check.</p>
+</div>
+<aside class="side">
+<div class="note"><b>Why you can’t win</b>Pick any guest. Among the other five, at least three are all known to them or all strangers to them. Say known. If any two of those three know each other, that’s a trio with your guest. If none do, those three are a trio of strangers. The other case is the same with the words swapped.</div>
+<div class="note"><b>A harder party</b>How many guests force a group of five? Somewhere from 43 to 46, and nobody knows which.<sup><a href="#r10" aria-label="Source 10">10</a></sup> Paul Erdős said that if aliens demanded the answer for five, we should put every computer to work. If they asked for six, we should attack first.<sup><a href="#r11" aria-label="Source 11">11</a></sup></div>
+</aside>
+</div>
+</section>
+
+<section id="empty">
+<div class="wrap g">
+<div class="num" aria-hidden="true">1</div>
+<div class="main">
+<h2>The empty set is hungry</h2>
+<p>Four friends share a table. Ana is vegetarian. Bo avoids gluten. Cy wants heat. Dee wants something to share. Each of them is easy to feed. Any three of them can agree on a dish.</p>
+</div>
+</div>
+<figure class="field red dark"><div class="wrap">
+<div class="bts"><button class="btn" id="m1" aria-pressed="true">Find one dish for everyone</button><button class="btn" id="m2" aria-pressed="false">Share the table</button></div>
+<div class="sets">
+<div><svg id="venn" viewBox="-4 -62 728 566" role="img" aria-label="Four overlapping sets, one for each guest. The ten dishes sit inside the sets of the guests who would eat them. The region where all four overlap is empty."></svg>
+<div class="who" id="who" role="group" aria-label="Guests"></div>
+<p id="res" aria-live="polite"></p></div>
+<ul id="menu" aria-label="The menu"></ul>
+</div>
+<figcaption><span><b>Figure 4.</b> The same ten dishes the π guest has been eating. The letters show who would eat each one. The guests and the menu are invented, and the set arithmetic is checked.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">Compromise looks for an intersection. Hospitality looks for a cover.</p>
+<p>Ask for the one dish everybody accepts and you get <span class="empty">∅</span>. Ask for the fewest dishes that leave nobody out and dinner is solved with two. Same guests, same menu, better question.</p>
+<p>Left alone, real tables don’t always settle this well. When friends order one after another, tables pick more varied dishes than separate choices would predict, and people can end up less satisfied with their own.<sup><a href="#r12" aria-label="Source 12">12</a></sup> That’s the problem behind Shared Room, our tool for groups: find the combination, so nobody has to lose politely.</p>
+</div>
+<aside class="side">
+<div class="note"><b>You suspected this</b>Choosing dinner for a group is hard in the technical sense. It’s a version of set cover, a classic NP-complete problem.<sup><a href="#r13" aria-label="Source 13">13</a></sup> Luckily, ten dishes allow only 1,024 possible orders, including the one where nobody eats.</div>
+<div class="note"><b>Money is easier than taste</b>If the four differed only on price, this couldn’t happen. Price ranges are intervals on a line, and when every two intervals overlap, they all share a point. That’s Helly’s theorem in one dimension.<sup><a href="#r14" aria-label="Source 14">14</a></sup> Taste has more dimensions.</div>
+</aside>
+</div>
+</section>
+
+<section id="engine">
+<div class="wrap g">
+<div class="num" aria-hidden="true">5</div>
+<div class="main">
+<h2>Give the machine the reasons</h2>
+<p>An order looks random when you can’t see the rule. It contradicts itself when you can’t see the context. It shows patterns that mean nothing, and it clashes when you ask the wrong question. Four puzzles, one missing thing: structure.</p>
+<p>That’s where an ontology comes in. The word sounds like philosophy because it is. In computing it means a written specification of what exists in some world and how it’s related.<sup><a href="#r15" aria-label="Source 15">15</a></sup> Food already has one: FoodOn describes more than 9,000 types of food product.<sup><a href="#r16" aria-label="Source 16">16</a></sup> It can tell you what a tomato is. We want to add why someone would want it on a cold Tuesday with 25 minutes to spare.</p>
+</div>
+</div>
+<figure class="field night dark"><div class="wrap">
+<p class="ft">Same Ana, three moments</p>
+<div class="bts" id="mom" style="margin-top:18px"></div>
+<div class="eng">
+<div><h3>Ontology</h3><p class="d">Structures knowledge, relationships and context.</p><svg id="kg" role="img" aria-label="Graph linking the moment to needs and needs to dishes"></svg></div>
+<div><h3>Applied AI</h3><p class="d">Uses that structured knowledge to reason, understand and make decisions.</p><ul id="led"></ul></div>
+<div><h3>Experience Engine</h3><p class="d">Turns those decisions into meaningful, real-world customer experiences.</p><div id="out" aria-live="polite"></div></div>
+</div>
+<figcaption><span><b>Figure 5.</b> How the three layers are meant to work together. This is a hand-made illustration with invented guests, not output from the Bestshot engine.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">The goal of AI in hospitality shouldn’t simply be to answer questions or automate operations.</p>
+<p>A 2024 review of AI in restaurants is a review of service robots, and it finds that most of the studies ask whether guests accept them.<sup><a href="#r17" aria-label="Source 17">17</a></sup> We’re asking the reverse. Does the software understand the guest?</p>
+<p>Every line in the graph is a reason somebody can read. Following such paths is already a known way to explain a recommendation.<sup><a href="#r18" aria-label="Source 18">18</a></sup> What we add is the last column: deciding who should hear it, in what form, and when to say nothing at all. Often the right person to speak is the waiter, who is more important than the software.</p>
+</div>
+</div>
+</section>
+
+<section id="wrong">
+<div class="wrap g">
+<div class="num" aria-hidden="true">9</div>
+<div class="main">
+<h2>What would prove us wrong</h2>
+<p>This article is a framing and an agenda. We have no results to report yet, and no restaurant has run these tests. Here is the question we’re working on.</p>
+</div>
+<p class="cq" style="margin-top:.9em">How can ontology-driven Applied AI understand human behavior and contextual needs to generate intelligent, personalized, and meaningful experiences within the hospitality industry?</p>
+</div>
+<div class="wrap">
+<table><thead><tr><th scope="col">Idea</th><th scope="col">What’s known</th><th scope="col">What we believe</th><th scope="col">How we’d test it</th><th scope="col">We’re wrong if</th></tr></thead><tbody>
+<tr><td>The cork</td><td data-l="What’s known">Hunger and company change what people eat.<sup><a href="#r5" aria-label="Source 5">5</a>, <a href="#r6" aria-label="Source 6">6</a></sup></td><td data-l="What we believe">Written-down context predicts the next order better than order history alone.</td><td data-l="How we’d test it">Hide each guest’s latest order. Compare our engine with popularity and history-based methods on the same data.</td><td data-l="We’re wrong if">History alone does just as well.</td></tr>
+<tr><td>The trio</td><td data-l="What’s known">Large data must contain meaningless correlations.<sup><a href="#r9" aria-label="Source 9">9</a></sup></td><td data-l="What we believe">Asking every pattern for a reason removes more false ones than true ones.</td><td data-l="How we’d test it">Shuffle the receipts so that no real pattern is left. Count what each method still “discovers”.</td><td data-l="We’re wrong if">We find as many patterns in the shuffled pile.</td></tr>
+<tr><td>The cover</td><td data-l="What’s known">Tables order differently from the people sitting at them.<sup><a href="#r12" aria-label="Source 12">12</a></sup></td><td data-l="What we believe">Suggesting a combination leaves fewer guests quietly disappointed.</td><td data-l="How we’d test it">Offer it to tables chosen at random. Ask each guest in private afterwards.</td><td data-l="We’re wrong if">Private satisfaction doesn’t move.</td></tr>
+<tr><td>The reason</td><td data-l="What’s known">In one study, explanations made people accept AI advice more often, right or wrong.<sup><a href="#r19" aria-label="Source 19">19</a></sup></td><td data-l="What we believe">A reason that guests can check earns trust that is deserved.</td><td data-l="How we’d test it">With consent, mix in some poor suggestions, each with its reason. See which ones guests turn down.</td><td data-l="We’re wrong if">A good reason only makes bad advice easier to sell.</td></tr>
+</tbody></table>
+</div>
+<div class="end"><div class="wrap g">
+<p>You may have noticed the section numbers. Three, one, four, one, five, nine. They weren’t a mistake. They only looked like one until you knew the rule.</p>
+<p>Nobody will ever read you the last digit of π, because there isn’t one. But anyone who knows the rule can tell you the next.</p>
+</div></div>
+</section>
+
+<section class="two2" id="next">
+<div class="wrap g">
+<div class="num" aria-hidden="true">2</div>
+<div class="main">
+<h2>What we found</h2>
+<p>Not written yet. This section needs real tables, real guests and their permission.</p>
+</div>
+</div>
+</section>
+
+<div class="wrap"><div class="refs">
+<h2>Sources</h2>
+<ol>
+<li id="r1">Plus Magazine. <a href="https://plus.maths.org/content/pi-not-piece-cake">Pi not a piece of cake</a>. University of Cambridge.</li>
+<li id="r2">Scientific American. <a href="https://www.scientificamerican.com/article/does-pi-contain-all-of-shakespeare/">Do the digits of pi actually contain all of Shakespeare?</a></li>
+<li id="r3">Weisstein, E. W. <a href="https://mathworld.wolfram.com/FeynmanPoint.html">Feynman point</a>. MathWorld. Digits recomputed for this article.</li>
+<li id="r4">Weisstein, E. W. <a href="https://mathworld.wolfram.com/CorkPlug.html">Cork plug</a>. MathWorld. After Gardner, M. (1961), <i>The Second Scientific American Book of Mathematical Puzzles and Diversions</i>.</li>
+<li id="r5">Read, D. and van Leeuwen, B. (1998). <a href="https://warwick.ac.uk/fac/soc/wbs/subjects/bsci/events/summerschool2017/abstracts/daniel_read_relevant_papers_-_predicting_hunger_the_effects_of_appetite_and.pdf">Predicting hunger: the effects of appetite and delay on choice</a>. <i>Organizational Behavior and Human Decision Processes</i>, 76(2), 189-205. Shares of advance choices, 50 people in each group.</li>
+<li id="r6">Ruddock, H. K. and others (2019). <a href="https://www.pubmed.gov/31435639/">A systematic review and meta-analysis of the social facilitation of eating</a>. <i>American Journal of Clinical Nutrition</i>.</li>
+<li id="r7">Adomavicius, G. and Tuzhilin, A. (2011). <a href="https://link.springer.com/doi/10.1007/978-0-387-85820-3_7">Context-aware recommender systems</a>. In <i>Recommender Systems Handbook</i>. Springer.</li>
+<li id="r8">Bogomolny, A. <a href="https://www.cut-the-knot.org/Curriculum/Combinatorics/ThreeOrThree.shtml">Party acquaintances</a>. Cut the Knot. Includes Goodman (1959). Counts of 32,768 and 1,024 tables computed for this article.</li>
+<li id="r9">Calude, C. S. and Longo, G. (2017). <a href="https://link.springer.com/doi/10.1007/s10699-016-9489-4">The deluge of spurious correlations in big data</a>. <i>Foundations of Science</i>, 22.</li>
+<li id="r10">Angeltveit, V. and McKay, B. D. (2024). <a href="https://arxiv.org/abs/2409.15709">R(5,5) ≤ 46</a>. arXiv:2409.15709.</li>
+<li id="r11">Lamb, E. <a href="https://www.scientificamerican.com/blog/roots-of-unity/moores-law-and-ramsey-numbers/">Moore’s law and Ramsey numbers</a>. Scientific American. Quoting Graham and Spencer (1990).</li>
+<li id="r12">Ariely, D. and Levav, J. (2000). <a href="https://doi.org/10.1086/317585">Sequential choice in group settings: taking the road less traveled and less enjoyed</a>. <i>Journal of Consumer Research</i>, 27(3), 279-290.</li>
+<li id="r13"><a href="https://en.wikipedia.org/wiki/Set_cover_problem">Set cover problem</a>. Wikipedia. After Karp, R. M. (1972), Reducibility among combinatorial problems.</li>
+<li id="r14"><a href="https://encyclopediaofmath.org/wiki/Helly_theorem">Helly theorem</a>. Encyclopedia of Mathematics.</li>
+<li id="r15">Gruber, T. R. (1993). <a href="https://tomgruber.org/writing/ontolingua-kaj-1993/">A translation approach to portable ontology specifications</a>. <i>Knowledge Acquisition</i>, 5(2), 199-220.</li>
+<li id="r16">Dooley, D. M. and others (2018). <a href="https://www.nature.com/articles/s41538-018-0032-6">FoodOn: a harmonized food ontology to increase global food traceability, quality control and data integration</a>. <i>npj Science of Food</i>, 2.</li>
+<li id="r17">Oğan, E. (2024). <a href="https://www.emeraldinsight.com/insight/content/doi/10.1108/WHATT-03-2024-0058/full/html">Artificial intelligence in restaurant businesses: a systematic review on service robots</a>. <i>Worldwide Hospitality and Tourism Themes</i>.</li>
+<li id="r18">Guo, Q. and others (2020). <a href="https://arxiv.org/abs/2003.00911">A survey on knowledge graph-based recommender systems</a>. arXiv:2003.00911.</li>
+<li id="r19">Bansal, G. and others (2021). <a href="https://arxiv.org/abs/2006.14779">Does the whole exceed its parts? The effect of AI explanations on complementary team performance</a>. <i>CHI ’21</i>.</li>
+</ol>
+</div></div>
+</main>
+<footer><div class="wrap"><span>Bestshot Research, December 2026. Not peer reviewed.</span><nav aria-label="Footer"><a href="../index.html">Home</a><a href="index.html">For Research</a></nav></div></footer>
+<script>
+{
+const PI = '1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679821480865132823066470938446095505822317253594081284811174502841027019385211055596446229489549303819644288109756659334461284756482337867831652712019091456485669234603486104543266482133936072602491412737245870066063155881748815209209628292540917153643678925903600113305305488204665213841469519415116094330572703657595919530921861173819326117931051185480744623799627495673518857527248912279381830119491298336733624406566430860213949463952247371907021798609437027705392171762931767523846748184676694051320005681271452635608277857713427577896091736371787214684409012249534301465495853710507922796892589235420199561121290219608640344181598136297747713099605187072113499999983729780499510597317328160963185950244594553469083026425223082533446850352619311881710100031378387528865875332083814206171776691473035982534904287554687311595628638823537875937519577818577805321712268066130019278766111959092164201989'; // decimal digits of pi, after the "3."
+const $ = (i) => document.getElementById(i);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DISH = ['Tomato soup', 'Margherita pizza', 'Hot chicken wings', 'Spicy tomato pasta', 'Grilled sea bass', 'Beef burger', 'Spicy flatbread', 'Vegetable platter', 'Chickpea curry', 'Tiramisu'];
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* A pie for digit d, as SVG. ink = slice, line = plate rim */
+function pie(d, ink = 'currentColor') {
+  const a = d * Math.PI / 5, x = 20 + 15 * Math.sin(a), y = 20 - 15 * Math.cos(a);
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.6" fill="none" stroke="${ink}" stroke-width="1.6"/>${d ? `<path d="M20 20V5A15 15 0 ${d > 5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)}Z" fill="${ink}"/>` : ''}</svg>`;
+}
+
+/* The empty set, drawn, since the text face has no such glyph */
+const NIL = '<svg class="nil" viewBox="0 0 20 20" role="img" aria-label="the empty set"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.4 18.6L16.6 1.4" stroke="currentColor" stroke-width="1.5"/></svg>';
+for (const e of document.querySelectorAll('.empty')) e.innerHTML = NIL;
+
+/* Canvas helper: sizes to the element and redraws when it changes */
+function canvas(el, draw) {
+  const c = el.getContext('2d');
+  const go = () => {
+    const r = Math.min(2, devicePixelRatio || 1), w = el.clientWidth, h = el.clientHeight;
+    if (el.width !== Math.round(w * r) || el.height !== Math.round(h * r)) { el.width = Math.round(w * r); el.height = Math.round(h * r); }
+    c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, w, h); draw(c, w, h);
+  };
+  new ResizeObserver(go).observe(el);
+  return go;
+}
+
+/* ---------- Cover: pi as pies ---------- */
+{
+  const el = $('pies'), tip = $('pietip'), base = tip.textContent, all = '3' + PI;
+  let t = calm ? 1 : 0, hot = -1, grid = null;
+  const draw = canvas(el, (c, w, h) => {
+    const pad = Math.max(0, (w - 1200) / 2) + Math.max(18, Math.min(48, w * .04)), s = w < 700 ? 38.6 : 58, x0 = pad - s * .1;
+    const cols = Math.ceil((w - x0) / s), rows = Math.floor(h / s);
+    grid = { s, cols, x0 };
+    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+      const i = r * cols + k; if (i >= all.length) return;
+      const d = +all[i], x = x0 + s * (k + .5), y = s * (r + .5), R = s * .4;
+      const lead = Math.max(0, Math.min(1, t * 2.2 - (k / cols + r / rows) * .6)), p = 1 - (1 - lead) ** 3;
+      c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = i === hot ? 3 : 1.2;
+      c.beginPath(); c.arc(x, y, R, 0, 7); c.stroke();
+      if (d) { c.fillStyle = i === hot ? css('--yel') : '#fff'; c.beginPath(); c.moveTo(x, y); c.arc(x, y, R * .8, -Math.PI / 2, -Math.PI / 2 + d * p * Math.PI / 5); c.fill(); }
+      if (i === 0) { c.fillStyle = '#fff'; c.beginPath(); c.arc(x + s * .5, y + R * .92, s * .055, 0, 7); c.fill(); }
+    }
+  });
+  if (!calm) { const t0 = performance.now(); const f = (n) => { t = Math.min(1, (n - t0) / 1500); draw(); if (t < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); setTimeout(() => { if (t < 1) { t = 1; draw(); } }, 2500); }
+  const at = (e) => {
+    const b = el.getBoundingClientRect(), k = Math.floor((e.clientX - b.left - grid.x0) / grid.s), r = Math.floor((e.clientY - b.top) / grid.s), i = r * grid.cols + k;
+    if (k < 0 || k >= grid.cols || i === hot) return;
+    hot = i; tip.textContent = i === 0 ? 'The 3 before the decimal point.' : `Decimal place ${i} of π is ${all[i]}. ${+all[i] ? `The slice is ${all[i]} tenths of a pie.` : 'An empty plate.'}`; draw();
+  };
+  el.addEventListener('pointermove', at); el.addEventListener('pointerdown', at);
+  el.addEventListener('pointerleave', () => { hot = -1; tip.textContent = base; draw(); });
+}
+
+/* ---------- Figure 1: night 762 ---------- */
+{
+  const NOTE = { 761: 'Still no pattern. Strange guest.', 762: 'Dish 9. Noted.', 763: 'Dish 9 again. Interesting.', 764: 'Three in a row. We may have a regular.', 765: 'Four! Their favorite is tiramisu.', 766: 'Five. Moving tiramisu to the top of their screen.', 767: 'Six nights of tiramisu. Name the dessert after them.', 768: 'They ordered the curry. We don’t want to talk about it.', 769: 'Pasta. No pattern. Strange guest.' };
+  let n = 761, told = false;
+  const dig = (k) => +PI[k - 1];
+  function draw() {
+    const w = $('strip').clientWidth, N = w < 560 ? 5 : 10, z = n + (told ? (N < 6 ? 2 : 4) : 0); let h = '';
+    $('strip').style.gridTemplateColumns = `repeat(${N},minmax(0,1fr))`;
+    for (let k = z - N + 1; k <= z; k++) h += `<div class="${k === n ? 'now' : k > n ? 'next' : ''}">${pie(dig(k), '#fff')}${k}<br>Dish ${dig(k)}</div>`;
+    $('strip').innerHTML = h;
+    $('night').textContent = `Night ${n}: ${DISH[dig(n)].toLowerCase()}`;
+    let run = 1; while (dig(n - run) === dig(n)) run++;
+    $('memo').textContent = told ? `Tomorrow is dish ${dig(n + 1)}, ${DISH[dig(n + 1)].toLowerCase()}. Ask us about any night you like.` : NOTE[n] || (run > 2 ? 'Three in a row. We’ve been hurt before.' : run === 2 ? 'Twice in a row. We’re not falling for that.' : 'No pattern. Strange guest.');
+    $('rule').setAttribute('aria-pressed', told); $('rule').textContent = told ? 'Hide the rule again' : 'Tell it the rule';
+    $('nx').disabled = n >= 960;
+  }
+  let sw = 0; const sro = new ResizeObserver(() => { const w = $('strip').clientWidth; if (w !== sw) { sw = w; draw(); } }); sro.observe($('strip'));
+  $('nx').onclick = () => { n++; draw(); };
+  $('re').onclick = () => { n = 761; told = false; draw(); };
+  $('rule').onclick = () => { told = !told; draw(); };
+  draw();
+}
+
+/* ---------- Figure 2: the cork ---------- */
+{
+  const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+  const T = (A) => A[0].map((_, j) => A.map((r) => r[j]));
+  const ap = (A, p) => A.map((r) => r[0] * p[0] + r[1] * p[1] + r[2] * p[2]);
+  const rx = (a) => [[1, 0, 0], [0, Math.cos(a), -Math.sin(a)], [0, Math.sin(a), Math.cos(a)]];
+  const ry = (a) => [[Math.cos(a), 0, Math.sin(a)], [0, 1, 0], [-Math.sin(a), 0, Math.cos(a)]];
+  const axis = ([x, y, z], a) => { const c = Math.cos(a), s = Math.sin(a), t = 1 - c; return [[t * x * x + c, t * x * y - s * z, t * x * z + s * y], [t * x * y + s * z, t * y * y + c, t * y * z - s * x], [t * x * z - s * y, t * y * z + s * x, t * z * z + c]]; };
+  // Solid: x^2 + z^2 <= 1, |y| <= 1, |z| <= (1 - y) / 2. Round base at y = -1, ridge at y = 1.
+  const faces = [], P = [], K = 26, Q = Math.PI / 2;
+  const w1 = (t) => 1 - 2 * Math.sin(t); // height where the slope meets the side at angle t
+  for (const s of [1, -1]) {
+    const flat = []; // one sloping plane, front or back
+    for (let i = -K; i <= K; i++) { const t = (K - Math.abs(i)) / K * Q; flat.push([Math.sign(i) * Math.cos(t) || 0, w1(t), s * Math.sin(t)]); }
+    // walk from the ridge's left end down to the base and up to its right end
+    faces.push(flat); P.push(...flat);
+    for (let i = 0; i < K * 2; i++) { // one curved side, right or left
+      const t0 = -Q + i / (2 * K) * 2 * Q, t1 = -Q + (i + 1) / (2 * K) * 2 * Q, e = (t, y) => [s * Math.cos(t), y, Math.sin(t)];
+      faces.push([e(t0, -1), e(t0, w1(Math.abs(t0))), e(t1, w1(Math.abs(t1))), e(t1, -1)]);
+    }
+  }
+  const base = []; for (let i = 0; i < 96; i++) { const t = i / 96 * 2 * Math.PI; base.push([Math.cos(t), -1, Math.sin(t)]); }
+  faces.push(base); P.push(...base, [1, 1, 0], [-1, 1, 0]);
+  // Views: the light shines along z, onto the wall.
+  const I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const VIEW = [
+    { id: 'square', R: I, t: 'Tuesday lunch', s: 'Alone, 20 minutes, soup.', p: 'M4 4H26V26H4Z', say: 'The shadow: a square. File under “quick eater”.' },
+    { id: 'circle', R: rx(-Math.PI / 2), t: 'Friday date', s: 'Three hours, two forks, one tiramisu.', p: 'M15 3A12 12 0 1 1 15 27A12 12 0 1 1 15 3Z', say: 'The shadow: a circle. File under “romantic”.' },
+    { id: 'triangle', R: ry(Math.PI / 2), t: 'Sunday with the kids', s: 'Pizza at 5:30, nothing green.', p: 'M15 4L27 26H3Z', say: 'The shadow: a triangle. File under “family”.' },
+  ];
+  $('vis').innerHTML = VIEW.map((v, i) => `<button class="btn" id="v${i}" aria-pressed="false"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="${v.p}" fill="currentColor"/></svg><span><b>${v.t}</b>${v.s}</span></button>`).join('');
+  let R = mul(rx(-.5), ry(.5)), anim = 0;
+  const cam = mul(rx(.32), ry(-.55));
+  const drawC = canvas($('cork'), (c, w, h) => {
+    const S = Math.min(w, h) * .3, M = mul(cam, R), cx = w / 2, cy = h * .47;
+    c.fillStyle = 'rgba(17,17,17,.16)'; c.beginPath(); c.ellipse(cx, h * .93, S * 1.05, S * .13, 0, 0, 7); c.fill();
+    const out = [];
+    for (const f of faces) {
+      const q = f.map((p) => ap(M, p)); let nx = 0, ny = 0, nz = 0; // Newell's method, sound for any flat polygon
+      q.forEach((a, i) => { const b = q[(i + 1) % q.length]; nx += (a[1] - b[1]) * (a[2] + b[2]); ny += (a[2] - b[2]) * (a[0] + b[0]); nz += (a[0] - b[0]) * (a[1] + b[1]); });
+      const m = q.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]).map((v) => v / q.length), o = ap(M, [0, -.25, 0]);
+      const len = Math.hypot(nx, ny, nz); if (len < 1e-9) continue;
+      const sg = (m[0] - o[0]) * nx + (m[1] - o[1]) * ny + (m[2] - o[2]) * nz < 0 ? -1 : 1; nx *= sg / len; ny *= sg / len; nz *= sg / len;
+      if (nz <= 0) continue;
+      out.push([q, Math.max(0, nx * -.45 + ny * .62 + nz * .64)]);
+    }
+    for (const [q, li] of out) {
+      const mix = (a, b) => Math.round(a + (b - a) * Math.min(1, li * 1.08)), col = `rgb(${mix(122, 255)},${mix(84, 252)},${mix(22, 240)})`;
+      c.fillStyle = c.strokeStyle = col; c.lineWidth = .8; c.beginPath(); q.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](cx + p[0] * S, cy - p[1] * S)); c.closePath(); c.fill(); c.stroke();
+    }
+  });
+  const hull = (p) => { p.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const x = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = (s) => { const h = []; for (const q of s) { while (h.length > 1 && x(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); } h.pop(); return h; }; return half(p).concat(half(p.slice().reverse())); };
+  const drawS = canvas($('shade'), (c, w, h) => {
+    const S = Math.min(w, h) * .3, cx = w / 2, cy = h * .47;
+    c.fillStyle = '#111'; c.beginPath();
+    hull(P.map((p) => ap(R, p))).forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](cx + p[0] * S, cy - p[1] * S)); c.closePath(); c.fill();
+  });
+  // Which pure shadow is this? Compare the light's direction in the solid's own frame.
+  function name() {
+    const d = T(R).map((r) => r[2]).map(Math.abs), i = d[1] > .996 ? 1 : d[0] > .996 ? 2 : d[2] > .996 ? 0 : -1;
+    VIEW.forEach((v, k) => $('v' + k).setAttribute('aria-pressed', k === i));
+    const s = i < 0 ? 'The shadow: no known customer. Keep turning.' : VIEW[i].say;
+    if ($('shname').textContent !== s) $('shname').textContent = s;
+  }
+  const all = () => { drawC(); drawS(); name(); };
+  function to(B) {
+    cancelAnimationFrame(anim); const A = R, D = mul(B, T(A)), a = Math.acos(Math.max(-1, Math.min(1, (D[0][0] + D[1][1] + D[2][2] - 1) / 2)));
+    if (calm || a < 1e-3) { R = B; all(); return; }
+    let u = [D[2][1] - D[1][2], D[0][2] - D[2][0], D[1][0] - D[0][1]]; let l = Math.hypot(...u); if (l < 1e-4) { u = [0, 1, 0]; l = 1; } u = u.map((v) => v / l);
+    const t0 = performance.now(), f = (n) => { const t = Math.min(1, (n - t0) / 750), e = 1 - (1 - t) ** 3; R = t < 1 ? mul(axis(u, a * e), A) : B; all(); if (t < 1) anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f);
+  }
+  VIEW.forEach((v, i) => { $('v' + i).onclick = () => to(v.R); });
+  let last = null;
+  const turn = (dx, dy) => { cancelAnimationFrame(anim); R = mul(mul(rx(dy), ry(dx)), R); all(); };
+  $('cork').addEventListener('pointerdown', (e) => { last = [e.clientX, e.clientY]; $('cork').setPointerCapture(e.pointerId); });
+  $('cork').addEventListener('pointermove', (e) => { if (last) { turn((e.clientX - last[0]) * .011, (e.clientY - last[1]) * .011); last = [e.clientX, e.clientY]; } });
+  for (const n of ['pointerup', 'pointercancel']) $('cork').addEventListener(n, () => { last = null; });
+  $('cork').addEventListener('keydown', (e) => { const k = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, -.12], ArrowDown: [0, .12] }[e.key]; if (k) { e.preventDefault(); turn(...k); } });
+  name();
+}
+
+/* ---------- Figure 3: six guests ---------- */
+{
+  const NAME = ['Ana', 'Bo', 'Cy', 'Dee', 'Eli', 'Fay'], WAY5 = [1, 0, 0, 1, 1, 0, 0, 1, 0, 1];
+  let n = 6, E, Tr, col, best = 0;
+  function setup(k) {
+    n = k; E = []; Tr = []; col = [];
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) E.push([a, b]);
+    const id = (a, b) => E.findIndex((e) => e[0] === a && e[1] === b);
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) Tr.push([a, b, c, id(a, b), id(a, c), id(b, c)]);
+  }
+  const trio = () => Tr.filter((t) => col[t[3]] !== undefined && col[t[3]] === col[t[4]] && col[t[4]] === col[t[5]]);
+  const xy = (i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [300 + 228 * Math.cos(a), 280 + 228 * Math.sin(a)]; };
+  function draw() {
+    const hit = trio(), over = hit.length > 0, done = col.length === E.length;
+    let h = '';
+    for (const t of hit) h += `<polygon points="${[t[0], t[1], t[2]].map((i) => xy(i).join()).join(' ')}" fill="${col[t[3]] ? '#2A4FB8' : '#C23B2E'}" fill-opacity=".22"/>`;
+    E.forEach(([a, b], i) => {
+      const p = xy(a), q = xy(b), c = col[i], now = i === col.length && !over, inT = hit.some((t) => t.slice(3).includes(i));
+      h += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c === undefined ? (now ? '#111' : '#D6D6DA') : c ? '#2A4FB8' : '#C23B2E'}" stroke-width="${now ? 7 : c === undefined ? 1.5 : inT ? 11 : 5}"${c === 0 ? ' stroke-dasharray="13 9"' : ''}/>`;
+    });
+    for (let i = 0; i < n; i++) { const p = xy(i), on = !over && !done && E[col.length].includes(i); h += `<circle cx="${p[0]}" cy="${p[1]}" r="${on ? 44 : 37}" fill="#111"/><text x="${p[0]}" y="${p[1]}">${NAME[i]}</text>`; }
+    $('tbl').innerHTML = h; $('tbl').classList.toggle('sm', $('tbl').clientWidth < 460);
+    $('yes').disabled = $('no').disabled = over || done;
+    $('undo').disabled = !col.length;
+    $('show').hidden = n === 6 || done && !over;
+    $('five').setAttribute('aria-pressed', n === 5); $('five').textContent = n === 5 ? 'Bring them back' : 'Send one guest home';
+    if (over) {
+      const t = hit[0], w = [0, 1, 2].map((i) => NAME[t[i]]), pairs = col.length - 1; if (n === 6) best = Math.max(best, pairs);
+      $('ask').textContent = `${w[0]}, ${w[1]} and ${w[2]} ${col[t[3]] ? 'all know each other.' : 'are all strangers.'}`;
+      $('say').textContent = n === 6 ? `You lasted ${pairs} of 15 pairs.${best > pairs ? ` Your best is ${best}.` : ''} ${pairs === 14 ? 'Nobody can do better than that. The last pair always loses.' : 'The most anyone can survive is 14. Undo and try again if you don’t believe us.'}` : 'With five guests there is a way out. Undo and keep looking.';
+    } else if (done) {
+      $('ask').textContent = 'You escaped.';
+      $('say').textContent = 'No trio anywhere. That’s one of only 12 ways out of 1,024: the friends form a ring of five, and so do the strangers. Now invite the sixth guest back.';
+    } else {
+      const [a, b] = E[col.length]; $('ask').textContent = `Do ${NAME[a]} and ${NAME[b]} know each other?`;
+      $('say').textContent = `Pair ${col.length + 1} of ${E.length}. ${col.length ? 'No trio yet.' : n === 6 ? 'Good luck.' : 'Five guests, ten pairs. This one can be done.'}`;
+    }
+  }
+  $('yes').onclick = () => { col.push(1); draw(); }; $('no').onclick = () => { col.push(0); draw(); };
+  $('undo').onclick = () => { col.pop(); draw(); }; $('again').onclick = () => { col = []; draw(); };
+  $('five').onclick = () => { setup(n === 6 ? 5 : 6); draw(); };
+  $('show').onclick = () => { col = WAY5.slice(); draw(); };
+  setup(6); col = [1, 0, 1, 0]; draw();
+}
+
+/* ---------- Figure 4: sets and covers ---------- */
+{
+  const W = ['Ana', 'Bo', 'Cy', 'Dee'], WANT = ['vegetarian', 'no gluten', 'spicy', 'to share'];
+  const EAT = [[0, 1], [0, 3], [1, 2, 3], [0, 2], [1], [], [0, 2, 3], [0, 1, 3], [0, 1, 2], [0, 3]]; // who would eat dish i
+  const EL = [[265, 294, 280, 148, 34], [361, 202, 280, 148, 34], [359, 202, 280, 148, -34], [455, 294, 280, 148, -34]]; // cx cy rx ry deg
+  const G4 = [1, 0, 3, 2]; // which guest owns each ellipse: Bo, Ana, Dee, Cy
+  let mode = 1, on = [true, true, true, true], pick = [];
+  const order = [0, 1, 2, 3];
+  const inside = (x, y) => order.filter((g) => { const [cx, cy, a, b, t] = EL[g], r = t * Math.PI / 180, dx = x - cx, dy = y - cy, u = dx * Math.cos(r) + dy * Math.sin(r), v = -dx * Math.sin(r) + dy * Math.cos(r); return (u / a) ** 2 + (v / b) ** 2 < 1; }).map((g) => G4[g]).sort();
+  // Seat every dish at the roomiest point of its own region.
+  const seat = (() => {
+    const pts = {}; for (let y = 10; y < 490; y += 6) for (let x = 10; x < 710; x += 6) { const k = inside(x, y).join(); (pts[k] = pts[k] || []).push([x, y]); }
+    const room = (k, avoid) => { let b = null, m = -1; for (const p of pts[k] || []) { let d = 1e9; for (let a = 0; a < 6.28; a += .4) for (const r of [8, 16, 24, 32, 40, 50, 60]) if (r < d && inside(p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)).join() !== k) d = r; d = Math.min(d, 60); for (const q of avoid) d = Math.min(d, Math.hypot(p[0] - q[0], p[1] - q[1]) * .62); if (d > m) { m = d; b = p; } } return b; };
+    const used = {}; const S = EAT.map((e, i) => { const k = e.join(); if (!k) return [40, 470]; used[k] = used[k] || []; const p = room(k, used[k]); used[k].push(p); return p; });
+    S.mid = room('0,1,2,3', []); return S;
+  })();
+  const LAB = [[44, 74], [176, -34], [544, -34], [676, 74]];
+  const cover = () => W.map((_, g) => pick.filter((d) => EAT[d].includes(g)).length);
+  function draw() {
+    const G = order.filter((g) => on[g]), ok = (d) => G.length > 0 && G.every((g) => EAT[d].includes(g)), good = DISH.map((_, d) => mode === 1 ? ok(d) : pick.includes(d)), cv = cover();
+    const sm = $('venn').clientWidth < 520, R = sm ? 30 : 23; let h = '';
+    EL.forEach(([cx, cy, a, b, t], e) => { const g = G4[e]; const lit = mode === 1 ? on[g] : cv[g] > 0; h += `<ellipse cx="${cx}" cy="${cy}" rx="${a}" ry="${b}" transform="rotate(${t} ${cx} ${cy})" fill="#fff" fill-opacity="${lit ? .15 : .03}" stroke="#fff" stroke-width="${lit ? 2.5 : 1}"${lit ? '' : ' stroke-dasharray="5 6"'}/>`; });
+    LAB.forEach(([x, y], e) => { const g = G4[e]; h += `<text x="${x}" y="${y + (sm ? 14 : 0)}" font-size="${sm ? 32 : 22}" font-weight="700">${W[g]}</text>${sm ? '' : `<text x="${x}" y="${y + 21}" font-size="17.5">${WANT[g]}</text>`}`; });
+    { const q = mode === 1 && G.length === 4 ? 1.35 : .7, [x, y] = seat.mid; h += `<g transform="translate(${x} ${y}) scale(${q})" fill="none" stroke="#fff" stroke-width="5"><circle r="25"/><path d="M-23 31L23 -31"/></g>`; }
+    DISH.forEach((d, i) => { const [x, y] = seat[i], w = good[i]; h += `<g data-d="${i}" style="cursor:pointer" opacity="${mode === 1 && !w ? .62 : 1}"><circle cx="${x}" cy="${y}" r="${R}" fill="${w ? '#fff' : '#C23B2E'}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + (sm ? 10 : 7.5)}" font-size="${sm ? 29 : 21}" font-weight="700" style="fill:${w ? '#C23B2E' : '#fff'}">${i}</text></g>`; });
+    $('venn').innerHTML = h;
+    $('menu').innerHTML = DISH.map((d, i) => `<li><button data-d="${i}" ${mode === 1 ? `class="${good[i] ? '' : 'off'}" tabindex="-1"` : `aria-pressed="${good[i]}"`}>${pie(i)}<span>${i} ${d}</span><i aria-label="${EAT[i].length ? 'Eaten by ' + EAT[i].map((g) => W[g]).join(', ') : 'Nobody at this table'}">${EAT[i].map((g) => W[g][0]).join('') || NIL}</i></button></li>`).join('');
+    $('who').innerHTML = mode === 1 ? W.map((w, g) => `<button class="btn" data-g="${g}" aria-pressed="${on[g]}">${w}</button>`).join('') : `<button class="btn" data-s="1">Show a smallest table</button><button class="btn" data-s="2">Give everyone a choice</button><button class="btn" data-s="0">Clear</button>`;
+    $('m1').setAttribute('aria-pressed', mode === 1); $('m2').setAttribute('aria-pressed', mode === 2);
+    const list = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    if (mode === 1) { const k = good.filter(Boolean).length; $('res').innerHTML = !G.length ? 'Nobody is at the table. Every dish is perfect.' : k ? `${list(G.map((g) => W[g]))} can agree on ${k === 1 ? DISH[good.indexOf(true)].toLowerCase() : k + ' dishes'}.` : 'All four together: ' + NIL + '. Send anyone home and there’s an answer.'; }
+    else { const out = W.filter((_, g) => !cv[g]); $('res').textContent = !pick.length ? 'Pick dishes for the middle of the table.' : out.length ? `${list(out)} ${out.length > 1 ? 'have' : 'has'} nothing to eat yet.` : cv.every((c) => c > 1) ? `${pick.length} dishes, and everyone has at least two to choose from.` : `${pick.length} dishes and nobody is left out.`; }
+  }
+  const tap = (e) => { const b = e.target.closest('[data-d]'); if (!b) return; const d = +b.dataset.d; if (mode === 1) { mode = 2; pick = [d]; } else pick = pick.includes(d) ? pick.filter((x) => x !== d) : [...pick, d]; const f = e.currentTarget.id === 'menu'; draw(); if (f) $('menu').querySelector(`[data-d="${d}"]`).focus({ preventScroll: true }); };
+  $('venn').onclick = tap; $('menu').onclick = tap;
+  $('who').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g) { on[+b.dataset.g] = !on[+b.dataset.g]; } else pick = [[], [7, 8], [6, 7, 8]][+b.dataset.s]; const q = b.dataset.g ? `[data-g="${b.dataset.g}"]` : `[data-s="${b.dataset.s}"]`; draw(); $('who').querySelector(q).focus({ preventScroll: true }); };
+  let vw = 0; const vro = new ResizeObserver(() => { const w = $('venn').clientWidth; if (w !== vw) { vw = w; draw(); } }); vro.observe($('venn'));
+  $('m1').onclick = () => { mode = 1; draw(); }; $('m2').onclick = () => { mode = 2; if (!pick.length) pick = [2]; draw(); };
+  draw();
+}
+
+/* ---------- Figure 5: the engine ---------- */
+{
+  const NEED = ['Vegetarian', 'No gluten', 'Spicy', 'To share', 'Ready fast', 'No decision'];
+  const HAS = [[0, 1, 4], [0, 3], [1, 2, 3], [0, 2], [1], [], [0, 2, 3], [0, 1, 3, 4], [0, 1, 2], [0, 3, 4]];
+  const SHORT = ['Soup', 'Pizza', 'Wings', 'Pasta', 'Sea bass', 'Burger', 'Flatbread', 'Platter', 'Curry', 'Tiramisu'];
+  const M = [
+    { t: 'Tuesday, 12:40, alone', L: [['Ana', [0]], ['25 minutes', [4]], ['One chair', [3]]], bar: [3], pick: [0],
+      led: [[1, 'Tomato soup', 'Vegetarian, ready fast, made for one.'], [0, 'Vegetable platter', 'Fast, but made for sharing.'], [0, 'Margherita pizza', 'Vegetarian, but too slow for 25 minutes.'], [0, 'Hot chicken wings', 'Ana is vegetarian.']],
+      out: '<q>The tomato soup is quick today. You’ll be out by 1:05.</q><small>Shown on Ana’s phone, once, with the reason attached.</small>' },
+    { t: 'Friday, 8:30, four friends', L: [['Ana', [0]], ['Bo', [1]], ['Cy', [2]], ['Dee', [3]]], bar: [], pick: [7, 8],
+      led: [[0, 'One dish for all four', 'The answer is ' + NIL + '.'], [1, 'Vegetable platter', 'Works for Ana, Bo and Dee.'], [1, 'Chickpea curry', 'Works for Ana, Bo and Cy.'], [0, 'Tiramisu for everyone', 'Popular. Leaves out Bo and Cy.']],
+      out: '<q>Suggest the platter and the curry for the middle. Check Bo’s gluten with the kitchen.</q><small>Sent to the waiter, who says it better than a screen would.</small>' },
+    { t: 'Friday, 9:50, same table', L: [['Half-full plates', [5]], ['Loud laughing', [5]], ['Menus closed', [5]]], bar: [], pick: [],
+      led: [[1, 'Leave them alone', 'Nobody at this table is deciding anything.'], [0, 'Suggest tiramisu', 'It would interrupt a good story.'], [0, 'Ask for a rating', 'No.']],
+      out: NIL + '<small>Nothing is sent to anyone. Sometimes the empty set is the best service in the house.</small>' },
+  ];
+  let m = 1;
+  $('mom').innerHTML = M.map((x, i) => `<button class="btn" id="mo${i}" aria-pressed="false">${x.t}</button>`).join('');
+  function graph() {
+    const el = $('kg'), w = el.clientWidth || 560, H = 410, x = M[m], a = 0, b = w * .5, c = w - (w < 420 ? 72 : 84);
+    el.setAttribute('viewBox', `0 0 ${w} ${H}`); el.style.height = H + 'px';
+    const yl = (i) => H / 2 + (i - (x.L.length - 1) / 2) * 74, yn = (i) => 28 + i * (H - 56) / 5, yd = (i) => 18 + i * (H - 36) / 9;
+    const lit = new Set(x.L.flatMap((l) => l[1])), bw = 47;
+    const curve = (x1, y1, x2, y2) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+    const lw = Math.min(112, w * .29); let back = '', front = '', nodes = '';
+    HAS.forEach((h, d) => h.forEach((k) => { const on = x.pick.includes(d) && lit.has(k) && !x.bar.includes(k), p = `<path d="${curve(b + bw, yn(k), c - 6, yd(d))}" fill="none" stroke="${on ? '#F4C64E' : 'rgba(255,255,255,.2)'}" stroke-width="${on ? 3 : 1}"/>`; on ? front += p : back += p; }));
+    x.L.forEach(([, ks], i) => ks.forEach((k) => { const no = x.bar.includes(k); front += `<path d="${curve(lw, yl(i), b - bw, yn(k))}" fill="none" stroke="${no ? '#FF8C7C' : '#F4C64E'}" stroke-width="3"${no ? ' stroke-dasharray="7 6"' : ''}/>`; }));
+    x.L.forEach(([t], i) => { nodes += `<rect x="1" y="${yl(i) - 17}" width="${lw - 1}" height="34" fill="#fff"/><text x="${lw / 2}" y="${yl(i)}" text-anchor="middle" fill="#050507" style="font-weight:700;font-size:${w < 420 ? 13 : 14}px">${t}</text>`; });
+    NEED.forEach((t, i) => { const no = x.bar.includes(i), on = lit.has(i); nodes += `<rect x="${b - bw}" y="${yn(i) - 16}" width="${bw * 2}" height="32" fill="#050507" stroke="${no ? '#FF8C7C' : on ? '#F4C64E' : 'rgba(255,255,255,.4)'}" stroke-width="${on ? 2 : 1}"/><text x="${b}" y="${yn(i)}" text-anchor="middle" fill="${on ? '#fff' : 'rgba(255,255,255,.66)'}" style="font-size:13.5px">${no ? 'Not shared' : t}</text>`; });
+    SHORT.forEach((t, i) => { const on = x.pick.includes(i); nodes += `<text x="${c}" y="${yd(i)}" fill="${on ? '#F4C64E' : 'rgba(255,255,255,.66)'}" style="font-weight:${on ? 700 : 500}">${t}</text>`; });
+    el.innerHTML = back + front + nodes;
+  }
+  function draw() {
+    M.forEach((_, i) => $('mo' + i).setAttribute('aria-pressed', i === m));
+    $('led').innerHTML = M[m].led.map(([y, t, s]) => `<li class="${y ? '' : 'no'}"><b>${t}</b>${s}</li>`).join('');
+    $('out').innerHTML = M[m].out; graph();
+  }
+  M.forEach((_, i) => { $('mo' + i).onclick = () => { m = i; draw(); }; });
+  let gw = 0; const kro = new ResizeObserver(() => { const w = $('kg').clientWidth; if (w !== gw) { gw = w; graph(); } }); kro.observe($('kg'));
+  draw();
+}
+
+/* ---------- Digits in the header follow the reader ---------- */
+{
+  const links = [...document.querySelectorAll('.dig a')], secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const nio = new IntersectionObserver(() => { let k = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) k = i; }); links.forEach((a, i) => { a.classList.toggle('on', i === k); i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); }, { rootMargin: '-45% 0px -54% 0px' });
+  secs.forEach((s) => nio.observe(s));
+}
+}
+
+</script>
+</body>
+</html>

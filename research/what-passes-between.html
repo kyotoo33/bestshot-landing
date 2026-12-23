@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestshot · What Passes Between</title>
+<meta name="claude:search" content="Interactive research essay on human-computer interaction and design in the age of AI. It asks what is still worth designing for humans, and lets the reader make endless computer pictures, judge one sentence from two senders, turn an order screen upside down, run a design monoculture and sort design history by how ideas traveled. White pages, Newsreader type, blue handwriting, black bars and flat blue, yellow and red fields. Also called an explorable explanation or visual essay.">
+<meta name="description" content="When AI can design almost anything, what is still worth designing for humans? An essay on human-computer interaction, Mondrian, Steve Jobs and what passes between people.">
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Satoshi";src:url(../fonts/satoshi-variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--ink:#111;--mut:#5B5B62;--hair:#DCDCDF;--blue:#2A4FB8;--red:#C23B2E;--yel:#F4C64E;--night:#050507;--pen:#2A4FB8;--hand:"Homemade Apple",cursive;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Satoshi","Helvetica Neue",Arial,sans-serif;--pad:clamp(18px,4vw,48px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:#fff;color:var(--ink);font:400 19px/1.6 var(--serif);font-optical-sizing:auto;overflow-x:clip}
+a{color:inherit}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{width:min(1200px,100%);margin:0 auto;padding:0 var(--pad)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px)}
+
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--ink)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:56px}
+.top img{height:20px;width:auto;display:block}
+
+.under{padding:10px 0 20px;font:500 14px/1.5 var(--sans)}
+
+section{padding-top:clamp(58px,8vw,112px)}
+.num{grid-column:1/3;font:300 clamp(120px,15vw,212px)/.7 var(--serif);letter-spacing:-.05em;margin-left:-.05em;padding-top:.1em;font-feature-settings:"lnum"}
+.main{grid-column:3/9}.side{grid-column:9/13;padding-top:8px}
+h3{font:700 21px/1.25 var(--sans);letter-spacing:-.01em;margin-top:38px}.main h3+p{margin-top:10px}
+h2{font:500 clamp(34px,4.1vw,54px)/1.04 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.main p{margin-top:18px;max-width:64ch;text-wrap:pretty}
+.main h2+p{margin-top:24px}
+.main p.big{font-size:clamp(28px,3.2vw,42px);line-height:1.16;letter-spacing:-.018em;max-width:23em;text-wrap:balance}
+.main p.big+p{margin-top:26px}
+.main.wide{grid-column:3/12}.wide+.side{grid-column:9/13;grid-row:1}.main.wide:has(+.side){grid-column:3/9}
+.after{padding-top:clamp(30px,4vw,48px)}
+.note{font:400 15px/1.5 var(--sans);color:#3c3c42;padding-top:12px;border-top:1px solid var(--ink)}
+.note+.note{margin-top:24px}
+.note b{display:block;color:var(--ink);font-weight:700}
+sup{white-space:nowrap;font:600 .62em/0 var(--sans);vertical-align:.5em;margin-left:1px}sup a{text-decoration:none;color:var(--blue);padding:4px 1px}
+figure sup a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+figure{margin-top:clamp(34px,4.6vw,60px)}
+.field{padding:clamp(24px,3.6vw,46px) 0 clamp(20px,2.6vw,32px)}
+.blue{background:var(--blue);color:#fff}.yel{background:var(--yel)}.red{background:var(--red);color:#fff}.night{background:var(--night);color:#fff}
+.plain{border-top:7px solid var(--ink);border-bottom:7px solid var(--ink)}
+figcaption{margin-top:clamp(20px,2.6vw,30px);padding-top:12px;border-top:1px solid currentColor;font:400 14px/1.5 var(--sans)}
+figcaption span{display:block;max-width:92ch}
+figcaption b{font-weight:700}
+.ft{font:500 clamp(25px,2.7vw,36px)/1.12 var(--serif);letter-spacing:-.015em}
+.fs{font:400 16px/1.5 var(--sans);margin-top:8px;max-width:54ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;font:700 15.5px/1.15 var(--sans);border:1.5px solid currentColor;border-radius:0;transition:background .15s,color .15s}
+.btn:disabled{opacity:.42;cursor:default}
+.bts{display:flex;flex-wrap:wrap;gap:10px}
+.blue .btn.p,.blue .btn[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.red .btn.p,.red .btn[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+.yel .btn[aria-pressed=true],.plain .btn.p,.plain .btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.night .btn[aria-pressed=true]{background:#fff;color:var(--night);border-color:#fff}
+
+
+.yel .btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}.night .btn.p{background:#fff;color:var(--night);border-color:#fff}
+figcaption span span{display:inline}
+/* pencil: everything handwritten is a reason, and it does not photocopy */
+.hand{font:400 17px/1.75 var(--hand);color:var(--pen);-webkit-text-stroke:.35px currentColor;letter-spacing:-.01em}
+svg.pen{display:block;fill:none;stroke:var(--pen);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.blue,.night{--pen:#A9DDF0}
+.copied .hand,.copied svg.pen{visibility:hidden}
+.copied .fix{display:none}
+.sk{grid-column:1/3;width:min(100%,176px);height:auto;margin-top:4px}
+.sk.wait path{stroke-dasharray:1;stroke-dashoffset:1}
+.sk path{transition:stroke-dashoffset .9s ease-out}
+
+/* header map */
+.map{display:flex;height:56px;border-left:4px solid var(--ink)}
+.map a{display:grid;place-items:center;min-width:44px;padding:0 11px;border-right:4px solid var(--ink);font:600 14px/1 var(--sans);text-decoration:none}
+.map a:hover{text-decoration:underline;text-underline-offset:4px}
+.map .on:nth-child(3n+1){background:var(--yel)}.map .on:nth-child(3n+2){background:var(--red);color:#fff}.map .on:nth-child(3n){background:var(--blue);color:#fff}
+
+/* cover */
+.wall{background:#E9E9EB;overflow:hidden}
+.comp{display:grid;gap:clamp(9px,1.05vw,15px);background:var(--ink);border-block:clamp(9px,1.05vw,15px) solid var(--ink);min-height:min(calc(100svh - 104px),800px);grid-template-columns:.62fr 2.6fr 1.7fr 1.75fr;grid-template-rows:.75fr 1fr 1.5fr auto;grid-template-areas:"b q q y" "w q q y" "w q q t" "w u r t"}
+.comp>*{background:#fff}
+.comp .c-b{grid-area:b;background:var(--blue)}.comp .c-y{grid-area:y;background:var(--yel)}.c-w{grid-area:w}.comp .c-r{grid-area:r;background:var(--red)}
+.c-q{grid-area:q;padding:clamp(20px,3.4vw,50px) clamp(18px,3.2vw,48px);display:flex;align-items:center}
+.q{font:400 clamp(38px,5.7vw,84px)/1 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.c-t{grid-area:t;padding:clamp(16px,1.8vw,26px);font:500 15px/1.45 var(--sans);display:flex;flex-direction:column}
+.c-t h1{font:700 clamp(19px,1.65vw,24px)/1.22 var(--sans);letter-spacing:-.01em}
+.c-t p{margin-top:8px}.c-t .by{margin-top:auto;padding-top:22px}
+.c-u{grid-area:u;padding:clamp(14px,1.6vw,22px) clamp(18px,3.2vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.c-u .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.comp.down{transform:rotate(180deg)}
+@keyframes hang{0%{transform:none}50%{transform:rotate(90deg) scale(.5)}100%{transform:rotate(180deg)}}
+@keyframes rehang{0%{transform:rotate(180deg)}50%{transform:rotate(270deg) scale(.5)}100%{transform:rotate(360deg)}}
+.comp.go,.tile.go{animation:hang 1.1s cubic-bezier(.6,0,.3,1)}.comp.un,.tile.un{animation:rehang 1.1s cubic-bezier(.6,0,.3,1)}
+
+.lab{font:700 15px/1.4 var(--sans);margin-top:14px}
+
+/* figure 1 */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,5vw,72px);margin:clamp(20px,2.6vw,32px) 0;max-width:1104px}
+.tile{display:grid;gap:9px;padding:9px;background:var(--ink);aspect-ratio:1.16;grid-template:1.35fr 1fr .85fr/1.5fr .6fr .5fr 1fr;grid-template-areas:"s s p p" "s s t t" "w y y x"}
+.tile .s{grid-area:s;background:var(--yel);color:var(--ink)}.tile .p{grid-area:p}.tile .t{grid-area:t;background:var(--red);color:#fff}.tile .w{grid-area:w}.tile .y{grid-area:y;background:#24439C;color:#fff}.tile .x{grid-area:x}
+.tile>*{background:#fff;color:var(--ink)}
+.tile button{font:700 clamp(14px,1.35vw,17px)/1.15 var(--sans);padding:12px;display:flex;align-items:flex-end;justify-content:flex-start}
+.tile button.s{font-size:clamp(20px,2.4vw,32px);letter-spacing:-.02em}
+.tile button:focus-visible{outline:4px solid var(--ink);outline-offset:-7px}
+.tile.down{transform:rotate(180deg)}
+
+/* figure 2 */
+.shift{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,5vw,72px);align-items:center}
+.shift .bts{margin-top:20px}.shift .ft{min-height:2.3em}.shift .fs{min-height:6em}
+.flip{perspective:1600px}
+.in{position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.flip.on .in,.card[aria-pressed=true] .in{transform:rotateY(180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face svg{display:block;width:100%;height:auto}.face text{font:600 21px var(--sans);text-anchor:middle}
+.bk{position:absolute;inset:0;transform:rotateY(180deg)}
+#panel .bk{background:#15151A;border:2px solid #55555F}
+#panel .bk .hand{position:absolute;font-size:clamp(13px,1.32vw,17px);line-height:1.45}
+#lamp{transition:fill .25s}
+
+/* the quote */
+.quote{grid-column:3/13;margin-top:clamp(34px,4.4vw,60px);font:400 clamp(36px,5.6vw,80px)/1.14 var(--serif);letter-spacing:-.028em}
+.miss{position:relative;white-space:nowrap}.miss svg{position:absolute;left:-3%;top:22%;width:106%;height:60%;stroke-width:4}
+.miss svg path{vector-effect:non-scaling-stroke}
+.fix{font-size:.56em;line-height:1.5;letter-spacing:-.02em;-webkit-text-stroke:.6px currentColor;padding-left:.35em}
+
+/* cards */
+.fh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.9vw,26px);margin-top:clamp(22px,2.8vw,34px)}
+.card{display:block;perspective:1400px;color:var(--ink)}
+.card .in{display:block;aspect-ratio:7/5}
+.card .face{position:absolute;inset:0;background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column}
+.card .fr svg{flex:1;min-height:0;height:0;width:100%}
+.card .fr b{font:700 17px/1.25 var(--sans);padding:12px 16px 13px;border-top:2px solid var(--ink)}
+.card .bk{padding:16px 18px;justify-content:center;gap:4px}
+.card .bk .hand{font-size:clamp(16px,1.56vw,20px);line-height:1.66;display:block}
+.card:hover .fr{border-width:4px}.card:focus-visible{outline-offset:6px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.four .card .in{aspect-ratio:4/5}
+.four .face{border-color:#fff}
+.four .fr{padding:18px;justify-content:space-between}
+.four .fr strong{font:500 clamp(21px,1.95vw,26px)/1.16 var(--serif);letter-spacing:-.012em}
+.four .card .fr b{border:0;padding:0;font-size:15px;color:var(--red)}
+.four .card .bk{justify-content:space-between}.four .card .bk .hand{font-size:clamp(14px,1.18vw,15.5px);line-height:1.62}
+
+/* copier */
+.cop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.cop .lab{margin:0 0 12px}
+.sheet{position:relative;overflow:hidden;background:#fff;padding:clamp(14px,1.8vw,24px);min-height:352px}
+.orig .sheet{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px)}
+.ui{display:grid;grid-template-rows:auto 1fr 1fr 1fr 1.5fr;gap:8px;font:600 17px/1.2 var(--sans);color:var(--ink)}
+.ui b{font:500 25px/1.1 var(--serif);letter-spacing:-.01em;padding-bottom:6px}
+.ui span{display:flex;align-items:center;padding:0 14px;min-height:44px;border:2px solid var(--ink)}
+.ui em{display:flex;align-items:center;padding:0 14px;min-height:72px;font-style:normal;font-size:20px;background:var(--ink);color:#fff}
+.why{display:flex;flex-direction:column;justify-content:space-between;padding-top:38px}
+.why .hand{font-size:clamp(14px,1.35vw,17px);line-height:1.6;padding-left:18px;position:relative}
+.why svg{position:absolute;left:-14px;top:2px;width:26px;height:18px;stroke-width:2.2}
+.beam{position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,transparent,rgba(120,220,150,.75),transparent);transform:translateX(-120%);z-index:2}
+.run .beam{animation:beam .9s linear}
+@keyframes beam{to{transform:translateX(560%)}}
+.tray .sheet{max-width:290px;background:#fff}.tray .sheet:empty{background:none;border:2px dashed var(--ink)}
+.tray .sheet.new{animation:out .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes out{from{transform:translateX(-36%);opacity:0}}
+#cpsay{font:400 clamp(20px,1.9vw,24px)/1.32 var(--serif);margin-top:16px;min-height:5.3em;max-width:27em}
+.cop+.bts{margin-top:6px}
+
+/* family */
+.kin{margin-top:26px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);align-items:center;padding:22px 0;border-top:1px solid var(--ink)}
+.row .y b{display:block;font:300 clamp(42px,4.7vw,68px)/.95 var(--serif);letter-spacing:-.04em}
+.row .y{font:500 15.5px/1.4 var(--sans)}.row .y span{display:block;margin-top:6px}
+.row .h{padding:0 16px;text-align:center}.row .h svg{width:100%;height:18px}.row .h .hand{font-size:15px;line-height:1.55;display:block}
+
+/* color */
+.split{position:relative;display:grid;grid-template-columns:1fr 1fr}
+.split>div:not(.wrap){height:clamp(230px,34vw,440px);display:grid;place-items:center;transition:background .9s}
+.ha{background:#8E1F14}.hb{background:#F8D978}
+.split i{display:block;width:clamp(84px,12vw,160px);aspect-ratio:1;background:var(--mid)}
+.split .br{position:absolute;left:25%;right:25%;top:calc(clamp(230px,34vw,440px)/2);width:auto;aspect-ratio:auto;height:clamp(28px,4vw,52px);transform:translateY(-50%) scaleX(0);transition:transform .9s .5s}
+.split.off>div:not(.wrap){background:#fff}.split.off .br{transform:translateY(-50%)}
+.split .wrap{grid-column:1/-1;width:min(1200px,100%);padding-top:22px}
+.split .bts{margin-top:14px}.split{border-bottom:7px solid var(--ink);padding-bottom:28px}
+.split .btn:hover{background:var(--ink);color:#fff}
+
+/* tape */
+.tp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(22px,4.6vw,64px);margin-top:24px;align-items:end}
+#tape{position:relative;aspect-ratio:1.18;background:var(--ink);border:9px solid var(--ink);overflow:hidden}
+#tape .cell{position:absolute;padding:10px 12px;font:600 15px/1.2 var(--sans);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:background .2s}
+#tape .cell b{font:400 clamp(22px,2.5vw,36px)/1 var(--serif);letter-spacing:-.02em}
+#tape .cell:focus-visible{outline:4px solid var(--ink);outline-offset:-8px}
+#tape .ln{position:absolute;padding:0;touch-action:none;z-index:2}
+#tape .ln::after{content:"";position:absolute;background:var(--ink)}
+#tape .v{width:33px;margin-left:-16px;cursor:ew-resize}#tape .v::after{inset:0 11px}
+#tape .h{height:33px;margin-top:-16px;cursor:ns-resize}#tape .h::after{inset:11px 0}
+#tape .ln:focus-visible{outline:0}#tape .ln:focus-visible::after,#tape .ln:hover::after{background:#A9DDF0}
+#tape .ln:hover{z-index:3}
+#tpsay{font:400 clamp(23px,2.4vw,32px)/1.24 var(--serif);min-height:5em}
+.tp .bts{margin-top:16px}.tp .hand{margin-top:16px}
+
+/* storyboard */
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.story svg.pic{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+.story h3{margin:12px 0 0;font-size:18px}.story .hand{margin-top:4px;font-size:16px;line-height:1.65}
+
+/* the copier at the end */
+.end{background:var(--night);color:#fff;--pen:#A9DDF0;padding:clamp(56px,8vw,110px) 0}
+.ft2{font:400 clamp(36px,5.2vw,74px)/1.04 var(--serif);letter-spacing:-.025em;max-width:17ch;text-wrap:balance}
+.end .bts{margin:28px 0 14px}.end .btn.p{background:#fff;color:var(--night);border-color:#fff}
+.end .fs{min-height:1.6em;max-width:none}.end .hand{margin-top:8px;font-size:19px}
+.scan{position:fixed;inset:0 auto 0 0;width:40vw;z-index:30;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(150,235,175,.85) 48%,#fff 50%,rgba(150,235,175,.85) 52%,transparent);animation:scan 1.5s linear forwards}
+@keyframes scan{from{transform:translateX(-40vw)}to{transform:translateX(100vw)}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 20px;padding:4px 18px;background:var(--ink);color:#fff;font:500 15px/1.4 var(--sans)}
+.bar button{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.refs{padding:clamp(34px,5vw,60px) 0;font:400 14.5px/1.5 var(--sans)}
+.refs h2{font:700 21px/1.2 var(--sans);letter-spacing:-.01em}
+.refs ol{columns:2;column-gap:44px;margin-top:18px;padding-left:1.7em}
+.refs li{break-inside:avoid;margin-bottom:10px;padding-left:4px}.refs a{text-underline-offset:2px}
+footer{border-top:1px solid var(--ink);padding:18px 0 32px;font:400 14px/1.5 var(--sans)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+
+
+/* four kinds of claim */
+.m{display:inline-block;width:.56em;height:.56em;margin-right:.32em;vertical-align:.02em;border:2px solid var(--ink)}
+.m.f{background:var(--blue);border-color:var(--blue)}.m.h{background:var(--ink)}.m.p{background:var(--yel)}.m.o{border-color:var(--blue);background:#fff}
+figcaption .m{border-color:currentColor}.field:not(.plain):not(.yel) .m.h{background:#111}
+.keyrow{padding-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:20px clamp(24px,4vw,60px);align-items:start}
+.keyrow>p{font:400 17px/1.5 var(--sans)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:4px solid var(--ink);gap:4px;background:var(--ink)}
+.keys button{background:#fff;padding:14px 14px 15px;min-height:92px;font:400 14px/1.35 var(--sans)}
+.keys .m{width:20px;height:20px;border-width:3px;margin:0 0 10px}.keys b{display:block;font-size:16px;font-weight:700}.keys span{display:block}
+.keys button:hover{background:#EFEFF1}.keys button[aria-pressed=true]{background:var(--ink);color:#fff}.keys button[aria-pressed=true] .m{border-color:#fff}
+[data-show] :is(.main,.side,.sus,.thesis,.quote) :is(p,h2,h3,b,.note,.hand,.qa),[data-show] .thesis,[data-show] .note{color:#A9A9B0}
+[data-show] :is(.main,.side,.sus) sup a{color:inherit}
+[data-show=f] :is(.main,.side,.sus) .c.f,[data-show=h] :is(.main,.side,.sus) .c.h,[data-show=p] :is(.main,.side,.sus) .c.p,[data-show=o] :is(.main,.side,.sus,.thesis) .c.o,[data-show=o] .thesis .c.o{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#claims .m{margin-right:.3em}.thesis .m{width:.42em;height:.42em;border-width:4px}
+
+/* the bars between */
+.bl{background:var(--ink);margin-top:clamp(58px,8vw,112px);padding:clamp(20px,2.6vw,34px) var(--pad);--pen:#A9DDF0}
+.bl+section{padding-top:clamp(46px,6vw,84px)}
+.bl p{max-width:1104px;margin:0 auto;font-size:clamp(20px,2.7vw,34px);line-height:1.6}
+figure+.bl,section:has(figure:last-child)+.bl{margin-top:0}
+.last{margin-top:0;border-bottom:1px solid #3A3A42}
+.between main>*:not(.bl):not(.end){display:none}.between footer,.between .map{display:none}
+.between .bl{margin:0;padding-block:clamp(12px,1.9vw,22px);border:0}.between .bl:first-of-type{padding-top:40px}
+
+/* figure 1 */
+.gen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,5vw,72px);margin-top:24px;align-items:center}
+#gen{display:block;width:100%;max-width:470px;aspect-ratio:1;background:#fff;transition:box-shadow .3s}
+#gen.hung{box-shadow:0 0 0 14px var(--ink)}
+#gensay{min-height:4.6em}.gen .bts{margin-top:16px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;min-height:64px}.thumbs button{line-height:0}.thumbs canvas{width:64px;height:64px}
+.thumbs .on{outline:5px solid var(--ink)}
+
+/* figure 2 */
+.send{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.slip{background:#fff;color:var(--ink);padding:clamp(22px,3vw,40px)}
+.slip #sq{font:400 clamp(27px,3vw,40px)/1.18 var(--serif);letter-spacing:-.015em}.slip .lab{border-top:1px solid var(--ink);padding-top:12px;margin-top:26px;min-height:3.9em}
+.rate{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:20px 0 6px;max-width:460px}.rate .btn{padding:0}.rate .btn:hover{background:#fff;color:var(--blue)}
+#sa{min-height:3.4em}.send .bts{margin-top:14px}
+
+/* figure 7 */
+.race{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin:24px 0 20px;max-width:900px}
+.pay{padding:clamp(18px,3vw,38px);min-height:330px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;cursor:pointer;transition:opacity .2s}.pay.off{opacity:.22;pointer-events:none}
+.fine{background:#ECE9F3}.fine p{font:300 clamp(48px,7vw,92px)/1 var(--serif);letter-spacing:-.04em;color:#26233A}
+.fine div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.fine button{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#fff;max-width:58px}
+.fine svg{width:46%;fill:none;stroke:#26233A;stroke-width:1.6}
+.plainp{border:3px solid var(--ink)}.plainp p{font:700 19px/1.2 var(--sans)}.plainp div{display:grid;gap:6px}
+.plainp button{min-height:40px;padding:0 12px;border:1px solid var(--ink);font:500 15.5px/1.2 var(--sans)}
+.pay button:hover{background:var(--yel)}
+#rask{min-height:2.3em}
+
+/* suspects */
+.sus{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:4px solid var(--ink);background:var(--ink);gap:4px;margin-top:clamp(30px,4vw,48px)}
+.sus>div{background:#fff;padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;font:400 15px/1.48 var(--sans)}
+.sus b{font:500 23px/1.1 var(--serif);letter-spacing:-.01em}.sus .hand{margin-top:auto;font-size:16px;line-height:1.55}
+
+/* figure 9 */
+.hs{position:relative;display:grid;grid-template-columns:repeat(100,minmax(0,1fr));gap:1px;padding-top:62px;margin:18px 0 14px}
+.hs i{height:44px;background:var(--red)}.hs i.rb{background:var(--blue)}
+.hs b{position:absolute;top:0;width:30px;height:54px;transform:translateX(-50%);background:var(--red);clip-path:polygon(0 34%,50% 0,100% 34%,100% 82%,64% 82%,50% 100%,36% 82%,0 82%)}.hs b.rb{background:var(--blue)}
+.hn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px;font:500 15px/1.35 var(--sans)}.hn b{display:block;font:300 clamp(40px,5vw,68px)/1 var(--serif);letter-spacing:-.04em}
+#hosay{min-height:4.6em;max-width:66ch;font-size:18px}
+
+/* figure 10 */
+#avg{display:block;width:100%;aspect-ratio:8/6}
+.shift.avg .ft{min-height:2.3em}.shift.avg .fs{min-height:4.6em}
+
+/* crossings */
+.cross{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(18px,2.6vw,36px);margin-top:26px}
+.cross li{border-top:1px solid var(--ink);padding:16px 0 26px;transition:opacity .25s;font:400 15.5px/1.5 var(--sans)}
+.cross .dim{opacity:.17}.yr{display:block;font:300 clamp(40px,4.3vw,60px)/1 var(--serif);letter-spacing:-.04em}
+.ft2b{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:10px 0 8px;font:700 18px/1.25 var(--sans)}.ft2b svg{width:54px;height:14px;stroke-width:3.6}
+.ty{display:flex;align-items:center;margin-top:10px;font-weight:700}.ty i,#kf i{display:inline-block;width:14px;height:14px;margin-right:9px;background:var(--ink)}
+.x-t .ty i,#kf .ty-t{background:var(--blue)}.x-l .ty i,#kf .ty-l{background:var(--yel);outline:2px solid var(--ink);outline-offset:-2px}.x-w .ty i,#kf .ty-w{background:var(--red)}
+.cross .hand{margin-top:6px}
+
+.thesis{font-size:clamp(38px,6vw,86px);line-height:1.05}
+.ten{grid-template-columns:repeat(5,minmax(0,1fr))}.ten .card .in{aspect-ratio:4/5}.ten .face{border-color:#fff}.ten .fr{padding:16px;justify-content:space-between}
+.ten .fr strong{font:500 clamp(18px,1.62vw,21px)/1.18 var(--serif);letter-spacing:-.01em}.ten .card .fr b{border:0;padding:0;font-size:14px;color:var(--blue)}
+.ten .card .bk{padding:14px 14px}.ten .card .bk .hand{font-size:clamp(13.5px,1.14vw,15.5px);line-height:1.6}
+.end .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px;max-width:760px}.end .two .fs{min-height:0;margin-top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:940px){
+.top .wrap{padding-right:0}.map{overflow-x:auto;scrollbar-width:none}.map::-webkit-scrollbar{display:none}.map a{flex:none}.top img{flex:none;height:18px}
+.main,.side,.quote,.main.wide,.main.wide:has(+.side),.wide+.side{grid-column:1/-1;grid-row:auto}.sk{grid-column:1/-1;width:112px;margin-bottom:22px}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 28px;padding-top:30px}.note+.note{margin-top:0}
+.deck{grid-template-columns:repeat(2,minmax(0,1fr))}.card .bk .hand{font-size:16px}
+.story{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+.four .card .in{aspect-ratio:7/6}.four .card .bk .hand{font-size:15px}
+.shift{grid-template-columns:minmax(0,1fr)}.keyrow{grid-template-columns:minmax(0,1fr)}.sus{grid-template-columns:repeat(2,minmax(0,1fr))}.sus>div:last-child{grid-column:1/-1}.cross{grid-template-columns:repeat(2,minmax(0,1fr))}.ten{grid-template-columns:repeat(3,minmax(0,1fr))}.ten .card .bk .hand{font-size:14.5px}.shift .ft,.shift .fs{min-height:0}#panel{max-width:560px}#panel .bk .hand{font-size:clamp(12.5px,3.1vw,17px)}
+.map a{padding:0 9px;min-width:0}
+}
+@media(max-width:700px){
+body{font-size:18px}
+.map{border-left-width:3px;overflow-x:auto;scrollbar-width:none}.map::-webkit-scrollbar{display:none}.map a{flex:none;padding:0 12px;border-right-width:3px}.top img{flex:none}
+.comp{grid-template-columns:.8fr 1.9fr .9fr;grid-template-rows:64px auto auto auto;grid-template-areas:"b y y" "q q q" "t t r" "w u u";min-height:0}
+.c-q{padding:26px 18px 30px}.q{font-size:clamp(36px,10.6vw,54px)}.c-u{padding:16px}.c-t .by{padding-top:14px}
+.duo{gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}#t2 button.t,#t2 button.x{padding:5px;font-size:12.5px}.tile{gap:5px;padding:5px;aspect-ratio:1}.tile button{padding:6px;font-size:13px}.tile button.s{font-size:19px}.duo .hand{font-size:14px}
+.refs ol{columns:1}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding:6px var(--pad) 14px;gap:14px;scroll-padding:0 var(--pad)}
+.deck .card{flex:0 0 82%;scroll-snap-align:start}
+.cop,.tp,.gen,.send,.cross{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.gen .ft,#sa,.slip .lab{min-height:0}.slip .lab{min-height:2.8em}.ten .card .bk .hand,.ten .fr strong{font-size:16px}.ten .fr strong{font-size:23px}.ten .card .in{aspect-ratio:7/6}.pay{padding:14px;min-height:300px}.fine div{grid-template-columns:repeat(3,minmax(0,1fr))}.race{gap:10px}.plainp button{padding:0 8px;font-size:14px}.hs{gap:0}.hs b{width:22px}.hn{gap:10px;font-size:13.5px}#hosay{min-height:7.6em;font-size:16px}.tray .sheet{max-width:none}.why .hand{font-size:14.5px}#cpsay{min-height:4.2em}
+.row{grid-template-columns:minmax(0,1fr);gap:8px;padding:24px 0}.row .h{display:grid;grid-template-columns:18px 1fr;gap:14px;align-items:center;text-align:left;padding:2px 0 2px 6px}.row .h svg{width:18px;height:40px}.row .h .hand{font-size:16px}
+.row .y{display:grid;grid-template-columns:134px minmax(0,1fr);align-items:end;gap:14px}.row .y b{font-size:50px}
+#tape{aspect-ratio:.95}#tape .cell{padding:8px 9px;font-size:14px}#tpsay{min-height:0}
+.miss svg{stroke-width:3}
+}
+@media(max-width:480px){.story{gap:22px 14px}.story .hand{font-size:14.5px}}
+@media(max-width:350px){#t2 button{padding:4px;font-size:11.5px}.four .card .bk{padding:12px 14px}.four .card .bk .hand{font-size:13.5px;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.scan{display:none}}
+/* after looking at every page */
+.field.red>.wrap>.duo .hand{color:#fff}
+.card .bk .hand{color:var(--blue)}
+figure sup a{text-decoration-thickness:1px}
+@media(max-width:700px){#avg{aspect-ratio:6/8}#gensay{min-height:2.4em}}
+@media(max-width:350px){#t2 button.x,#t2 button.t{padding:3px;font-size:10.5px}}
+
+/* on the website */
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}footer nav{display:flex;gap:20px}footer nav a{color:inherit;padding:10px 0;margin:-10px 0}.home{display:flex;align-items:center;min-height:44px;flex:none}.by a{color:inherit;text-underline-offset:3px;padding:8px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="../index.html" aria-label="Bestshot home"><img src="../img/logo.svg" alt="Bestshot"></a>
+<nav class="map" aria-label="Sections"><a href="#copy"><span>Copy</span></a><a href="#sender"><span>Sender</span></a><a href="#relations"><span>Relations</span></a><a href="#signal"><span>Signal</span></a><a href="#sameness"><span>Sameness</span></a><a href="#reasons"><span>Reasons</span></a><a href="#hands"><span>Hands</span></a><a href="#room"><span>Room</span></a><a href="#claims"><span>Claims</span></a></nav>
+</div></header>
+
+<main>
+<div class="wall">
+<div class="comp" id="comp">
+<i class="c-b"></i><i class="c-y"></i><i class="c-w"></i><i class="c-r"></i>
+<div class="c-q"><p class="q">When AI can design almost anything, what is still worth designing for humans?</p></div>
+<div class="c-t"><h1>What Passes Between: Human-Computer Interaction, Design and Human Value</h1><p>With Mondrian, Steve Jobs, a broken lamp and a waiter</p><p class="by"><a href="index.html">Bestshot Research</a><br>December 2026</p></div>
+<div class="c-u"><button class="btn p" id="over" aria-pressed="false">Turn it over</button><span class="hand">go on, it’s only a page</span></div>
+</div>
+<div class="wrap"><p class="under" id="overtip" aria-live="polite">Right way up. It’s a painting, and it’s also a page with a question on it.</p></div>
+</div>
+
+<div class="wrap keyrow" id="key">
+<p>Four kinds of sentence carry this essay, and they don’t deserve the same trust. Each one is marked. Press a mark to see only that kind.</p>
+<div class="keys" role="group" aria-label="Show one kind of claim"><button data-k="f" aria-pressed="false"><i class="m f"></i><span><b>Finding</b>somebody measured it</span></button><button data-k="h" aria-pressed="false"><i class="m h"></i><span><b>History</b>it’s on record</span></button><button data-k="p" aria-pressed="false"><i class="m p"></i><span><b>Position</b>somebody argued it</span></button><button data-k="o" aria-pressed="false"><i class="m o"></i><span><b>Ours</b>we think so, for now</span></button></div>
+</div>
+
+<section id="copy">
+<div class="wrap g">
+<svg class="pen sk" viewBox="0 0 180 200" aria-hidden="true" data-p="E 90 96 74 74|L 50 60 78 60|L 64 48 64 82|L 96 46 96 74|L 84 88 118 88|L 120 60 142 60|L 40 100 66 100|L 52 114 52 138|L 76 108 76 140|L 92 120 126 120|L 110 100 110 148|L 132 92 132 116|L 78 152 102 152"></svg>
+<div class="main">
+<h2>The copy won</h2>
+<p><span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>In 1964 a computer at Bell Labs drew its own version of a Mondrian. An engineer there, A. Michael Noll, had studied <i>Composition with Lines</i> from 1917 and written a program to scatter short black bars inside a circle.</span><sup><a href="#r1" aria-label="Source 1">1</a></sup> Then he showed both pictures to 100 people, nearly all of them colleagues.</p>
+<p><span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>Fifty-nine preferred the computer’s. Only 28 could say which one the computer had made.</span><sup><a href="#r1" aria-label="Source 1">1</a></sup> Many expected a machine to be tidy, so they took the messier picture for the human one. The messier one was the computer’s.</p>
+<p>It keeps happening. <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>In 2024, 1,634 readers tried to tell famous poets from ChatGPT. They were right 46.6% of the time, which is worse than a coin. Readers also gave the machine’s poems the higher scores overall.</span><sup><a href="#r2" aria-label="Source 2">2</a></sup></p>
+</div>
+<aside class="side">
+<div class="note"><b>What this doesn’t show</b>One painting, one laboratory, one year. <span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>Noll himself warned that a jury can’t settle artistic merit.</span><sup><a href="#r1" aria-label="Source 1">1</a></sup></div>
+<div class="note"><b>A bad start for our side</b>We hoped to argue that human work simply looks better. If you came for that, the evidence stops you in the first section.</div>
+</aside>
+</div>
+<figure class="field yel"><div class="wrap">
+<p class="ft">Make a picture. Make all of them.</p>
+<p class="fs">Noll’s idea, in a few lines of code: scatter bars in a circle, some upright, some level, shorter towards the top.</p>
+<div class="gen"><canvas id="gen" role="img" aria-label="A circle filled with short black bars, drawn by a program"></canvas>
+<div><p class="ft" id="gensay" aria-live="polite">One picture so far. It cost nothing.</p>
+<div class="bts"><button class="btn p" id="genb">Make another</button><button class="btn" id="genp">Hang one on the wall</button></div>
+<div class="thumbs" id="thumbs" aria-label="Pictures made so far"></div>
+<div class="bts" id="why" hidden><button class="btn">It’s calmer</button><button class="btn">It has a center</button><button class="btn">It looks like rain</button><button class="btn">I can’t explain it</button></div>
+</div></div>
+<figcaption><span><b>Figure 1.</b> Our own small generator, after Noll’s description. It isn’t his program, and none of these is a Mondrian.</span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main wide">
+<p class="big">Making a picture is free now. Meaning one still costs somebody something.</p>
+</div></div>
+</section>
+
+<div class="bl"><p class="hand">the parts are free now</p></div>
+
+<section id="sender">
+<div class="wrap g">
+<svg class="pen sk" viewBox="0 0 180 200" aria-hidden="true" data-p="R 16 54 148 96|L 16 54 90 110|L 164 54 90 110|E 134 128 16 14|L 128 128 133 134|L 133 134 142 120|S 10 172 50 164 90 174 130 164 170 172"></svg>
+<div class="main">
+<h2>Same words, different sender</h2>
+<p>So where did the value go? One answer is that it was never in the picture.</p>
+<p><span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>In nine studies with 6,282 people, a kind reply was rated as more empathic and more supportive when it was labeled as written by a person. When readers suspected that AI had helped, the kindness lost value.</span><sup><a href="#r3" aria-label="Source 3">3</a></sup> <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>In a series of experiments at Columbia, art labeled as made by AI was valued 62% lower in one exercise.</span><sup><a href="#r4" aria-label="Source 4">4</a></sup></p>
+<p>You can call that prejudice, and it may fade. We take the objection seriously, so here is something that isn’t a label. <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>Researchers set up food counters so that cooks and diners could see each other. Diners rated the quality 22.2% higher, and the service got 19.2% faster.</span><sup><a href="#r5" aria-label="Source 5">5</a></sup> Nobody had to be told anything. They only had to be able to look up.</p>
+</div>
+<aside class="side">
+<div class="note"><b>Read the small print</b><span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>The human art was rated higher only when it hung beside AI art. Next to other human art, the bonus was gone.</span><sup><a href="#r4" aria-label="Source 4">4</a></sup> Even this value depends on its neighbor.</div>
+</aside>
+</div>
+<figure class="field blue"><div class="wrap">
+<div class="send">
+<div class="slip"><p id="sq">“I’m sorry about tonight. I’d have been upset too.”</p><p class="lab" id="sl"></p></div>
+<div><p class="ft" id="sa" aria-live="polite"></p>
+<div class="rate" id="rate" role="group" aria-label="How much is it worth, from 1 to 7"></div>
+<p class="fs" id="sb"></p><div class="bts"><button class="btn" id="sre" hidden>Try it again</button></div></div>
+</div>
+<figcaption><span><b>Figure 2.</b> An experiment with one participant. Your answers stay on this page and prove nothing about anybody else.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">What a person adds can be invisible in the thing and obvious in the relation.</p>
+<p>Some things may only move that way. <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>In the early 1970s the sociologist Harry Collins followed laboratories that wanted to copy a new kind of laser. Nobody managed it from published papers alone. Everyone who succeeded had been in contact with someone who had already built one.</span><sup><a href="#r6" aria-label="Source 6">6</a></sup> <span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>The chemist and philosopher Michael Polanyi had a sentence for it: “we can know more than we can tell.”</span><sup><a href="#r7" aria-label="Source 7">7</a></sup></p>
+<p><span class="c o"><i class="m o" title="Our claim"><span class="sr">Our claim: </span></i>That’s our first claim. Human value isn’t an ingredient you can taste in the finished design. It’s a relation around the design: who made it, for whom, knowing what, and ready to answer for it.</span></p>
+</div>
+</div>
+</section>
+
+<div class="bl"><p class="hand">but a thing is worth what stands beside it</p></div>
+
+<section id="relations">
+<div class="wrap g">
+<svg class="pen sk" viewBox="0 0 180 200" aria-hidden="true" data-p="R 16 70 148 112|L 62 72 62 180|L 62 136 162 136|L 118 72 118 134|L 24 68 88 24|L 92 24 156 68|E 90 19 5 5|L 128 142 154 176|L 122 144 142 178|L 70 82 112 126|L 68 98 98 128|L 86 78 114 108"></svg>
+<div class="main">
+<h2>Mondrian painted the space between things</h2>
+<p>Everybody knows the look: black lines, white space, red, yellow, blue. Mondrian would have been annoyed. <span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>In 1920 he wrote that his colored planes “express only relationships and not forms”.</span><sup><a href="#r8" aria-label="Source 8">8</a></sup></p>
+<p><span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>He and Theo van Doesburg had begun in 1917 with De Stijl, a Dutch group that cut art down to straight lines and basic colors.</span><sup><a href="#r9" aria-label="Source 9">9</a></sup> Fewer parts meant the relations had to do all the work. <span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>His rules ban symmetry, because balance made of equal halves is too easy. Unequal things have to be given equal weight, by position and by size, with plenty of empty space.</span><sup><a href="#r10" aria-label="Source 10">10</a></sup></p>
+<p>That’s an odd theory of painting and a very good theory of screens. A button isn’t important. It’s more important than something.</p>
+</div>
+<aside class="side">
+<div class="note"><b>He tested everything</b><span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>In Paris he pinned colored cards to his walls and moved them between paintings.</span><sup><a href="#r11" aria-label="Source 11">11</a></sup> <span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>In New York he composed with paper tape, because tape can be moved.</span><sup><a href="#r12" aria-label="Source 12">12</a></sup> Look, move a line, look again. Designers now call that a prototype.</div>
+<div class="note"><b>Where are the Mondrians?</b>Not here. <span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>US scholars say that a painting of his from 1930 is now free to use there.</span><sup><a href="#r13" aria-label="Source 13">13</a></sup> <span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>The trust that manages his rights disagrees.</span><sup><a href="#r14" aria-label="Source 14">14</a></sup> We drew our own rectangles.</div>
+</aside>
+</div>
+<figure class="split" id="split">
+<div class="ha"><i></i></div><div class="hb"><i></i></div><i class="br" aria-hidden="true"></i>
+<div class="wrap"><p class="ft" id="spask">Which square is darker?</p><div class="bts"><button class="btn" id="spl">Left</button><button class="btn" id="spr">Right</button><button class="btn" id="spx" hidden>Put the walls back</button></div><p class="fs" id="spsay" aria-live="polite">Go with your first look.</p>
+<figcaption><span><b>Figure 3.</b> After the exercises of Josef Albers, who taught that “color deceives continually”.<sup><a href="#r15" aria-label="Source 15">15</a></sup> Both squares are the same orange, <span id="hex"></span>.</span></figcaption></div>
+</figure>
+<div class="wrap g after"><div class="main wide">
+<p class="big">Nobody has ever seen a color. We’ve only seen colors next to things.</p>
+</div></div>
+<figure class="field blue"><div class="wrap">
+<p class="ft">Your turn with the tape</p>
+<p class="fs">Drag the black lines until it feels right. Tap a rectangle to change its color.</p>
+<div class="tp"><div id="tape"></div>
+<div><p id="tpsay" aria-live="polite">No score here. Stop when you like it.</p><div class="bts"><button class="btn p" id="tpgo" aria-pressed="false">I like it. Make it a menu</button></div><p class="hand" id="tphand">every line is a decision</p></div></div>
+<figcaption><span><b>Figure 4.</b> <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>People shown real Mondrians beside versions with slightly shifted lines preferred the originals more often than chance.</span><sup><a href="#r16" aria-label="Source 16">16</a></sup> The percentages here are areas, measured from your layout. The menu is invented.</span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main">
+<p class="big">There’s no neutral layout. Every arrangement is already recommending something.</p>
+<h3>Then he went too far</h3>
+<p>Mondrian wanted more than balance. <span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>He was after the universal, “that which is and remains constant”.</span><sup><a href="#r8" aria-label="Source 8">8</a></sup> The evidence says that people aren’t that constant. <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>About 40,000 people gave 2.4 million ratings of websites, and the most appealing level of color and complexity shifted with country, education and gender.</span><sup><a href="#r17" aria-label="Source 17">17</a></sup> <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>Across 30 nations people link colors to feelings in similar ways, and then the details differ. White goes with relief in most places. In China it also goes with sadness.</span><sup><a href="#r18" aria-label="Source 18">18</a></sup></p>
+<p><span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>The designer John Mauriello calls the postwar search for one visual language for everybody arrogant.</span><sup><a href="#r19" aria-label="Source 19">19</a></sup> <span class="c o"><i class="m o" title="Our claim"><span class="sr">Our claim: </span></i>We’d keep Mondrian’s method and leave his universe. Everything is relations, yes. But one of the things in the relation is the person looking, and that part changes at every table.</span></p>
+</div></div>
+</section>
+
+<div class="bl"><p class="hand">and somebody has to read it</p></div>
+
+<section id="signal">
+<div class="wrap g">
+<svg class="pen sk" viewBox="0 0 180 200" aria-hidden="true" data-p="E 90 80 44 46|L 72 122 74 150|L 108 122 106 150|L 72 138 108 138|L 74 150 106 150|S 80 162 90 168 100 162|S 76 98 82 74 90 92 98 74 104 98|L 90 6 90 22|L 22 40 38 52|L 158 40 142 52|L 14 96 32 94|L 166 96 148 94"></svg>
+<div class="main">
+<h2>The light that everyone misread</h2>
+<p>A painting only has to be looked at. A tool has to be understood, and that’s where human-computer interaction begins. HCI studies the gap between what a machine is doing and what a person thinks it’s doing.</p>
+<p>Start with a painting. <span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i><i>New York City I</i> has hung in museums since 1945. In 2022 a curator announced that it had been upside down the whole time. The tape is so loose that it will stay that way.</span><sup><a href="#r20" aria-label="Source 20">20</a></sup> No harm done. Now try it with something people have to use.</p>
+</div>
+<aside class="side">
+<div class="note"><b>Are they sure?</b>The curator said 100 percent. <span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>A curator in Washington answered that the work was unfinished, so the case isn’t closed.</span><sup><a href="#r20" aria-label="Source 20">20</a></sup></div>
+<div class="note"><b>Does the eye notice?</b><span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>A little. Thirty students rated Mondrians in eight positions. On the whole they preferred the original way up, and upside down cost the most. The effect was small.</span><sup><a href="#r21" aria-label="Source 21">21</a></sup></div>
+</aside>
+</div>
+<figure class="field red dark"><div class="wrap">
+<p class="ft">Same rectangles, two jobs</p>
+<p class="fs" id="f1ask" aria-live="polite">One is a painting. The other takes orders. Order the tomato soup.</p>
+<div class="duo">
+<div><div class="tile" id="t1" role="img" aria-label="An abstract composition of rectangles"><i class="s"></i><i class="p"></i><i class="t"></i><i class="w"></i><i class="y"></i><i class="x"></i></div><p class="lab">The painting</p><p class="hand">has never got an order wrong</p></div>
+<div><div class="tile" id="t2"><button class="s">Tomato soup</button><button class="p">Pizza</button><button class="t">Tiramisu</button><button class="w">Call the waiter</button><button class="y">Pay</button><button class="x">Cancel</button></div><p class="lab" id="f1say" aria-live="polite">The order screen</p><p class="hand">soup is big because it’s cold outside</p></div>
+</div>
+<div class="bts"><button class="btn p" id="f1turn" aria-pressed="false">Turn both upside down</button></div>
+<figcaption><span><b>Figure 5.</b> An original composition, not a work by Mondrian. The order screen is invented.</span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main">
+<p class="big">A painting is finished when it looks right. A screen is finished when somebody gets their soup.</p>
+<p>Some misreadings cost more than soup. <span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>On March 28, 1979, a relief valve stuck open in the nuclear plant at Three Mile Island. On the control panel its light had gone out, so the operators took it as closed. It was about two hours before someone shut off the leak another way.</span><sup><a href="#r22" aria-label="Source 22">22</a></sup></p>
+</div></div>
+<figure class="field night"><div class="wrap">
+<div class="shift">
+<div class="flip" id="panel"><div class="in">
+<div class="face"><svg viewBox="0 0 520 330" role="img" aria-label="A control panel with one lamp"><rect x="6" y="6" width="508" height="318" fill="#D9D9DC"/><rect x="6" y="6" width="508" height="318" fill="none" stroke="#fff" stroke-width="3"/><circle cx="260" cy="132" r="66" fill="#111"/><circle id="lamp" cx="260" cy="132" r="52" fill="#C23B2E"/><rect x="128" y="226" width="264" height="54" fill="#111"/><text x="260" y="260" fill="#fff">Light on: valve open</text></svg></div>
+<div class="face bk" aria-hidden="true"><svg class="pen" viewBox="0 0 520 330" data-p="R 26 40 116 56|S 142 68 200 60 236 72|L 236 72 372 72|A 330 72 390 72|E 424 72 30 30|A 236 72 236 190|R 196 196 82 46|L 278 206 500 206|L 278 236 500 236|A 420 221 486 221|S 498 246 492 262 498 272|S 480 250 474 268 482 280|S 508 254 510 270 504 282"></svg>
+<span class="hand" style="left:7.5%;top:15%">“close!”</span><span class="hand" style="left:79%;top:33%">lamp</span><span class="hand" style="left:5%;top:45%;width:36%">the lamp listens to the order, it never asks the valve</span><span class="hand" style="left:39.5%;top:76%">valve, stuck</span><span class="hand" style="left:68%;top:76%">still leaking</span></div>
+</div></div>
+<div>
+<p class="ft" id="f2ask" aria-live="polite">You’re on shift. The lamp is on, so the valve is open.</p>
+<p class="fs" id="f2say">Tell it to close.</p>
+<div class="bts"><button class="btn p" id="f2go">Close the valve</button><button class="btn" id="f2y" hidden>Yes, it’s closed</button><button class="btn" id="f2n" hidden>I’m not sure</button><button class="btn" id="f2re" hidden>Start the shift again</button></div>
+</div>
+</div>
+<figcaption><span><b>Figure 6.</b> One lamp, much simplified. In the real control room the close signal was automatic, and there were more than 750 alarms, about 100 of which went off in the first few minutes.<sup><a href="#r23" aria-label="Source 23">23</a></sup></span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">The lamp worked. It reported what the machine had said, and people read it as what was true.</p>
+<h3>Even geniuses lose to the photocopier</h3>
+<p><span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>In the early 1980s Lucy Suchman and Austin Henderson at Xerox filmed two eminent computer scientists trying to make two-sided copies on the company’s new machine. One was Allen Newell, a founder of artificial intelligence. After an hour one of them sighed: “We’re S-O-L.” The films convinced engineers that the problem was the design and not stupid customers. Later machines showed where the fault was, and clearing a paper jam went from 28 minutes to under one.</span><sup><a href="#r24" aria-label="Source 24">24</a></sup></p>
+<h3>Beautiful, and wrong</h3>
+<p>Can an interface be both? Easily, and you may not notice. <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>In a Japanese study, 252 students judged 26 layouts of a cash machine. How easy a layout looked went along with how beautiful it was, and hardly at all with most measures of how easy it really was.</span><sup><a href="#r25" aria-label="Source 25">25</a></sup> <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>In a later experiment one version was built to be slow. People needed 37.5 seconds for a task and not 23.5. When they were asked afterwards how usable it was, the slowness made no significant difference. The looks did.</span><sup><a href="#r26" aria-label="Source 26">26</a></sup></p>
+</div>
+<aside class="side"><div class="note"><b>The same lamp, in a restaurant</b>A waiter’s tablet says “Sent”. That’s a fact about the tablet. The waiter hears “the kitchen is cooking it”, which is a fact about the kitchen. Table nine finds out which one was true.</div>
+<div class="note"><b>One wrinkle</b>In the Japanese study, familiar layouts also looked easier, even more than beautiful ones did. The authors’ summary plays that down.<sup><a href="#r25" aria-label="Source 25">25</a></sup></div></aside>
+</div>
+<figure class="field plain"><div class="wrap">
+<p class="ft" id="rask" aria-live="polite">Which of these looks easier to use?</p>
+<p class="fs" id="rsay">Two payment screens. Pick one by eye.</p>
+<div class="race" id="race"></div>
+<div class="bts"><button class="btn" id="rre" hidden>Race again</button></div>
+<figcaption><span><b>Figure 7.</b> We rigged this one: the pretty screen hides its labels. Plenty of real screens do the same by accident.</span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main wide">
+<p class="big">Looking simple is something a screen does. Being simple is something that happens to you.</p>
+</div></div>
+<figure class="field plain"><div class="wrap">
+<div class="fh"><div><p class="ft">Nine ways to be understood</p><p class="fs">Fronts are how it looks. Backs are how it works. Turn them over.</p></div><button class="btn" id="all" aria-pressed="false">Turn all nine</button></div>
+<div class="deck" id="deck"></div>
+<figcaption><span><b>Figure 8.</b> The word “signifier” and the platform are Don Norman’s.<sup><a href="#r27" aria-label="Source 27">27</a></sup> So is the door.<sup><a href="#r28" aria-label="Source 28">28</a></sup> The corner comes from research on pointing.<sup><a href="#r29" aria-label="Source 29">29</a></sup> The contrast figure is from an automatic check of a million home pages.<sup><a href="#r30" aria-label="Source 30">30</a></sup> The QR result comes from two studies of customers.<sup><a href="#r31" aria-label="Source 31">31</a></sup> The tablet, the menu, the undo and the bell are our own observations.</span></figcaption>
+</div></figure>
+</section>
+
+<div class="bl"><p class="hand">one person, not the average of everyone</p></div>
+
+<section id="sameness">
+<div class="wrap g">
+<svg class="pen sk" viewBox="0 0 180 200" aria-hidden="true" data-p="R 14 40 44 44|R 68 40 44 44|R 122 40 44 44|R 14 96 44 44|R 68 96 44 44|S 124 98 142 90 168 104 160 122 168 138 146 142 122 140 128 120 124 98|L 22 54 50 54|L 76 54 104 54|L 130 54 158 54|L 22 110 50 110|L 76 110 104 110"></svg>
+<div class="main">
+<h2>Why everything starts to look alike</h2>
+<p>It isn’t only your impression. <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>A study of about 10,000 websites found that the average difference between layouts fell by more than 30% from 2010 to 2016.</span><sup><a href="#r32" aria-label="Source 32">32</a></sup> So who did it?</p>
+<p><span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>John Mauriello has made a film about it, <i>Why Nothing Looks Cool Anymore</i>.</span><sup><a href="#r33" aria-label="Source 33">33</a></sup> We haven’t been able to watch it, so we won’t tell you what it says. <span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>In a long interview he blames best practices, profit, regulation and a few companies whose algorithms set taste. What gets lost, he says, is desire: “no amount of precision is going to create any desire.”</span><sup><a href="#r19" aria-label="Source 19">19</a></sup> We put his suspects, and a few more, in front of the evidence.</p>
+</div>
+<aside class="side"><div class="note"><b>From someone who did watch it</b><span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>One writer reports that the film calls the result “luxury without richness”: pale stone, glass and timber that please algorithms.</span><sup><a href="#r34" aria-label="Source 34">34</a></sup> That’s secondhand, so treat it that way.</div></aside>
+</div>
+<div class="wrap"><div class="sus" id="sus"><div><b>Shared code</b><p><span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>Sites built on the same libraries look more alike.</span><sup><a href="#r32" aria-label="Source 32">32</a></sup></p><p class="hand">guilty, with evidence</p></div><div><b>Best practice and profit</b><p><span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>The safe choice is cheaper to approve.</span><sup><a href="#r19" aria-label="Source 19">19</a></sup> Figure 9 shows how two sensible owners end up in the same place.</p><p class="hand">likely, by mechanism</p></div><div><b>Algorithms and crowds</b><p><span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>In an online music market, people who saw what others chose made the hits bigger and harder to predict. Popular didn’t mean best.</span><sup><a href="#r35" aria-label="Source 35">35</a></sup></p><p class="hand">guilty of picking winners</p></div><div><b>Apple</b><p><span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>The website study points elsewhere.</span><sup><a href="#r32" aria-label="Source 32">32</a></sup></p><p class="hand">copied a lot, but not the cause</p></div><div><b>Generative AI</b><p><span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>It pulls work closer together. More on that below.</span><sup><a href="#r36" aria-label="Source 36">36</a></sup></p><p class="hand">accomplice, arrived late</p></div></div></div>
+<figure class="field yel"><div class="wrap">
+<p class="ft">Two restaurants on one street</p>
+<p class="fs" id="hosay" aria-live="polite">A hundred guests live along it, evenly spread, and everyone walks to the nearer door. Each night one owner may move.</p>
+<div id="street"></div>
+<div class="bts"><button class="btn p" id="hogo">Next night</button><button class="btn" id="hore">Start over</button></div>
+<figcaption><span><b>Figure 9.</b> A classroom version of a model that Harold Hotelling published in 1929. <span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>He thought it explained why “buyers are confronted everywhere with an excessive sameness”, in shoes, in churches and in cider.</span><sup><a href="#r37" aria-label="Source 37">37</a></sup> <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>Fifty years later three economists showed that his principle fails once prices can move too.</span><sup><a href="#r38" aria-label="Source 38">38</a></sup> So it’s a mechanism, not a law.</span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main">
+<p class="big">Both owners did the sensible thing every night, and the street got worse for everyone who lives there.</p>
+<h3>Then the machine arrives</h3>
+<p><span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>In one experiment, writers who got ideas from AI wrote stories that were judged more novel, by 8.1%, and more useful, by 9%. The stories also became more like each other.</span><sup><a href="#r36" aria-label="Source 36">36</a></sup> Each writer improved while the shelf got narrower. <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>A review of 28 studies found the same shape: people with AI did better, and the variety of their ideas dropped by a lot.</span><sup><a href="#r39" aria-label="Source 39">39</a></sup> <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>A newer one, from 2026, also finds more sameness but calls the effect small.</span><sup><a href="#r40" aria-label="Source 40">40</a></sup> So the direction is agreed, and the size isn’t.</p>
+<p><span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>Trained designers aren’t immune. Sixty of them sketched ideas from the same example. Those who used an image generator stuck closest to it.</span><sup><a href="#r41" aria-label="Source 41">41</a></sup> <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>And models that train on the output of models lose the rare cases first.</span><sup><a href="#r42" aria-label="Source 42">42</a></sup></p>
+</div></div>
+<figure class="field night"><div class="wrap">
+<div class="shift avg"><canvas id="avg" role="img" aria-label="Forty-eight small designs in a grid"></canvas>
+<div><p class="ft" id="avsay" aria-live="polite">Forty-eight designs, no two alike.</p>
+<p class="fs" id="avsub">Every new designer looks at three designs that already exist and makes something in between.</p>
+<div class="bts"><button class="btn p" id="avgo">Next generation</button><button class="btn" id="avkeep" aria-pressed="false">Keep five originals</button><button class="btn" id="avre">Start over</button></div></div></div>
+<figcaption><span><b>Figure 10.</b> A toy, not a model of any real AI. It shows what averaging does when nothing new comes in. The five originals never change, and the others can learn from them. <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>In the real study, keeping 10% of the original data left only minor damage.</span><sup><a href="#r42" aria-label="Source 42">42</a></sup></span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">The average of all colors is gray. It offends nobody, and nobody asked for it.</p>
+<h3>In defense of looking alike</h3>
+<p>Sameness has a good side. <span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>The authors of the website study point out that shared patterns can help newcomers and people with disabilities.</span><sup><a href="#r32" aria-label="Source 32">32</a></sup> When every door handle works the same way, you get to think about the room.</p>
+<p><span class="c o"><i class="m o" title="Our claim"><span class="sr">Our claim: </span></i>So we separate two things that get mixed up. Consistency is a promise to the person using it: this will behave as you expect. Conformity is a promise to the person who approved it: nobody will blame you.</span> And cheap production doesn’t bring care along. <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>In 2026 the average home page had 56.1 detectable accessibility errors, 10.1% more than a year before.</span><sup><a href="#r30" aria-label="Source 30">30</a></sup> <span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>The authors link the rise partly to frameworks and to code written with AI.</span><sup><a href="#r30" aria-label="Source 30">30</a></sup></p>
+</div>
+</div>
+</section>
+
+<div class="bl"><p class="hand">so don’t borrow the answer</p></div>
+
+<section id="reasons">
+<div class="wrap g">
+<svg class="pen sk" viewBox="0 0 180 200" aria-hidden="true" data-p="S 30 40 34 110 32 172|S 32 172 80 170 128 173|S 128 173 130 120 128 84|S 30 40 60 38 92 41|S 92 41 100 70 128 84|S 92 41 116 52 128 84|L 48 104 104 104|L 48 122 110 122|L 48 140 90 140|S 136 34 166 52 152 86|A 158 70 150 92"></svg>
+<div class="main">
+<h2>Rounded corners had a reason</h2>
+<p><span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>In the early 1980s Bill Atkinson showed Steve Jobs how fast the new computer could draw ovals. Jobs asked for rectangles with rounded corners. Atkinson said nobody needed them. So Jobs pointed at the whiteboard, the desks and the tables, then walked him around the block, until a no-parking sign settled it.</span><sup><a href="#r43" aria-label="Source 43">43</a></sup></p>
+<p>That’s what everybody copies: the corner. The walk around the block doesn’t come with it.</p>
+<p><span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>In 2003 Jobs told <i>The New York Times Magazine</i> what most people get wrong about design.</span><sup><a href="#r44" aria-label="Source 44">44</a></sup> The line has worn down with use. Here’s how we had it in our own notes, and what he said.</p>
+</div>
+<p class="quote"><span class="qa">“It’s not just <span class="miss">color<svg class="pen" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" data-p="L 4 34 196 26|L 8 42 190 34"></svg></span><span class="hand fix">what it looks like and feels like</span>. Design is how it works.”</span></p>
+<div class="main" style="padding-top:18px"><p>It’s usually read as function over form. We read it as something stricter: the look is a statement about the working, so it had better be true. The lamp at Three Mile Island failed that test. So did some of his own products.</p></div>
+</div>
+<figure class="field red dark"><div class="wrap">
+<div class="fh"><div><p class="ft">Four decisions, two of them wrong</p><p class="fs">Turn a card to see what happened next.</p></div></div>
+<div class="deck four" id="jobd"></div>
+<figcaption><span><b>Figure 11.</b> The calculator,<sup><a href="#r45" aria-label="Source 45">45</a></sup> the circuit board,<sup><a href="#r46" aria-label="Source 46">46</a></sup> the round mouse<sup><a href="#r47" aria-label="Source 47">47</a></sup> and the 1997 talk.<sup><a href="#r48" aria-label="Source 48">48</a></sup> The first two are colleagues’ memories, told years later.</span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main">
+<p class="big">He couldn’t always say what he wanted. He could recognize it, and he could change his mind when it didn’t work.</p>
+<h3>Learning from Apple, or tracing it</h3>
+<p>For years, designers wrote notes to the printer straight onto the artwork, in pale blue pencil. <span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>The print shop’s camera couldn’t detect that blue, so the picture was copied and the notes weren’t.</span><sup><a href="#r49" aria-label="Source 49">49</a></sup> That’s why every reason in this essay is handwritten in blue. We made it darker so that you can read it.</p>
+</div>
+<aside class="side"><div class="note"><b>About the handwriting</b>It’s a typeface by Font Diner, and its name is Homemade Apple.<sup><a href="#r50" aria-label="Source 50">50</a></sup> It’s the only Apple we copied.</div></aside>
+</div>
+<figure class="field yel"><div class="wrap">
+<div class="cop">
+<div class="orig"><p class="lab">The original, for a coffee cart on a train platform</p>
+<div class="sheet"><i class="beam" aria-hidden="true"></i><div class="ui"><b>Coffee cart</b><span>Black</span><span>White</span><span>Tea</span><em>Pay and go</em></div>
+<div class="why"><p class="hand">only three. the train leaves in 4 minutes</p><p class="hand">no photos. everyone knows what coffee is</p><p class="hand">huge button. gloves on, one hand free</p></div></div></div>
+<div class="tray" aria-live="polite"><p class="lab" id="cplab">The copy</p><div class="sheet" id="copysheet"></div><p id="cpsay">Nothing yet. Someone in another business has just seen the coffee cart and loves how clean it looks.</p></div>
+</div>
+<div class="bts"><button class="btn p" id="cpgo">Make them a copy</button></div>
+<figcaption><span><b>Figure 12.</b> All four businesses are invented. The problem isn’t.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">Every copy is perfect, and every copy is wrong.</p>
+<p><span class="c o"><i class="m o" title="Our claim"><span class="sr">Our claim: </span></i>Apple’s look is an answer to Apple’s questions, asked in Apple’s time, for Apple’s customers. Take the look and you own the answer to a question nobody in your restaurant has asked. Take the way of asking and you may end up with something that looks nothing like Apple. That would be the better compliment.</span></p>
+<p>And no, not everything comes from there. <span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>The study of 10,000 websites points to shared code libraries, not to one company.</span><sup><a href="#r32" aria-label="Source 32">32</a></sup> <span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>Jobs said on television that “we have always been shameless about stealing great ideas”.</span><sup><a href="#r51" aria-label="Source 51">51</a></sup> The interesting part is how those ideas moved.</p>
+</div>
+</div>
+</section>
+
+<div class="bl"><p class="hand">go and get the reason from someone who has it</p></div>
+
+<section id="hands">
+<div class="wrap g">
+<svg class="pen sk" viewBox="0 0 180 200" aria-hidden="true" data-p="S 10 128 40 122 66 104 84 100|S 84 100 98 98 96 108 78 116|S 10 156 50 158 84 142 100 126|S 170 70 140 76 116 92 102 96|S 170 100 140 104 118 120 100 126|R 78 84 30 20|A 60 60 116 60"></svg>
+<div class="main">
+<h2>Ideas travel by people</h2>
+<p>The usual history of design is a row of pictures, each a little like the one before. Look at who changed jobs and you get a different story. We sorted nine crossings by what actually crossed over: a look, a way of thinking, or a working invention.</p>
+</div>
+</div>
+<figure class="field plain"><div class="wrap">
+<div class="fh"><p class="ft">What crossed over?</p><div class="bts" id="kf" role="group" aria-label="Filter the crossings"></div></div>
+<ol class="cross" id="cross"></ol>
+<figcaption><span><b>Figure 13.</b> Nine crossings out of many, and the sorting is ours.<sup><a href="#r52" aria-label="Source 52">52</a></sup> <sup><a href="#r53" aria-label="Source 53">53</a></sup> <sup><a href="#r54" aria-label="Source 54">54</a></sup> <sup><a href="#r55" aria-label="Source 55">55</a></sup> <sup><a href="#r56" aria-label="Source 56">56</a></sup> <sup><a href="#r57" aria-label="Source 57">57</a></sup> <sup><a href="#r58" aria-label="Source 58">58</a></sup> <sup><a href="#r59" aria-label="Source 59">59</a></sup> <sup><a href="#r60" aria-label="Source 60">60</a></sup> <sup><a href="#r61" aria-label="Source 61">61</a></sup></span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">Looks travel by picture. Reasons travel by people.</p>
+<p>The last crossing on that list is new. A generator has learned from an enormous number of pictures and met none of the people. That’s an old choice coming back. <span class="c h"><i class="m h" title="History"><span class="sr">History: </span></i>In 1962 Douglas Engelbart, whose lab later built the mouse, set himself the goal of “increasing the capability of a man to approach a complex problem situation”.</span><sup><a href="#r62" aria-label="Source 62">62</a></sup> <span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>He wanted a place where “hunches, cut-and-try, intangibles” could live beside powerful machines.</span><sup><a href="#r62" aria-label="Source 62">62</a></sup> The aim was a better person at the problem, not a problem without a person.</p>
+<p><span class="c f"><i class="m f" title="Finding"><span class="sr">Finding: </span></i>The early evidence favors him so far. In the review of 28 studies, AI alone was no more creative than people alone. People with AI beat people without it.</span><sup><a href="#r39" aria-label="Source 39">39</a></sup></p>
+</div>
+</div>
+</section>
+
+<div class="bl"><p class="hand">then carry it to the next person</p></div>
+
+<section id="room">
+<div class="wrap g">
+<svg class="pen sk" viewBox="0 0 180 200" aria-hidden="true" data-p="S 28 128 34 66 90 58 146 66 152 128|L 18 130 162 130|L 26 142 154 142|E 90 48 9 9|S 50 116 54 92 72 82|L 90 10 90 28|L 60 18 66 34|L 120 18 114 34"></svg>
+<div class="main">
+<h2>The oldest interface in the room</h2>
+<p>We build for restaurants, so we have a daily example of everything above. Long before anyone drew a button, restaurants had an interface that took input, confirmed it, read the room and explained its advice. It also remembered your name.</p>
+</div>
+</div>
+<figure class="field plain"><div class="wrap">
+<div class="story" id="story"></div>
+<figcaption><span><b>Figure 14.</b> A storyboard, the way designers draw one before they build. The evening is invented.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">The waiter is more important than the software.</p>
+<p>That’s a design rule for us and not a compliment. A good waiter knows that this table is in a hurry, that this guest has had the fish before, that this isn’t the moment. Our Experience Engine should keep such reasons written down and connected, and hand them to a person who can use them.</p>
+<p><span class="c o"><i class="m o" title="Our claim"><span class="sr">Our claim: </span></i>The test isn’t whether guests admire the screen. It’s whether two people understand each other better because the screen was there.</span></p>
+</div>
+</div>
+</section>
+
+<div class="bl"><p class="hand">and stay, in case it goes wrong</p></div>
+
+<section id="claims">
+<div class="wrap g">
+<svg class="pen sk" viewBox="0 0 180 200" aria-hidden="true" data-p="E 44 96 30 32|E 136 96 30 32|S 74 88 90 80 106 88|S 74 104 90 112 106 104|A 78 96 102 96|L 44 134 44 170|L 136 134 136 170"></svg>
+<div class="main">
+<h2>What is still worth designing</h2>
+<p>We began with a sentence we liked: design is the deliberate organization of human experience. After all this, we’d change it. Nobody can organize another person’s experience. The soup, the light and the apology happen inside someone else.</p>
+<p>What you can arrange is what lies between: between one part and the next, between the machine and the person reading it, between the person who made it and the person who has to live with it.</p>
+</div>
+<p class="quote thesis"><span class="c o"><i class="m o" title="Our claim"><span class="sr">Our claim: </span></i>Machines will make the parts. What’s left to design is what passes between.</span></p>
+<div class="main" style="padding-top:26px">
+<p><span class="c p"><i class="m p" title="Position"><span class="sr">Position: </span></i>Economists make a similar bet: as prediction gets cheap, human judgment gets more valuable, though only “as long as judgment is not too difficult”.</span><sup><a href="#r63" aria-label="Source 63">63</a></sup> That last part matters. Taste, empathy and context aren’t safe because they’re human. They’re valuable where somebody does the work of using them.</p>
+</div>
+</div>
+<figure class="field blue"><div class="wrap">
+<div class="fh"><div><p class="ft">Ten questions, ten honest answers</p><p class="fs">Four of them stay open.</p></div></div>
+<div class="deck ten" id="ten"></div>
+<figcaption><span><b>Figure 15.</b> The answers are our reading of the evidence above.</span></figcaption>
+</div></figure>
+<figure class="field red dark" style="margin-top:0"><div class="wrap">
+<div class="fh"><div><p class="ft">What would change our minds</p><p class="fs">These are plans for tests. We have no results yet.</p></div></div>
+<div class="deck four" id="bel"></div>
+<figcaption><span><b>Figure 16.</b> Turn a card to see the test.</span></figcaption>
+</div></figure>
+</section>
+
+<div class="bl last"><p class="hand">that part is still worth designing</p></div>
+
+<div class="end" id="end"><div class="wrap">
+<p class="ft2" id="endt">You can keep one half of this essay. Which?</p>
+<div class="two">
+<div><button class="btn p" id="xerox">Keep what a copier sees</button><p class="fs">Every page, figure and fact, without the pencil.</p></div>
+<div><button class="btn p" id="lines">Keep what was between</button><p class="fs">Only the handwritten lines from the black bars.</p></div>
+</div>
+<p class="fs" id="ends" aria-live="polite"></p>
+<div class="bts"><button class="btn" id="seec" hidden>See what’s left</button><button class="btn" id="back" hidden>Put everything back</button></div>
+</div></div>
+
+<div class="wrap refw"><div class="refs">
+<h2>Sources</h2>
+<ol>
+<li id="r1">Noll, A. M. (1966). <a href="https://gwern.net/doc/culture/1966-noll.pdf">Human or machine: a subjective comparison of Piet Mondrian’s “Composition with Lines” (1917) and a computer-generated picture</a>. <i>The Psychological Record</i>, 16.</li>
+<li id="r2">Porter, B. and Machery, E. (2024). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11564748">AI-generated poetry is indistinguishable from human-written poetry and is rated more favorably</a>. <i>Scientific Reports</i>, 14. Tested ChatGPT 3.5 with non-expert readers.</li>
+<li id="r3">Rubin, M. and others (2025). <a href="https://cris.huji.ac.il/en/publications/comparing-the-value-of-perceived-human-versus-ai-generated-empath/">Comparing the value of perceived human versus AI-generated empathy</a>. <i>Nature Human Behaviour</i>, 9, 2345-2359.</li>
+<li id="r4">Horton, C. B., White, M. W. and Iyengar, S. S. <a href="https://business.columbia.edu/research-brief/digital-future/human-ai-art">Research brief on human and AI art</a>. Columbia Business School. Published 2023 in <i>Scientific Reports</i>.</li>
+<li id="r5">Buell, R. W., Kim, T. and Tsay, C.-J. (2017). <a href="https://ideas.repec.org/a/inm/ormnsc/v63y2017i6p1673-1695.html">Creating reciprocal value through operational transparency</a>. <i>Management Science</i>, 63(6), 1673-1695. Read as an abstract.</li>
+<li id="r6">Collins, H. M. (1974). <a href="https://physics.yale.edu/sites/default/files/files/3_1%20collins.pdf">The TEA set: tacit knowledge and scientific networks</a>. <i>Science Studies</i>, 4.</li>
+<li id="r7">Polanyi, M. (1967). <i>The Tacit Dimension</i>, p. 4. Quoted in <a href="https://infed.org/dir/michael-polanyi-and-tacit-knowledge/">Michael Polanyi and tacit knowledge</a>, infed.org.</li>
+<li id="r8">Mondrian, P. (1920). <a href="https://files.commons.gc.cuny.edu/wp-content/blogs.dir/8854/files/2018/01/Mondrian_Neo_Plasticism.pdf">Neo-Plasticism: the general principle of plastic equivalence</a>. English translation.</li>
+<li id="r9"><a href="https://en.wikipedia.org/wiki/De_Stijl">De Stijl</a>. Wikipedia.</li>
+<li id="r10">Mondrian, P. (1926). <a href="https://arthistoryproject.com/artists/piet-mondrian/the-collected-writings-of-piet-mondrian/general-principals-of-neo-plasticism/">General principles of Neo-Plasticism</a>. English translation.</li>
+<li id="r11"><a href="https://en.wikipedia.org/wiki/Piet_Mondrian">Piet Mondrian</a>. Wikipedia.</li>
+<li id="r12"><a href="https://en.wikipedia.org/wiki/New_York_City_(painting)">New York City (painting)</a>. Wikipedia.</li>
+<li id="r13">Jenkins, J. <a href="https://cspd.law.duke.edu/publicdomainday/2026">Public Domain Day 2026</a>. Duke University.</li>
+<li id="r14"><a href="https://boingboing.net/2026/03/03/the-mondrian-estate-is-threatening-people-over-a-public-domain-painting.html/amp">The Mondrian estate is threatening people over a public domain painting</a>. Boing Boing, 2026.</li>
+<li id="r15">Popova, M. (2013). <a href="https://www.themarginalian.org/2013/08/16/interaction-of-color-josef-albers-50th-anniversary/">Interaction of Color</a>. <i>The Marginalian</i>. Quoting Albers (1963).</li>
+<li id="r16">McManus, I. C., Cheema, B. and Stoker, J. (1993). <a href="https://scilit.com/publications/26c5c5cb12a55b3fe10b805a8094ba48">The aesthetics of composition: a study of Mondrian</a>. <i>Empirical Studies of the Arts</i>, 11(2).</li>
+<li id="r17">Reinecke, K. and Gajos, K. Z. (2014). <a href="https://eecs.harvard.edu/~kgajos/papers/2014/reinecke14visual.shtml">Quantifying visual preferences around the world</a>. <i>CHI ’14</i>.</li>
+<li id="r18">Jonauskaite, D. and others (2020). <a href="https://biopen.bi.no/bi-xmlui/bitstream/11250/2761614/1/Jonauskaite_etal_2020_PsychScience.pdf">Universal patterns in color-emotion associations are further shaped by linguistic and geographic proximity</a>. <i>Psychological Science</i>. 4,598 people.</li>
+<li id="r19">Kofinas, D. (2026). <a href="https://kofinas.substack.com/p/why-nothing-looks-cool-anymore">Why nothing looks cool anymore</a>. Interview with John Mauriello, <i>Hidden Forces</i>, November 16.</li>
+<li id="r20"><a href="https://www.smithsonianmag.com/smart-news/whoopsiefamous-modern-art-painting-has-been-displayed-upside-down-for-75-years-180981049/">Has this Piet Mondrian painting been hanging upside down for 77 years?</a> <i>Smithsonian Magazine</i>, 2022.</li>
+<li id="r21">Latto, R. and others (2000). <a href="https://homepage.villanova.edu/diego.fernandezduque/Teaching/CognitivePsychology/Lectures_and_Labs/s2objectRecognition/sReading/AestheticsModrianLatto.pdf">The aesthetics of orientation in Mondrian</a>. <i>Perception</i>. Eight paintings, eight positions each.</li>
+<li id="r22"><a href="https://en.wikipedia.org/wiki/Three_Mile_Island_accident">Three Mile Island accident</a>. Wikipedia. See also the next source.</li>
+<li id="r23">US Nuclear Regulatory Commission, Special Inquiry Group (1979). <a href="https://www.nrc.gov/docs/ML1930/ML19308C412.pdf">Draft report section on human factors</a>.</li>
+<li id="r24"><a href="https://www.technologyreview.com/1998/05/01/41585/field-work-in-the-tribal-office/">Field work in the tribal office</a>. <i>MIT Technology Review</i>, 1998. See also Suchman, L., <a href="https://assets.cambridge.org/97805218/58915/excerpt/9780521858915_excerpt.pdf"><i>Human-Machine Reconfigurations</i></a>, Cambridge University Press.</li>
+<li id="r25">Kurosu, M. and Kashimura, K. (1995). <a href="https://chi1995.chistatic.hosting.acm.org/proceedings/shortppr/mk_bdy.htm">Apparent usability vs. inherent usability</a>. <i>CHI ’95</i>.</li>
+<li id="r26">Tractinsky, N., Katz, A. S. and Ikar, D. (2000). <a href="https://mycourses.aalto.fi/pluginfile.php/1645430/mod_folder/content/0/Tractinsky%20%282000%29.pdf">What is beautiful is usable</a>. <i>Interacting with Computers</i>, 13. 124 students.</li>
+<li id="r27">Norman, D. (2008). <a href="https://jnd.org/signifiers-not-affordances/">Signifiers, not affordances</a>.</li>
+<li id="r28"><a href="https://99percentinvisible.org/article/norman-doors-dont-know-whether-push-pull-blame-design/">Norman doors</a>. 99% Invisible. After Norman, D., <i>The Design of Everyday Things</i>.</li>
+<li id="r29"><a href="https://en.wikipedia.org/wiki/Fitts%27s_law">Fitts’s law</a>. Wikipedia. Covers Card, English and Burr (1978) on the mouse, and screen edges.</li>
+<li id="r30">WebAIM (2026). <a href="https://webaim.org/projects/million/">The WebAIM Million</a>. Data from February 2026. Automatic checks find only part of the real problems.</li>
+<li id="r31">Urumutta Hewage, G. S., Boman, L. and Lefebvre, S. (2024). <a href="https://digitalcommons.memphis.edu/facpub2/169">Deciphering the dilemma: the surprising impact of QR code menus on diminishing customer loyalty</a>. <i>Journal of Hospitality and Tourism Management</i>, 61, 187-190.</li>
+<li id="r32">Goree, S. and others (2020). <a href="https://theconversation.com/yes-websites-really-are-starting-to-look-more-similar-136484">Yes, websites really are starting to look more similar</a>. <i>The Conversation</i>.</li>
+<li id="r33">Mauriello, J. (2026). <a href="https://www.youtube.com/watch?v=HgjXjPP_p3s">Why nothing looks cool anymore</a>. Design Theory, YouTube. Not seen by us.</li>
+<li id="r34"><a href="https://buildbetterplaces.substack.com/p/nobody-dreams-of-a-gray-box">Nobody dreams of a gray box</a>. Build Better Places.</li>
+<li id="r35">Salganik, M. J., Dodds, P. S. and Watts, D. J. (2006). <a href="https://collaborate.princeton.edu/en/publications/experimental-study-of-inequality-and-unpredictability-in-an-artif/">Experimental study of inequality and unpredictability in an artificial cultural market</a>. <i>Science</i>. 14,341 people.</li>
+<li id="r36">Doshi, A. R. and Hauser, O. P. (2024). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532">Generative AI enhances individual creativity but reduces the collective diversity of novel content</a>. <i>Science Advances</i>. 293 writers, 600 judges. Figures are for writers with five AI ideas.</li>
+<li id="r37">Hotelling, H. (1929). <a href="https://urizenapw02-vlp.du.edu/~paul.sutton/AAA_Sutton_WebPage/Sutton/Courses/Geog_3890_Ecological_Economics/SeminalEEpapers/hotelling_1929.pdf">Stability in competition</a>. <i>The Economic Journal</i>.</li>
+<li id="r38">d’Aspremont, C., Gabszewicz, J. J. and Thisse, J.-F. (1979). <a href="https://econometricsociety.org/publications/econometrica/1979/09/01/hotellings-stability-competition">On Hotelling’s “Stability in competition”</a>. <i>Econometrica</i>, 47(5). Read as an abstract.</li>
+<li id="r39">Holzner, N., Maier, S. and Feuerriegel, S. (2025). <a href="https://arxiv.org/abs/2505.17241v1">Generative AI and creativity: a systematic literature review and meta-analysis</a>. arXiv. 8,214 people. Gain with AI g = 0.27, change in diversity g = -0.86.</li>
+<li id="r40"><a href="https://research.tilburguniversity.edu/en/publications/generative-ai-makes-creative-output-more-homogeneous/">Generative AI makes creative output more homogeneous</a> (2026, in press). Tilburg University. 19 studies, d = 0.334.</li>
+<li id="r41">Wadinambiarachchi, S. and others (2024). <a href="https://arxiv.org/html/2403.11164v1">The effects of generative AI on design fixation and divergent thinking</a>. <i>CHI ’24</i>.</li>
+<li id="r42">Shumailov, I. and others (2024). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11269175">AI models collapse when trained on recursively generated data</a>. <i>Nature</i>, 631. A small language model, as a proof of concept.</li>
+<li id="r43">Hertzfeld, A. Round rects are everywhere. Folklore.org, <a href="https://www.mactrast.com/2012/06/amazing-apple-anecdote-rectangles-with-rounded-corners-are-everywhere/">as reproduced by MacTrast</a>.</li>
+<li id="r44">Walker, R. (2003). <a href="https://designobserver.com/the-guts-of-a-new-machine/">The guts of a new machine</a>. <i>The New York Times Magazine</i>, November 30. Republished by Design Observer.</li>
+<li id="r45"><a href="https://gigazine.net/gsc_news/en/20251113-steve-jobs-design-mac-os-calculator">How Steve Jobs designed the Mac calculator</a>. Gigazine, 2025, after Chris Espinosa’s account.</li>
+<li id="r46">Hertzfeld, A. PC board esthetics. Folklore.org, <a href="https://www.mactrast.com/2012/07/amazing-apple-anecdote-pc-board-esthetics/">as reproduced by MacTrast</a>.</li>
+<li id="r47"><a href="https://en.wikipedia.org/wiki/Hockey_puck_mouse">Hockey puck mouse</a>. Wikipedia.</li>
+<li id="r48">Gruber, J. (2014). <a href="https://daringfireball.net/2014/02/working_backwards">Working backwards to the technology</a>. Daring Fireball. Quoting Jobs in 1997.</li>
+<li id="r49"><a href="https://en.wikipedia.org/wiki/Non-photo_blue">Non-photo blue</a>. Wikipedia.</li>
+<li id="r50"><a href="https://fontsource.org/fonts/homemade-apple/about">Homemade Apple</a>. Font Diner, Apache License 2.0.</li>
+<li id="r51"><a href="https://www.pbs.org/nerds/part3.html">Triumph of the Nerds, part III</a>. PBS transcript, 1996.</li>
+<li id="r52"><a href="https://bauhauskooperation.de/en/knowledge/publications/publikationen-zum-bauhaus/piet-mondrian-new-design-neoplasticism-nieuwe-beelding">Piet Mondrian: New Design</a>. Bauhaus Kooperation. On Bauhaus Book 5, 1925.</li>
+<li id="r53"><a href="https://bauhauskooperation.de/en/wissen/das-bauhaus/koepfe/biografien/biografie-detail/person-1448">Max Bill</a>. Bauhaus Kooperation.</li>
+<li id="r54"><a href="https://en.wikipedia.org/wiki/Ulm_School_of_Design">Ulm School of Design</a>. Wikipedia.</li>
+<li id="r55"><a href="https://en.wikipedia.org/wiki/Dieter_Rams">Dieter Rams</a>. Wikipedia.</li>
+<li id="r56">Rams, D. (1958). <a href="https://www.moma.org/collection/works/4134">Pocket Radio (model T3)</a>. Museum of Modern Art.</li>
+<li id="r57"><a href="https://en.wikipedia.org/wiki/International_Typographic_Style">International Typographic Style</a>. Wikipedia.</li>
+<li id="r58"><a href="https://en.wikipedia.org/wiki/Flat_design">Flat design</a>. Wikipedia.</li>
+<li id="r59"><a href="https://en.wikipedia.org/wiki/Bill_English_(computer_engineer)">Bill English</a>. Wikipedia.</li>
+<li id="r60"><a href="https://spectrum.ieee.org/computing/software/of-modes-and-men">Of modes and men</a>. <i>IEEE Spectrum</i>.</li>
+<li id="r61">Norman, D. <a href="https://jnd.org/where-did-the-term-user-experience-ux-come-from/">Where did the term “user experience” come from?</a></li>
+<li id="r62">Engelbart, D. C. (1962). <a href="https://www.lri.fr/~mbl/FundHCI/papers/Englebart-Augmenting62.pdf">Augmenting human intellect: a conceptual framework</a>. Stanford Research Institute.</li>
+<li id="r63">Agrawal, A., Gans, J. and Goldfarb, A. <a href="https://www.nber.org/books-and-chapters/economics-artificial-intelligence-agenda/prediction-judgment-and-complexity-theory-decision-making-and-artificial-intelligence">Prediction, judgment, and complexity</a>. NBER. A theoretical model.</li>
+</ol>
+</div></div>
+</main>
+<footer><div class="wrap"><span>Bestshot Research, December 2026. Not peer reviewed.</span><nav aria-label="Footer"><a href="../index.html">Home</a><a href="index.html">For Research</a></nav></div></footer>
+<div class="scan" id="scan" aria-hidden="true" hidden></div>
+<div class="bar" id="bar" hidden><span id="bart">You’re reading the photocopy.</span><button id="bar2">Put everything back</button></div>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const all = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- The pencil ----------
+   data-p is a tiny drawing language, shapes split by "|":
+   L line, A arrow, R rectangle (x y w h), E ellipse (cx cy rx ry), S smooth curve through points. */
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 - .5;
+const f = (n) => n.toFixed(1);
+function line(a, b, c, d) {
+  const l = Math.hypot(c - a, d - b), k = Math.min(5, l * .03), j = () => rnd() * k;
+  return `M${f(a + j() * .5)} ${f(b + j() * .5)}C${f(a + (c - a) / 3 + j())} ${f(b + (d - b) / 3 + j())} ${f(a + (c - a) * .67 + j())} ${f(b + (d - b) * .67 + j())} ${f(c + j() * .5)} ${f(d + j() * .5)}`;
+}
+function smooth(p) {
+  let s = `M${f(p[0][0])} ${f(p[0][1])}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c;
+    s += `C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (d[0] - b[0]) / 6)} ${f(c[1] - (d[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`;
+  }
+  return s;
+}
+function pencil(spec) {
+  const out = [];
+  for (const part of spec.split('|')) {
+    const [k, ...r] = part.trim().split(/\s+/), n = r.map(Number);
+    if (k === 'L') out.push(line(...n));
+    else if (k === 'A') {
+      const [a, b, c, d] = n, t = Math.atan2(d - b, c - a), h = Math.min(13, Math.hypot(c - a, d - b) * .5);
+      out.push(line(a, b, c, d), line(c - h * Math.cos(t - .5), d - h * Math.sin(t - .5), c, d) + line(c, d, c - h * Math.cos(t + .5), d - h * Math.sin(t + .5)));
+    } else if (k === 'R') {
+      const [x, y, w, h] = n, o = 2.5;
+      out.push(line(x - o, y, x + w + o, y), line(x + w, y - o, x + w, y + h + o), line(x + w + o, y + h, x - o, y + h), line(x, y + h + o, x, y - o));
+    } else if (k === 'E') {
+      const [x, y, a, b] = n, p = [], t0 = -2.2 + rnd();
+      for (let i = 0; i <= 13; i++) { const t = t0 + i / 12 * 2 * Math.PI, g = 1 + (i / 13 - .5) * .07 + rnd() * .03; p.push([x + a * g * Math.cos(t), y + b * g * Math.sin(t)]); }
+      out.push(smooth(p));
+    } else if (k === 'S') { const p = []; for (let i = 0; i < n.length; i += 2) p.push([n[i], n[i + 1]]); out.push(smooth(p)); }
+  }
+  return out.map((d, i) => `<path d="${d}" pathLength="1" style="transition-delay:${i * 70}ms"/>`).join('');
+}
+const draw = (r = document) => { for (const s of all('svg[data-p]', r)) if (!s.firstChild) s.innerHTML = pencil(s.dataset.p); };
+draw();
+if (!calm && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -12% 0px' });
+  for (const s of all('.sk')) if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('wait'); io.observe(s); }
+}
+
+/* Canvas that sizes itself and redraws when it changes */
+function canvas(el, paint) {
+  const c = el.getContext('2d');
+  const go = () => {
+    const r = Math.min(2, devicePixelRatio || 1), w = el.clientWidth, h = el.clientHeight;
+    if (el.width !== Math.round(w * r) || el.height !== Math.round(h * r)) { el.width = Math.round(w * r); el.height = Math.round(h * r); }
+    c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, w, h); if (w > 20) paint(c, w, h);
+  };
+  new ResizeObserver(go).observe(el);
+  return go;
+}
+
+/* ---------- Header map ---------- */
+{
+  const links = all('.map a'), secs = links.map((a) => document.querySelector(a.hash));
+  const mark = () => {
+    let k = -1; const was = links.findIndex((a) => a.classList.contains('on')); secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) k = i; });
+    links.forEach((a, i) => { a.classList.toggle('on', i === k); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    const m = links[0].parentNode; if (k !== was) m.scrollLeft = k < 0 ? 0 : links[k].offsetLeft - links[0].offsetLeft - 24;
+  };
+  addEventListener('scroll', mark, { passive: true }); mark();
+}
+
+/* Turning something half a turn on the wall */
+function turn(el, down) { el.classList.remove('go', 'un'); el.classList.toggle('down', down); void el.offsetWidth; el.classList.add(down ? 'go' : 'un'); }
+
+/* ---------- Cover ---------- */
+{
+  let d = false;
+  $('over').onclick = () => {
+    d = !d; turn($('comp'), d); $('over').setAttribute('aria-pressed', d);
+    $('overtip').textContent = d ? 'Upside down. Still a decent painting. No longer much of a page.' : 'Right way up. It’s a painting, and it’s also a page with a question on it.';
+  };
+}
+
+/* ---------- Figure 1 ---------- */
+{
+  let d = false, tries = 0;
+  const ask = $('f1ask'), say = $('f1say');
+  const UP = { s: 'Tomato soup, ordered in one tap.', p: 'That’s a pizza. The soup is the big one.', t: 'Dessert first. Respect.', w: 'The waiter is on the way.', y: 'You’d like to pay for nothing?', x: 'Cancelled. You hadn’t ordered yet.' };
+  const DN = { p: 'You ordered a pizza.', t: 'You ordered a tiramisu.', w: 'You called the waiter. Good thinking.', y: 'You paid for a soup you haven’t had.', x: 'You cancelled dinner.' };
+  $('f1turn').onclick = () => {
+    d = !d; tries = 0; turn($('t1'), d); turn($('t2'), d);
+    $('f1turn').textContent = d ? 'Turn both back' : 'Turn both upside down'; $('f1turn').setAttribute('aria-pressed', d);
+    ask.textContent = d ? 'Same rectangles, same colors. Now order the soup again, quickly, without tilting your head.' : 'One is a painting. The other takes orders. Order the tomato soup.';
+    say.textContent = 'The order screen';
+  };
+  for (const b of all('button', $('t2'))) b.onclick = () => {
+    const k = b.className; if (!d) { say.textContent = UP[k]; return; }
+    tries++;
+    say.textContent = k === 's' ? (tries === 1 ? 'Soup, first try. You read upside down.' : `Soup at last, on tap ${tries}.`) : `${DN[k]} The painting is unaffected.`;
+  };
+}
+
+/* ---------- Figure 2 ---------- */
+{
+  const ask = $('f2ask'), say = $('f2say'), show = (...k) => { for (const i of ['f2go', 'f2y', 'f2n', 'f2re']) $(i).hidden = !k.includes(i); };
+  const flip = (on) => { $('panel').classList.toggle('on', on); const [a, b] = all('.face', $('panel')); a.setAttribute('aria-hidden', on); b.setAttribute('aria-hidden', !on); };
+  const start = () => { flip(false); $('lamp').setAttribute('fill', '#C23B2E'); ask.textContent = 'You’re on shift. The lamp is on, so the valve is open.'; say.textContent = 'Tell it to close.'; show('f2go'); };
+  $('f2go').onclick = () => { $('lamp').setAttribute('fill', '#3A3A40'); ask.textContent = 'The lamp went out. Is the valve closed?'; say.textContent = 'Take your time. The operators had about 100 alarms going off.'; show('f2y', 'f2n'); $('f2y').focus({ preventScroll: true }); };
+  const end = (a, s) => { flip(true); ask.textContent = a; say.textContent = s; show('f2re'); $('f2re').focus({ preventScroll: true }); };
+  $('f2y').onclick = () => end('That’s what they thought too.', 'The lamp was wired to the order, not to the valve. The order to close was given, so the light went out. The valve stayed open.');
+  $('f2n').onclick = () => end('Good answer. The panel can’t tell you.', 'The lamp was wired to the order, not to the valve. It went out because the order was given. The valve stayed open.');
+  $('f2re').onclick = start;
+}
+
+/* ---------- Two-sided cards ---------- */
+const I = 'var(--ink)', B = 'var(--blue)', R = 'var(--red)', Y = 'var(--yel)';
+const CARDS = [
+  ['Signifier: a door', `<rect width="280" height="160" fill="${B}"/><rect x="96" y="14" width="88" height="146" fill="#fff"/><rect x="164" y="76" width="10" height="38" fill="${I}"/>`, 'A flat plate says push. A handle says pull. If a door needs a sign, the door has already failed.'],
+  ['Perception: an empty platform', `<rect width="280" height="160" fill="${Y}"/><path d="M0 118H280V160H0Z" fill="${I}"/><path d="M0 134H280" stroke="${Y}" stroke-width="4" stroke-dasharray="18 10"/><rect x="196" y="44" width="10" height="74" fill="${I}"/><rect x="170" y="26" width="62" height="26" fill="${I}"/>`, 'It tells you that you’ve just missed the train. Nobody designed that sign, and everyone can read it.'],
+  ['Feedback: the kitchen bell', `<rect width="280" height="160" fill="${Y}"/><path d="M92 112a48 48 0 0 1 96 0Z" fill="${I}"/><rect x="78" y="118" width="124" height="12" fill="${I}"/><rect x="133" y="48" width="14" height="14" fill="${I}"/>`, 'One sound, one meaning: it’s ready. Not sent, not nearly. Ready. The lamp could have learned from it.'],
+  ['Mental model: a tablet that says “Sent”', `<rect width="280" height="160" fill="${B}"/><rect x="78" y="22" width="124" height="116" fill="#fff"/><path d="M112 80l20 20 38-44" fill="none" stroke="${I}" stroke-width="12"/>`, 'The tablet means “I spoke”. The waiter hears “they’re cooking”. Two pictures of one kitchen.'],
+  ['Attention: the corner of a screen', `<rect width="280" height="160" fill="#fff"/><path d="M0 0H280V14H14V160H0Z" fill="${I}"/><rect x="14" y="14" width="66" height="50" fill="${R}"/><path d="M52 40l0 46 11-10 8 18 9-4-8-17 15-1z" fill="#fff" stroke="${I}" stroke-width="4"/>`, 'You can’t overshoot it, because the pointer stops at the edge. So a small corner acts like a huge target.'],
+  ['Error: a step back', `<rect width="280" height="160" fill="${R}"/><path d="M104 104H168a30 30 0 0 0 0-60H112" fill="none" stroke="#fff" stroke-width="16"/><path d="M118 14L78 44 118 74Z" fill="#fff"/>`, 'Undo may be the kindest button ever drawn. It says: go on, you’re allowed to be wrong here.'],
+  ['Access: elegant gray text', `<rect width="280" height="160" fill="#fff"/><path d="M44 48H236M44 74H214M44 100H228M44 126H160" stroke="#E4E4E7" stroke-width="10"/>`, '83.9% of a million home pages have text that’s too pale. It looks refined, if you can see it.'],
+  ['Context: a QR code for a menu', (() => { let s = `<rect width="280" height="160" fill="#fff"/>`, q = 5; for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) { q = (q * 73 + 41) % 257; const c = (x < 3 && y < 3) || (x > 5 && y < 3) || (x < 3 && y > 5); if (c ? !((x % 6 === 1) && (y % 6 === 1)) : q % 2) s += `<rect x="${77 + x * 14}" y="${17 + y * 14}" width="14.4" height="14.4" fill="${I}"/>`; } return s; })(), 'In two studies it made customers less loyal than a normal menu did. It felt like a chore. It’s very clean, though.'],
+  ['Trust: a closed menu', `<rect width="280" height="160" fill="${R}"/><path d="M0 128H280" stroke="${I}" stroke-width="8"/><rect x="88" y="92" width="104" height="14" fill="#fff"/><rect x="88" y="108" width="104" height="14" fill="#fff"/>`, 'Put it down and a good waiter comes. You asked for help without asking. That’s the whole trick.'],
+];
+const card = (front, back, name) => `<button class="card" aria-pressed="false"><span class="in"><span class="face fr">${front}</span><span class="face bk" aria-hidden="true">${back}</span></span></button>`;
+const set = (c, on) => { c.setAttribute('aria-pressed', on); const [a, b] = all('.face', c); a.setAttribute('aria-hidden', on); b.setAttribute('aria-hidden', !on); };
+$('deck').innerHTML = CARDS.map(([t, s, b]) => card(`<svg viewBox="0 0 280 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg><b>${t}</b>`, `<span class="hand">${b}</span>`)).join('');
+const flips = (id, list, foot) => { $(id).innerHTML = list.map(([a, back, tag]) => card(`<strong>${a}</strong><b>${tag || foot}</b>`, back.map((t) => `<span class="hand">${t}</span>`).join(''))).join(''); };
+flips('jobd', [
+  ['He rejected every version of one small calculator.', ['So Chris Espinosa made every line and button adjustable.', 'Jobs played with it for ten minutes. That version shipped until 2001.'], 'It worked'],
+  ['He called a circuit board ugly, though nobody would ever see it.', ['They spent about $5,000 on a prettier one.', 'It didn’t work properly. The ugly one went back in.'], 'It failed'],
+  ['1998: a perfectly round mouse.', ['It looked lovely and it turned in your hand, so you never knew which way was up.', 'Gone in two years.'], 'It failed'],
+  ['1997: he is asked, more or less, where a product begins.', ['“You’ve got to start with the customer experience and work backwards to the technology.”'], 'It lasted'],
+]);
+flips('ten', [
+  ['If AI can make any style, what makes a design original?', ['Perhaps that it answers a question nobody else was asking. A style is an answer you can download.'], 'Open'],
+  ['Why should HCI matter more than imitation?', ['The lamp looked fine. What people understood from it was wrong. Only one of those was dangerous.'], 'Answered, for now'],
+  ['Looks simple or is simple: what’s the difference?', ['One is judged before you touch it. The other is judged by how long dinner takes.'], 'Answered, for now'],
+  ['Can an interface be beautiful but wrong?', ['Yes. And in the experiment people didn’t blame it.'], 'Answered, for now'],
+  ['Why does context change what we feel?', ['Because we never meet one thing alone. The wall, the price, the country and the company come along.'], 'Answered, for now'],
+  ['What can Mondrian teach about relations?', ['Move the line, not the rectangle. Then look at everything again.'], 'Answered, for now'],
+  ['What made Steve Jobs different?', ['He kept looking until it was wrong, and went back when it didn’t work. How much was him and how much was his team, we can’t say.'], 'Open'],
+  ['Copying Apple or learning from it?', ['A copy brings home the corner. Learning brings home the walk around the block.'], 'Answered, for now'],
+  ['What happens to creativity when making is easy?', ['Each of us gets better, and together we get more alike. Nobody knows yet if that lasts.'], 'Open'],
+  ['Will judgment, taste and empathy be worth the most?', ['We’d bet on it. But people already prefer some machine poems, and a label can be a prejudice.'], 'Open'],
+]);
+flips('bel', [
+  ['What people value in human work is that somebody answers for it.', ['One apology, three senders: a machine, a machine with a named person behind it, and a person.', 'We’re wrong if the name changes nothing.']],
+  ['A screen copied together with its reasons goes less wrong than a screen copied alone.', ['Give two teams the same screen, one with the notes. Both adapt it for a new restaurant.', 'We’re wrong if guests make just as many mistakes on both.']],
+  ['“The kitchen has it” is worth more to a waiter than “Sent”.', ['Try both words on different nights. Count the walks to the kitchen to check.', 'We’re wrong if the walks stay the same.']],
+  ['Software that helps the waiter beats software that replaces the waiter.', ['Same engine, two forms: on the guest’s phone, or as a quiet word to the waiter.', 'We’re wrong if guests are just as happy without the waiter.']],
+], 'Turn for the test');
+const btn = $('all');
+const sync = () => { const c = all('.card', $('deck')), on = c.every((x) => x.getAttribute('aria-pressed') === 'true'); btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Turn all nine back' : 'Turn all nine'; };
+for (const c of all('.card')) c.onclick = () => { set(c, c.getAttribute('aria-pressed') !== 'true'); sync(); };
+btn.onclick = () => { const on = btn.getAttribute('aria-pressed') !== 'true'; all('.card', $('deck')).forEach((c, i) => setTimeout(() => { set(c, on); sync(); }, calm ? 0 : i * 80)); };
+
+/* ---------- Figure 4: the copier ---------- */
+for (const p of all('.why .hand')) p.insertAdjacentHTML('afterbegin', '<svg class="pen" viewBox="0 0 26 18" aria-hidden="true" data-p="A 24 8 2 10"></svg>');
+draw();
+{
+  const C = [
+    ['a fine-dining room', 'Fine dining', ['Red', 'White', 'Water'], 'The cellar has ninety wines. The screen has room for red, white and water, and then it hurries you to the till.', 'Make another, for a pharmacy'],
+    ['a pharmacy', 'Pharmacy', ['Pills', 'Syrup', 'Cream'], 'Very clean. There’s nowhere to say that you’re allergic to it.', 'Make another, for a hotel at 2 AM'],
+    ['a hotel at 2 AM', 'Night desk', ['Key', 'Towel', 'Help'], 'The guest who needs help gets a large, beautiful button that says pay.', 'Back to the first copy'],
+  ];
+  let i = 0, busy = false;
+  $('cpgo').onclick = () => {
+    if (busy) return; busy = true;
+    const [n, t, o, s, nx] = C[i], sh = document.querySelector('.orig .sheet');
+    sh.classList.add('run');
+    setTimeout(() => {
+      sh.classList.remove('run'); $('cplab').textContent = `The copy, for ${n}`;
+      $('copysheet').innerHTML = `<div class="ui"><b>${t}</b>${o.map((x) => `<span>${x}</span>`).join('')}<em>Pay and go</em></div>`;
+      $('copysheet').classList.remove('new'); void $('copysheet').offsetWidth; $('copysheet').classList.add('new');
+      $('cpsay').textContent = s; $('cpgo').textContent = nx; i = (i + 1) % C.length; busy = false;
+    }, calm ? 0 : 850);
+  };
+}
+
+/* ---------- Figure 13: crossings ---------- */
+{
+  const T = { t: 'A way of thinking', l: 'A look', w: 'A working invention' };
+  const K = [
+    ['1925', 'De Stijl', 'Bauhaus', 't', 'Mondrian wasn’t a member of the school. His essays came out as Bauhaus Book 5.', 'a book'],
+    ['1950s', 'Bauhaus', 'Ulm', 't', 'Max Bill had been a student in Dessau in the 1920s. He became the first rector of a new design school.', 'a student'],
+    ['1950s', 'Ulm', 'Braun', 't', 'Braun asked people from the school for help. A young designer it had just hired, Dieter Rams, worked with them.', 'a colleague'],
+    ['1971', 'Engelbart’s lab', 'Xerox', 'w', 'Bill English had built the first mouse prototype with Douglas Engelbart. Then he changed jobs.', 'the man who built the mouse'],
+    ['1980', 'Xerox', 'Apple', 'w', 'Larry Tesler gave Steve Jobs the famous demo in 1979. Then he went to work for Apple and argued the mouse down to one button.', 'the man who gave the demo'],
+    ['1993', 'Psychology', 'Apple', 't', 'Don Norman joined Apple and took a title that hadn’t existed: User Experience Architect.', 'a professor'],
+    ['2001', 'Braun', 'Apple', 'l', 'The first iPod closely resembles a pocket radio that Rams designed in 1958. Later Jony Ive sent him an iPhone and a letter of thanks.', 'a resemblance, then a letter'],
+    ['2010', 'Swiss posters', 'Phones', 'l', 'Grids and plain type, made for paper in the 1950s, came back as flat design on Windows Phone. The iPhone followed in 2013.', 'a grid'],
+    ['Now', 'Everybody', 'Generators', 'l', 'Trained on the work of more people than anyone can name.', 'only the pictures'],
+  ];
+  $('cross').innerHTML = K.map(([y, a, b, t, s, h]) => `<li class="x-${t}"><b class="yr">${y}</b><div class="ft2b"><span>${a}</span><svg class="pen" viewBox="0 0 90 18" aria-label="to" data-p="A 4 10 84 9"></svg><span>${b}</span></div><p>${s}</p><span class="ty"><i></i>${T[t]}</span><p class="hand">${h}</p></li>`).join('');
+  draw($('cross'));
+  $('kf').innerHTML = Object.entries(T).map(([k, v]) => `<button class="btn" data-k="${k}" aria-pressed="false"><i class="ty-${k}"></i>${v}</button>`).join('');
+  for (const b of all('#kf button')) b.onclick = () => {
+    const on = b.getAttribute('aria-pressed') !== 'true'; for (const o of all('#kf button')) o.setAttribute('aria-pressed', on && o === b);
+    for (const l of all('#cross li')) l.classList.toggle('dim', on && !l.classList.contains(`x-${b.dataset.k}`));
+  };
+}
+
+/* ---------- Figure 1: the generator ---------- */
+{
+  const rng = (s) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x6D2B79F5 | 0), ((s ^ (s >>> 13)) >>> 0) / 4294967296);
+  const paint = (cv, s, px) => {
+    const r = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = Math.round(px * r); const c = cv.getContext('2d'); c.scale(r, r);
+    c.fillStyle = '#fff'; c.fillRect(0, 0, px, px); c.fillStyle = '#111'; const f = rng(s * 7919 + 13), R = px * .44; for (let i = 0; i < 9; i++) f();
+    for (let i = 0; i < 260; i++) {
+      const a = f() * 2 * Math.PI, d = Math.sqrt(f()) * R, x = Math.cos(a) * d, y = Math.sin(a) * d, up = f() < .5;
+      const top = y < -R * .35 ? Math.max(.15, 1 - (-y / R - .35) * 1.5) : 1, l = (0.03 + f() * .13) * px * top, w = Math.max(1, px * (.0085 + f() * .004));
+      c.fillRect(px / 2 + x - (up ? w : l) / 2, px / 2 + y - (up ? l : w) / 2, up ? w : l, up ? l : w);
+    }
+  };
+  const big = $('gen'), th = $('thumbs'), say = $('gensay'); let n = 0, cur = 0, pick = false; const seeds = [];
+  const show = (s) => { cur = s; paint(big, s, big.clientWidth || 400); };
+  const add = () => {
+    const s = ++n; seeds.push(s); show(s);
+    const b = document.createElement('button'), c = document.createElement('canvas'); b.setAttribute('aria-label', `Picture ${s}`); b.append(c); paint(c, s, 64); th.append(b); if (th.children.length > 12) th.firstChild.remove();
+    b.onclick = () => { show(s); if (pick) { for (const o of th.children) o.classList.toggle('on', o === b); big.classList.add('hung'); say.textContent = `Number ${s}. Why that one?`; $('why').hidden = false; } };
+  };
+  add();
+  $('genb').onclick = () => { add(); pick = false; big.classList.remove('hung'); $('why').hidden = true; for (const o of th.children) o.classList.remove('on'); say.textContent = `${n} pictures. They still cost nothing.`; };
+  $('genp').onclick = () => { while (n < 6) add(); pick = true; say.textContent = 'Choose one from the row below.'; };
+  const A = ['Calmer than the others, and calmer for whom? The program can’t say. You just did.', 'It doesn’t know that it has one. You found it.', 'It has never been rained on. You have.', 'Good. That’s the most human answer on the list.'];
+  all('button', $('why')).forEach((b, i) => { b.onclick = () => { say.textContent = `${A[i]} It made ${n} pictures and had no favorite.`; }; });
+  new ResizeObserver(() => paint(big, cur, big.clientWidth || 400)).observe(big);
+}
+
+/* ---------- Figure 2: one sentence, two senders ---------- */
+{
+  const W = [['the machine', 'Written by the restaurant’s AI system'], ['Sara', 'Written by Sara, who mixed up your order']];
+  let ord, k, got; const S = $('rate');
+  S.innerHTML = [1, 2, 3, 4, 5, 6, 7].map((v) => `<button class="btn">${v}</button>`).join('');
+  const ask = () => { $('sl').textContent = W[ord[k]][1]; $('sa').textContent = k ? 'Now the same message, from someone else.' : 'Your food was wrong. This message arrives. How much is it worth?'; $('sb').textContent = '1 is nothing at all, 7 is a real comfort.'; };
+  const start = () => { ord = Math.random() < .5 ? [0, 1] : [1, 0]; k = 0; got = []; S.hidden = false; $('sre').hidden = true; ask(); };
+  all('button', S).forEach((b, i) => { b.onclick = () => {
+    got[ord[k]] = i + 1; if (++k < 2) { ask(); return; }
+    S.hidden = true; $('sre').hidden = false; const d = got[1] - got[0]; $('sl').textContent = 'Nine words, two senders';
+    $('sa').textContent = d > 0 ? `Sara got ${d} more ${d === 1 ? 'point' : 'points'} than the machine, for the same nine words.` : d < 0 ? 'You gave the machine more. Perhaps it’s because it didn’t mix up your order.' : 'You gave both the same. You judged the words and not the sender.';
+    $('sb').textContent = d > 0 ? 'That’s the direction the nine studies found.' : 'On average, people in the nine studies leaned the other way.';
+  }; });
+  $('sre').onclick = start; start();
+}
+
+/* ---------- Figure 7: the race ---------- */
+{
+  const OPT = ['Pay all of it', 'Add a tip', 'Split the bill', 'Get a receipt', 'Ask for the waiter', 'Go back'], DID = ['You paid for everybody. Generous.', 'You added a tip.', '', 'You printed a receipt.', 'The waiter is coming.', 'You went back a page.'];
+  const IC = ['<circle cx="12" cy="12" r="7"/>', '<path d="M12 5v14M5 12h14"/>', '<path d="M6 18L18 6"/>', '<path d="M6 8h12M6 12h12M6 16h12"/>', '<path d="M12 5l7 13H5z"/>', '<path d="M15 6l-6 6 6 6"/>'];
+  const el = $('race'), ask = $('rask'), say = $('rsay'); let ph, taps, t0, res, pick;
+  el.innerHTML = `<div class="pay fine"><p>48.00</p><div>${IC.map((d, i) => `<button data-i="${i}" aria-label="Unlabeled button ${i + 1}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></button>`).join('')}</div></div><div class="pay plainp"><p>Your bill: $48.00</p><div>${OPT.map((t, i) => `<button data-i="${i}">${t}</button>`).join('')}</div></div>`;
+  const [A, B2] = all('.pay', el);
+  const go = (p) => { ph = p; A.classList.toggle('off', p === 2); B2.classList.toggle('off', p === 1); taps = 0; t0 = performance.now(); };
+  const start = () => { ph = 0; res = []; A.classList.remove('off'); B2.classList.remove('off'); ask.textContent = 'Which of these looks easier to use?'; say.textContent = 'Two payment screens. Pick one by eye: tap anywhere on it.'; $('rre').hidden = true; };
+  const fmt = (r) => `${r[0]} ${r[0] === 1 ? 'tap' : 'taps'} and ${r[1].toFixed(1)} seconds`;
+  [A, B2].forEach((c, w) => c.addEventListener('click', (e) => {
+    if (ph === 0) { pick = w; ask.textContent = 'Now split the bill on the first screen.'; say.textContent = 'The clock is running.'; go(1); return; }
+    const b = e.target.closest('button'); if (!b || ph === 3 || (ph === 1) !== (w === 0)) return; taps++;
+    if (+b.dataset.i !== 2) { say.textContent = `${DID[b.dataset.i]} Not what you wanted.`; return; }
+    res.push([taps, (performance.now() - t0) / 1000]);
+    if (ph === 1) { ask.textContent = 'Got it. Now split the bill on the other screen.'; say.textContent = 'The clock is running again.'; go(2); return; }
+    go(3); $('rre').hidden = false;
+    ask.textContent = `The pretty one took ${fmt(res[0])}. The plain one took ${fmt(res[1])}.`;
+    say.textContent = pick === 0 ? 'By eye, you had picked the pretty one.' : 'By eye, you had picked the plain one. You’re hard to fool.';
+  }));
+  $('rre').onclick = start; start();
+}
+
+/* ---------- Figure 9: two restaurants ---------- */
+{
+  let a, b, n, turn, still; const st = $('street'), say = $('hosay');
+  const stat = (p, q) => { let s = 0, w = 0; for (let i = 1; i <= 100; i++) { const x = Math.abs(i - p), y = Math.abs(i - q); s += x < y ? 1 : x === y ? .5 : 0; w += Math.min(x, y); } return [s, w / 100]; };
+  const paint = () => {
+    const [s, w] = stat(a, b);
+    st.innerHTML = `<div class="hs">${Array.from({ length: 100 }, (_, i) => { const x = Math.abs(i + 1 - a), y = Math.abs(i + 1 - b); return `<i class="${x < y ? 'ra' : 'rb'}"></i>`; }).join('')}<b class="ra" style="left:${a - .5}%"></b><b class="rb" style="left:${b - .5}%"></b></div><div class="hn"><span><b>${Math.round(s)}</b> guests for red</span><span><b>${Math.round(100 - s)}</b> guests for blue</span><span><b>${w.toFixed(1)}</b> houses, the average walk</span></div>`;
+    return [s, w];
+  };
+  const start = () => { a = 25; b = 76; n = 0; turn = 0; still = 0; say.textContent = 'A hundred guests live along it, evenly spread, and everyone walks to the nearer door. Each night one owner may move up to ten houses.'; $('hogo').disabled = false; paint(); };
+  $('hogo').onclick = () => {
+    const me = turn ? b : a, ot = turn ? a : b; let best = me, top = turn ? 100 - stat(a, b)[0] : stat(a, b)[0];
+    for (let d = 1; d <= 10; d++) for (const q of [me - d, me + d]) { if (q < 1 || q > 100 || q === ot) continue; const v = turn ? 100 - stat(a, q)[0] : stat(q, b)[0]; if (v > top + 1e-9) { top = v; best = q; } }
+    const hop = (best - ot) * (me - ot) < 0; n++; still = best === me ? still + 1 : 0; if (turn) b = best; else a = best; const who = turn ? 'Blue' : 'Red'; turn = 1 - turn; const [, w] = paint();
+    if (still >= 2 || (Math.abs(a - b) === 1 && Math.abs(a + b - 101) <= 1)) { say.textContent = `Night ${n}. They’re neighbors now, in the middle, with half the street each. That’s what they had on the first night, and guests walk ${w.toFixed(1)} houses on average where it used to be 12.5.`; $('hogo').disabled = true; }
+    else say.textContent = best === me ? `Night ${n}. ${who} stays put.` : hop ? `Night ${n}. ${who} hops over to the other side, where more of the street is, and wins some guests.` : `Night ${n}. ${who} moves closer to the other one and wins some guests.`;
+  };
+  $('hore').onclick = start; start();
+}
+
+/* ---------- Figure 10: averaging ---------- */
+{
+  const cv = $('avg'), N = 48; let g, orig, gen, keep = false;
+  const rand = () => Math.random(), hsl = (h, s, l) => { const f = (n) => { const k = (n + h * 12) % 12; return 255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; return [f(0), f(8), f(4)]; };
+  const fresh = (i) => { const h = i / N, o = hsl((h + .5) % 1, .85, .35 + rand() * .4), b = rand() < .25 ? [250, 250, 250] : hsl(h, .85, .3 + rand() * .45); return [...b, ...o, rand(), rand(), .15 + rand() * .7, .1 + rand() * .7, rand(), rand(), .05 + rand() * .3]; };
+  const paint = canvas(cv, (c, w, h) => {
+    const col = w > 420 ? 8 : 6, rows = N / col, s = Math.min(w / col, h / rows), ox = (w - s * col) / 2;
+    g.forEach((d, i) => {
+      const x = ox + (i % col) * s + 3, y = Math.floor(i / col) * s + 3, q = s - 6; c.save(); c.beginPath(); c.rect(x, y, q, q); c.clip();
+      const p = (k) => `rgb(${d[k] | 0},${d[k + 1] | 0},${d[k + 2] | 0})`; c.fillStyle = p(0); c.fillRect(x, y, q, q); c.fillStyle = p(3); c.fillRect(x + d[6] * q * .7, y + d[7] * q * .7, d[8] * q, d[9] * q); c.beginPath(); c.arc(x + d[10] * q, y + d[11] * q, d[12] * q, 0, 7); c.fill(); c.restore();
+      if (keep && i % 10 === 3) { c.strokeStyle = '#fff'; c.lineWidth = 3; c.strokeRect(x, y, q, q); }
+    });
+  });
+  const isO = (i) => keep && i % 10 === 3;
+  const spread = (z) => { let v = 0; for (let k = 0; k < 6; k++) { const m = z.reduce((s, d) => s + d[k], 0) / N; v += z.reduce((s, d) => s + (d[k] - m) ** 2, 0) / N; } return Math.sqrt(v); };
+  let s0;
+  const say = () => {
+    const pc = Math.round(100 * spread(g) / s0);
+    $('avsay').textContent = gen === 0 ? 'Forty-eight designs, no two alike.' : `Generation ${gen + 1}. ${pc < 1 ? 'Less than 1' : pc}% of the color variety is left.`;
+    $('avsub').textContent = keep ? 'Five originals stay on the wall. Every new designer looks at one of them, and at two of the others.' : 'Every new designer looks at three designs that already exist and makes something in between.';
+  };
+  const start = () => { orig = Array.from({ length: N }, (_, i) => fresh((i * 37) % N)); g = orig.map((d) => [...d]); gen = 0; s0 = spread(g); paint(); say(); };
+  $('avgo').onclick = () => {
+    const O = [3, 13, 23, 33, 43], pickR = () => g[Math.floor(rand() * N)];
+    g = g.map((d, i) => { if (isO(i)) return orig[i]; const p = keep ? [orig[O[Math.floor(rand() * 5)]], pickR(), pickR()] : [pickR(), pickR(), pickR()]; return d.map((_, k) => (p[0][k] + p[1][k] + p[2][k]) / 3); });
+    gen++; paint(); say();
+  };
+  $('avkeep').onclick = () => { keep = !keep; $('avkeep').setAttribute('aria-pressed', keep); start(); };
+  $('avre').onclick = start; g = Array.from({ length: N }, (_, i) => fresh(i)); start();
+}
+
+/* ---------- Figure 6: one orange, two walls ---------- */
+{
+  const MID = '#D08A3C', sp = $('split'); sp.style.setProperty('--mid', MID); $('hex').textContent = MID;
+  const go = (w) => { sp.classList.add('off'); $('spask').textContent = 'Neither.'; $('spsay').textContent = `You said ${w}. They’re the same orange. Only the neighbors were different.`; $('spl').hidden = $('spr').hidden = true; $('spx').hidden = false; $('spx').focus({ preventScroll: true }); };
+  $('spl').onclick = () => go('left'); $('spr').onclick = () => go('right');
+  $('spx').onclick = () => { sp.classList.remove('off'); $('spask').textContent = 'Which square is darker?'; $('spsay').textContent = 'Now you know, and it still works on you.'; $('spl').hidden = $('spr').hidden = false; $('spx').hidden = true; };
+}
+
+/* ---------- Figure 7: tape ---------- */
+{
+  const el = $('tape'), COL = ['#fff', Y, R, B], say = $('tpsay');
+  const D = ['Tomato soup', 'Grilled sea bass', 'Beef burger', 'Chickpea curry', 'Tiramisu'];
+  // a: long vertical. b: horizontal on its right. c: horizontal on its left. d: short vertical, bottom right.
+  const P = { a: .34, b: .62, c: .3, d: .72 }, W = .022;
+  let col = [2, 0, 1, 0, 3], menu = false;
+  const box = () => [[0, 0, P.a, P.c], [0, P.c, P.a, 1], [P.a, 0, 1, P.b], [P.a, P.b, P.d, 1], [P.d, P.b, 1, 1]];
+  const pct = (n) => `${(n * 100).toFixed(2)}%`;
+  el.innerHTML = D.map((_, i) => `<button class="cell" data-i="${i}"></button>`).join('') + ['a', 'b', 'c', 'd'].map((k) => `<button class="ln ${k === 'a' || k === 'd' ? 'v' : 'h'}" data-k="${k}" role="slider" aria-valuemin="0" aria-valuemax="100" aria-orientation="${k === 'a' || k === 'd' ? 'horizontal' : 'vertical'}" aria-label="${{ a: 'Long upright line', b: 'Level line on the right', c: 'Level line on the left', d: 'Short upright line' }[k]}"></button>`).join('');
+  const cells = all('.cell', el), lines = all('.ln', el);
+  const LIM = { a: () => [.24, P.d - .24], b: () => [.14, .86], c: () => [.12, .88], d: () => [P.a + .24, .8] };
+  const share = () => { const b = box().map(([x, y, X, Y2]) => (X - x) * (Y2 - y)); const p = b.map((v) => Math.round(v * 100)); p[p.indexOf(Math.max(...p))] += 100 - p.reduce((s, v) => s + v, 0); return p; };
+  const paint = () => {
+    const s = share();
+    box().forEach(([x, y, X, Y2], i) => {
+      const c = cells[i], m = COL[col[i]]; Object.assign(c.style, { left: pct(x), top: pct(y), width: pct(X - x), height: pct(Y2 - y), background: m, color: col[i] > 1 ? '#fff' : I });
+      c.innerHTML = menu ? `<b>${s[i]}%</b>${D[i]}` : ''; c.setAttribute('aria-label', `${menu ? `${D[i]}, ${s[i]} percent of the menu` : `Rectangle ${i + 1}`}, ${['white', 'yellow', 'red', 'blue'][col[i]]}. Press to change color.`);
+    });
+    const at = { a: [P.a, 0, null, 1], b: [P.a, P.b, 1 - P.a], c: [0, P.c, P.a], d: [P.d, P.b, null, 1 - P.b] };
+    for (const l of lines) { const [x, y, w, h] = at[l.dataset.k]; Object.assign(l.style, { left: pct(x), top: pct(y), width: w == null ? '' : pct(w), height: h == null ? '' : pct(h) }); l.setAttribute('aria-valuenow', Math.round(P[l.dataset.k] * 100)); }
+    if (menu) {
+      const k = s.indexOf(Math.max(...s)), q = s.indexOf(Math.min(...s));
+      say.textContent = `You’re recommending the ${D[k].toLowerCase()}. It gets ${s[k]}% of the menu, and the ${D[q].toLowerCase()} gets ${s[q]}%. Did you mean that?`;
+    }
+  };
+  const move = (k, v) => { const [lo, hi] = LIM[k](); P[k] = Math.max(lo, Math.min(hi, v)); paint(); };
+  for (const l of lines) {
+    const k = l.dataset.k, v = l.classList.contains('v');
+    l.addEventListener('pointerdown', (e) => { l.setPointerCapture(e.pointerId); l.dataset.on = 1; });
+    l.addEventListener('pointermove', (e) => { if (!l.dataset.on) return; const b = el.getBoundingClientRect(); move(k, v ? (e.clientX - b.left) / b.width : (e.clientY - b.top) / b.height); });
+    for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) l.addEventListener(n, () => { delete l.dataset.on; });
+    l.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (d) { e.preventDefault(); move(k, P[k] + d * .02); } });
+  }
+  for (const c of cells) c.onclick = () => { col[c.dataset.i] = (col[c.dataset.i] + 1) % 4; paint(); };
+  $('tpgo').onclick = () => {
+    menu = !menu; $('tpgo').setAttribute('aria-pressed', menu); $('tpgo').textContent = menu ? 'Back to a painting' : 'I like it. Make it a menu';
+    $('tphand').textContent = menu ? 'you chose this before you knew it was food' : 'every line is a decision';
+    if (!menu) say.textContent = 'No score here. Stop when you like it.'; paint();
+  };
+  paint();
+}
+
+/* ---------- Figure 8: storyboard ---------- */
+{
+  const man = (x, y, c, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="0" width="44" height="80" fill="${c}"/><circle cx="0" cy="-20" r="17" fill="${I}"/></g>`;
+  const table = `<rect x="40" y="166" width="150" height="10" fill="${I}"/><rect x="110" y="176" width="10" height="64" fill="${I}"/>`;
+  const wait = (x) => `<g transform="translate(${x} 78)"><rect x="-24" y="0" width="48" height="162" fill="${I}"/><rect x="-24" y="66" width="48" height="96" fill="#fff" stroke="${I}" stroke-width="3"/><circle cx="0" cy="-24" r="19" fill="${I}"/></g>`;
+  const S = [
+    ['Input', `<rect width="280" height="240" fill="#fff"/>${man(64, 90, R)}${man(166, 90, B)}${table}<rect x="66" y="156" width="36" height="10" fill="${Y}" stroke="${I}" stroke-width="2"/><rect x="128" y="156" width="36" height="10" fill="${Y}" stroke="${I}" stroke-width="2"/>${wait(246)}`, 'two closed menus. they’re ready'],
+    ['Confirmation', `<rect width="280" height="240" fill="${Y}"/>${man(64, 90, R)}${table}${wait(226)}<path d="M112 26H198V72H186L194 88 168 72H112Z" fill="#fff" stroke="${I}" stroke-width="3"/><path d="M126 42H184M126 56H166" stroke="${I}" stroke-width="5"/>`, '“so that’s one soup, no cream?”'],
+    ['Context', `<rect width="280" height="240" fill="#fff"/>${man(56, 90, B)}${man(166, 122, R, .56)}${table}<rect x="150" y="150" width="34" height="14" fill="${Y}" stroke="${I}" stroke-width="3"/>${wait(236)}`, 'the kid is fading. bread first, then talk'],
+    ['A recommendation, with its reason', `<rect width="280" height="240" fill="${B}"/>${man(64, 90, Y)}${table}${wait(226)}<path d="M108 30H200V82H188L196 98 170 82H108Z" fill="#fff" stroke="${I}" stroke-width="3"/><path d="M130 56C142 40 162 40 172 56 162 72 142 72 130 56ZM172 56L186 44V68Z" fill="${I}"/><path d="M126 76L186 36" stroke="${R}" stroke-width="7"/>`, '“skip the fish today. it came in yesterday”'],
+  ];
+  $('story').innerHTML = S.map(([t, s, h]) => `<div><svg class="pic" viewBox="0 0 280 240" aria-hidden="true">${s}</svg><h3>${t}</h3><p class="hand">${h}</p></div>`).join('');
+}
+
+/* ---------- The end, and the four marks ---------- */
+{
+  const root = document.documentElement, keys = all('#key button'), NAME = { f: 'findings', h: 'history', p: 'positions', o: 'our own claims' };
+  const mode = (m) => {
+    root.classList.toggle('copied', m === 'copied'); root.classList.toggle('between', m === 'between'); const any = !!m;
+    if (any) { delete root.dataset.show; keys.forEach((k) => k.setAttribute('aria-pressed', false)); }
+    $('xerox').parentNode.parentNode.hidden = any; $('seec').hidden = m !== 'copied'; $('back').hidden = !any;
+    $('endt').textContent = m === 'copied' ? 'A perfect copy. It looks right, and every reason is gone.' : m === 'between' ? 'Nine lines. Every picture is gone, and the argument is still here.' : 'You can keep one half of this essay. Which?';
+    $('ends').textContent = m === 'copied' ? 'Even Steve Jobs is back to saying it wrong.' : m === 'between' ? 'Read them from the top.' : '';
+    $('bar').hidden = !any; $('bart').textContent = m === 'copied' ? 'You’re reading the photocopy.' : 'You’re reading what was between.';
+  };
+  const run = (m, after) => {
+    if (calm) { mode(m); after(); return; }
+    const s = $('scan'); s.hidden = false; setTimeout(() => { mode(m); after(); }, 800); setTimeout(() => { s.hidden = true; }, 1550);
+  };
+  $('xerox').onclick = () => run('copied', () => $('seec').focus({ preventScroll: true }));
+  $('lines').onclick = () => run('between', () => scrollTo({ top: 0, behavior: 'instant' }));
+  $('seec').onclick = () => { for (const c of all('.card')) set(c, true); sync(); document.querySelector('.quote').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); };
+  const back = () => { const was = root.classList.contains('between'), sh = !!root.dataset.show; delete root.dataset.show; keys.forEach((k) => k.setAttribute('aria-pressed', false)); mode(''); if (was) $('end').scrollIntoView({ block: 'center', behavior: 'instant' }); else if (!sh) $('xerox').focus({ preventScroll: true }); };
+  $('back').onclick = back; $('bar2').onclick = back;
+  for (const k of keys) k.onclick = () => {
+    const on = k.getAttribute('aria-pressed') !== 'true'; keys.forEach((o) => o.setAttribute('aria-pressed', on && o === k));
+    if (on) { root.dataset.show = k.dataset.k; $('bar').hidden = false; $('bart').textContent = `Showing ${NAME[k.dataset.k]} only.`; } else { delete root.dataset.show; $('bar').hidden = true; }
+  };
+}
+}
+
+</script>
+</body>
+</html>
