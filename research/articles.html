@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestshot Research · Articles</title>
+<meta name="claude:search" content="Bestshot Research articles page, one full-width section per article. Each shows the question the article asks, its sections turned into a picture, and the sentence it arrives at. The second article, on AI and design for humans, is a wall of white, yellow and red rectangles; the first, about a guest who orders by pi, is a row of white pies on blue. Every section name links into the article. Also called a publications, essays or journal index page.">
+<meta name="description" content="Articles by Bestshot Research: the question each one asks, the way through it and where it arrives.">
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Satoshi";src:url(../fonts/satoshi-variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--ink:#111;--mut:#5B5B62;--rule:#111;--hair:#DCDCDF;--acc:#2A4FB8;--red:#C23B2E;--yel:#F4C64E;--night:#050507;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Satoshi","Helvetica Neue",Arial,sans-serif;--pad:clamp(18px,4vw,48px);--gap:clamp(16px,2.4vw,32px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{background:#fff;color:var(--ink);font:400 19px/1.62 var(--serif);font-optical-sizing:auto;overflow-x:clip}
+a{color:inherit}a:hover{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{width:min(1200px,100%);margin:0 auto;padding:0 var(--pad)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+h1,h2,h3{font-weight:400;text-wrap:balance}
+/* top */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--hair)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font:500 14px/1.2 var(--sans)}
+.top img{height:20px;width:auto;display:block}
+.top nav{display:flex;gap:20px}.top nav a{text-decoration:none;color:var(--mut);padding:14px 0}.top nav a[aria-current]{color:var(--ink);font-weight:700}
+/* Abstract and Articles: two pages, one bar */
+.tabs{border-bottom:1px solid var(--ink)}
+.tabs .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 28px}
+.tabs p{font:600 15px/1.4 var(--sans);padding:18px 0 16px}
+.tabs nav{display:flex;gap:clamp(22px,3vw,40px)}
+.tabs nav a{padding:14px 0 10px;border-bottom:5px solid transparent;font-size:clamp(25px,2.4vw,31px);line-height:1.1;letter-spacing:-.02em;text-decoration:none}
+.tabs nav a[aria-current]{border-color:var(--ink)}.tabs nav a:hover{color:var(--ink);border-color:var(--acc)}
+.mast{padding-top:clamp(30px,4.6vw,60px)}
+/* the way to the articles */
+.toart{display:block;background:var(--acc);color:#fff;text-decoration:none;margin-top:clamp(48px,6vw,84px)}
+.toart:hover{background:var(--ink);color:#fff}
+.toart .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px;padding-top:clamp(26px,3.4vw,44px);padding-bottom:clamp(28px,3.6vw,48px)}
+.toart strong{font-weight:400;font-size:clamp(64px,10vw,136px);line-height:.86;letter-spacing:-.045em}
+.ta{display:block;max-width:30ch;font-size:22px;line-height:1.3}
+.toart b{display:inline-flex;align-items:center;min-height:50px;margin-top:18px;padding:0 24px;background:#fff;color:var(--ink);font:600 16px/1 var(--sans)}
+/* the reader sits down and chooses */
+.hero{background:var(--yel);margin-top:clamp(56px,7vw,100px);padding:clamp(36px,5vw,68px) 0 clamp(36px,5vw,64px)}
+h1{font-size:clamp(50px,9.6vw,132px);line-height:.94;letter-spacing:-.042em;}
+.deck{max-width:46ch;margin-top:clamp(18px,2.4vw,30px);font-size:clamp(20px,2vw,25px);line-height:1.36}
+.sit{font-size:clamp(36px,5.2vw,70px);line-height:1;letter-spacing:-.032em}
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px var(--gap);margin-top:clamp(24px,3vw,38px);padding-top:18px;border-top:2px solid var(--ink)}
+.menu h2{font:700 14px/1.3 var(--sans);padding-bottom:8px}
+.menu ul{list-style:none;padding:0}
+.menu button{display:block;width:100%;min-height:40px;padding:5px 0;border:0;border-bottom:1px solid rgba(17,17,17,.24);background:none;color:var(--ink);font:400 21px/1.3 var(--serif);text-align:left;cursor:pointer}
+.menu button:hover{border-bottom-color:var(--ink);font-style:italic}
+.menu button[aria-pressed=true]{background:var(--ink);color:#fff;padding-left:10px}
+.till{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap);margin-top:clamp(30px,4vw,48px)}
+.till div{border-top:2px solid var(--ink);padding-top:12px}
+.till dt{font:700 14px/1.4 var(--sans)}
+.till dd{margin-top:4px;font-size:clamp(28px,3.9vw,54px);line-height:1.06;letter-spacing:-.025em;min-height:2.12em}
+.till small{display:block;margin-top:8px;font:500 15px/1.4 var(--sans);letter-spacing:0}
+.till .why{background:var(--ink);color:#fff;padding:12px 16px 14px}
+.why dd{font-size:clamp(64px,8vw,112px);line-height:.95;min-height:0}
+.punch{margin-top:clamp(22px,3vw,34px);font-size:clamp(24px,3vw,40px);line-height:1.14;letter-spacing:-.02em;max-width:26ch}
+.pn{margin-top:14px;font:500 14px/1.5 var(--sans)}
+/* the short answer */
+.abs{margin-top:clamp(30px,4vw,54px);padding-top:18px;border-top:1px solid var(--ink)}
+.abs .m{grid-column:1/9}.abs h2{font:700 14px/1.4 var(--sans)}
+.abs p.a{margin-top:12px;font-size:clamp(23px,2.35vw,30px);line-height:1.34;letter-spacing:-.012em;text-wrap:pretty}
+.go{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font:600 16px/1.4 var(--sans)}
+.go a{display:inline-block;padding:9px 0;text-underline-offset:4px;text-decoration-thickness:1px}
+.side{grid-column:10/13}
+.note{font:400 15px/1.5 var(--sans);color:#3A3A40;padding:12px 0 18px;border-top:1px solid var(--ink)}.side .note:first-child{border-top:0;padding-top:0}
+.note b{display:block;color:var(--ink);font-weight:700;margin-bottom:2px}.note a{overflow-wrap:anywhere}
+/* sections: the numeral counts what the section holds */
+section.s{padding-top:clamp(64px,9vw,128px)}
+.num{grid-column:1/4;align-self:start;margin-left:-.02em;font-size:clamp(110px,17vw,226px);line-height:.74;font-weight:300;letter-spacing:-.06em}
+.hd{grid-column:4/13;align-self:end}
+.hd h2{font-size:clamp(36px,5.2vw,70px);line-height:1;letter-spacing:-.032em}
+.hd p{margin-top:14px;max-width:62ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px var(--gap);margin-top:28px}
+.two p{margin:0}
+.big{grid-column:4/13;margin-top:clamp(36px,5vw,64px);font-size:clamp(30px,4.4vw,60px);line-height:1.06;letter-spacing:-.03em;max-width:20ch;text-wrap:balance}
+/* figure 1 */
+.fig{margin-top:clamp(52px,7vw,96px)}
+.ft{font-size:clamp(28px,3.5vw,48px);line-height:1.06;letter-spacing:-.026em;max-width:30ch;text-wrap:balance}
+.yours{margin-top:12px;font:600 16px/1.45 var(--sans);color:var(--red);min-height:1.45em}
+.yours:empty{display:none}
+.mw,.mt{display:block;width:100%;height:auto;overflow:visible;margin-top:clamp(18px,2.6vw,34px)}
+.mt{display:none}
+.mw path,.mt path{fill:none;stroke:var(--ink);stroke-width:1.35}
+.mw .w,.mt .w{stroke:#fff}.mw .z,.mt .z{stroke:#C9C9CE;stroke-width:1}.mt .zw{stroke:rgba(255,255,255,.5);stroke-width:1}
+.mw .b,.mt .b{fill:var(--night)}
+.mw .kd,.mt .kd{fill:#fff}
+.mw text,.mt text{font-family:var(--sans);fill:var(--ink)}
+.mw .m{font-size:12px;font-weight:500}
+.mw .n{font-family:var(--serif);font-size:70px;font-weight:300;letter-spacing:-.05em}
+.mw .h{font-family:var(--serif);font-size:27px;letter-spacing:-.02em}
+.mw .p,.mt .p{font-size:14px;fill:var(--mut);font-weight:500}
+.mw .r,.mt .r{font-size:13.5px;font-weight:500;fill:#fff}.mt .r{font-size:12.5px}
+.mw .r2{font-size:13.5px;font-weight:600}
+.mw .e,.mt .e2{font-family:var(--serif);font-size:44px;fill:#fff;letter-spacing:-.03em}.mt .e2{font-size:28px}
+.mw .es,.mt .es{font-size:14px;fill:#fff;font-weight:500}.mt .es{font-size:12.5px}
+.mw .cn,.mt .cn{font-family:var(--serif);font-size:21.5px;fill:var(--acc);letter-spacing:-.02em}
+.mt .h2{font-family:var(--serif);font-size:22px;fill:#fff;letter-spacing:-.02em}
+.c path{stroke:var(--acc)!important;stroke-width:5!important}.c .m{fill:var(--acc);font-weight:700}
+.o path{stroke-width:3!important}.o circle{fill:#fff;stroke:var(--ink);stroke-width:3}
+.you path{stroke:var(--red)!important;stroke-width:3.5!important}.you .m{fill:var(--red);font-weight:700}.you .w{stroke:#FF8C7C!important}.you .kd{fill:#FF8C7C}
+@media(hover:hover){.mw:has(.d:hover) .d:not(:hover){opacity:.22}.mw .d:hover path{stroke-width:3}}
+.says{display:grid;column-gap:0;list-style:none;padding:0}
+.says li{padding:20px 14px 0}.says li:first-child{padding-left:0;padding-right:40px}
+.says q{display:block;quotes:"“" "”";font-size:19px;line-height:1.24;letter-spacing:-.01em;text-wrap:pretty}
+.says li:first-child q{font-size:25px}
+.says span{display:block;margin-top:9px;font:500 14px/1.42 var(--sans);color:var(--mut)}
+.says b{display:none}
+figcaption{margin-top:34px;padding-top:14px;border-top:1px solid var(--ink);font:400 15px/1.55 var(--sans);color:#3A3A40;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px var(--gap)}
+figcaption b{color:var(--ink)}
+/* questions */
+.qs{list-style:none;padding:0;margin-top:clamp(30px,4vw,56px)}
+.qs li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start;padding:clamp(22px,2.8vw,36px) 0;border-top:1px solid var(--ink)}
+.qs svg{grid-column:1/3;width:100%;max-width:150px;height:auto;display:block}
+.qs svg path{fill:none;stroke:var(--ink);stroke-width:1.6}.qs svg .x{stroke:var(--acc);stroke-width:5}.qs svg .f{fill:var(--ink);stroke:none}.qs svg .o{fill:#fff;stroke:var(--red);stroke-width:4}
+.qs h3{grid-column:4/9;font-size:clamp(26px,2.9vw,39px);line-height:1.08;letter-spacing:-.022em}
+.qs p{grid-column:9/13;font:400 16px/1.5 var(--sans);padding-top:5px}
+.qs p b{display:block;font-weight:700}
+/* instruments, principles, no results yet */
+.three{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px var(--gap);margin-top:clamp(30px,4vw,56px)}
+.three li{border-top:1px solid var(--ink);padding-top:14px;font:400 16.5px/1.55 var(--sans)}
+.three b{display:block;font:400 clamp(27px,2.7vw,36px)/1.08 var(--serif);letter-spacing:-.022em;margin-bottom:12px}
+/* joining */
+.join{background:var(--acc);color:#fff;margin-top:clamp(72px,10vw,140px);padding:clamp(48px,7vw,96px) 0 clamp(44px,6vw,80px)}
+.join .yc{font:600 17px/1.45 var(--sans);min-height:1.45em}
+.join h2{margin-top:18px;font-size:clamp(46px,8.4vw,116px);line-height:.95;letter-spacing:-.04em}
+.join .bts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:clamp(26px,3.4vw,44px)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:#fff;color:var(--ink);border:1px solid #fff;font:600 16px/1 var(--sans);text-decoration:none}
+.btn.dk{background:var(--ink);border-color:var(--ink);color:#fff}.btn.dk:hover{background:var(--acc);border-color:var(--acc)}
+.btn.o2{background:none;color:#fff}.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.mail{font:500 15px/1.5 var(--sans);margin-left:8px}
+.join ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px var(--gap);margin-top:clamp(44px,6vw,80px)}
+.join li{border-top:1px solid #fff;padding-top:12px;font:400 16px/1.5 var(--sans)}
+.join li b{display:block;font:400 27px/1.08 var(--serif);letter-spacing:-.02em;margin-bottom:10px}
+.join :focus-visible{outline-color:#fff}
+.src{padding-top:clamp(44px,6vw,72px);padding-bottom:clamp(44px,6vw,72px)}
+.src h2{font:700 16px/1.4 var(--sans)}
+.refs{margin-top:14px;font:400 15px/1.55 var(--sans);color:#2A2A2E;display:grid;gap:8px;padding-left:1.4em;max-width:86ch}
+.refs a{text-decoration:underline;text-underline-offset:2px}
+footer{border-top:1px solid var(--hair);font:400 13px/1.5 var(--sans);color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:18px;padding-bottom:28px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}footer a{text-decoration:none}
+@media(max-width:1120px){
+.mw{display:none}.mt{display:block;max-width:560px}
+.says{grid-template-columns:minmax(0,1fr)!important;margin-top:10px}
+.says li,.says li:first-child{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px;padding:14px 0;border-top:1px solid var(--hair)}.says li:first-child{border-top:0}
+.says b{display:block;font:400 22px/1.2 var(--serif);grid-area:1/1/3/2}.says q,.says li:first-child q{grid-area:1/2/2/3;font-size:20px}.says span{grid-area:2/2/3/3;margin-top:4px}
+}
+@media(max-width:900px){
+.g{display:block}
+.menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+.side{margin-top:34px}
+.hd{margin-top:26px}
+.three,.two{grid-template-columns:minmax(0,1fr)}.join ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qs h3{grid-column:4/13}.qs p{grid-column:4/13;padding-top:12px}.qs svg{grid-column:1/4}
+}
+@media(max-width:600px){
+body{font-size:18px}.top nav{gap:12px;font-size:13px}
+.menu{column-gap:18px}.menu button{font-size:18px;min-height:44px}
+.till{grid-template-columns:minmax(0,1fr);gap:18px}.till dd{min-height:1.06em;font-size:36px}.why dd{font-size:88px}
+.qs li{grid-template-columns:minmax(0,1fr)}.qs svg,.qs h3,.qs p{grid-column:1}.qs svg{width:120px;height:80px;margin-bottom:16px}
+figcaption,.join ol{grid-template-columns:minmax(0,1fr)}.mail{margin-left:0;flex-basis:100%}
+}
+@media(prefers-reduced-motion:no-preference){.mw .d,.menu button{transition:opacity .15s,background .15s}}
+/* Articles: each one's contents become its picture. Newest first. */
+.lede{padding-top:clamp(30px,4.6vw,60px)}
+.lede h1{font-size:clamp(84px,19vw,262px);line-height:.8;letter-spacing:-.055em;margin-left:-.02em;max-width:none}
+.lede .deck{margin-top:clamp(26px,3.6vw,50px);font-size:clamp(22px,2.4vw,31px);line-height:1.28;max-width:34ch;letter-spacing:-.012em}
+.ix{list-style:none;padding:0;margin-top:clamp(30px,4vw,56px);border-bottom:1px solid var(--ink)}
+.ix a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:baseline;padding:14px 0 15px;border-top:1px solid var(--ink);text-decoration:none;font-size:clamp(20px,1.9vw,25px);line-height:1.22;letter-spacing:-.012em}
+.ix a:hover{color:var(--acc)}
+.ix span{font:500 15px/1.4 var(--sans);letter-spacing:0;color:var(--mut)}
+.ess{padding:clamp(56px,7.5vw,108px) 0 clamp(60px,8vw,116px)}
+.ess .lab{font:600 16px/1.4 var(--sans)}
+.ess .q{margin-top:16px;font-size:clamp(38px,6.7vw,94px);line-height:.98;letter-spacing:-.038em;max-width:15ch;text-wrap:balance}
+.ess .way{margin-top:clamp(40px,5vw,70px);font:600 16px/1.4 var(--sans)}
+.ess .far{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(40px,5.4vw,76px)}
+.ess .far .lab{grid-column:1/4;padding-top:.5em}
+.ess .to{grid-column:4/13;font-size:clamp(29px,4.1vw,58px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.ess .ttl{grid-column:4/9;margin-top:clamp(26px,3.4vw,44px);font:600 18px/1.4 var(--sans)}
+.ess .ttl span{display:block;margin-top:4px;font-weight:500}
+.ess .rd{grid-column:9/13;margin-top:clamp(26px,3.4vw,44px);text-align:right}
+.ess .btn{min-height:58px;padding:0 30px;font-size:18px}
+/* article two: its nine sections are the painting */
+.wallb{background:var(--ink)}
+.wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(3,clamp(150px,17vw,236px));gap:clamp(9px,1.05vw,14px);background:var(--ink);padding:clamp(9px,1.05vw,14px);list-style:none;margin:16px 0 0}
+.wall li{display:block}
+.wall a{display:flex;align-items:flex-end;height:100%;padding:16px 18px 17px;background:#fff;color:var(--ink);font-size:clamp(20px,2vw,29px);line-height:1.08;letter-spacing:-.02em;text-decoration:none}
+.wall a:hover,.wall a:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.wall li:nth-child(1){grid-area:1/1/3/5}.wall li:nth-child(1) a{font-size:clamp(28px,3.5vw,50px)}
+.wall li:nth-child(2){grid-area:1/5/2/8}
+.wall li:nth-child(3){grid-area:1/8/3/11}.wall li:nth-child(3) a{font-size:clamp(24px,2.6vw,37px)}
+.wall li:nth-child(4){grid-area:1/11/2/13}.wall li:nth-child(4) a{background:var(--red);color:#fff}
+.wall li:nth-child(5){grid-area:2/5/3/8}.wall li:nth-child(5) a{background:var(--yel)}
+.wall li:nth-child(6){grid-area:2/11/3/13}
+.wall li:nth-child(7){grid-area:3/1/4/4}.wall li:nth-child(7) a{background:var(--yel)}
+.wall li:nth-child(8){grid-area:3/4/4/8}
+.wall li:nth-child(9){grid-area:3/8/4/13}.wall li:nth-child(9) a{font-size:clamp(27px,3.1vw,46px);align-items:center;justify-content:center;padding:20px}
+.wall li:nth-child(9) span{display:block;position:relative;max-width:9.6em;text-align:center}
+.wall svg{position:absolute;left:-13%;top:-42%;width:126%;height:184%;pointer-events:none;overflow:visible}
+.wall svg path{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* article one: its sections are the pies */
+.ess.one{background:var(--acc);color:#fff}
+.ess.one :focus-visible{outline-color:#fff}
+.pies{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px clamp(12px,1.6vw,22px)}
+.pies a{display:block;text-decoration:none;font-size:clamp(19px,1.75vw,24px);line-height:1.12;letter-spacing:-.015em}
+.pies a:hover{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.pies svg{display:block;width:100%;height:auto;margin-bottom:14px}
+.pies circle{fill:none;stroke:#fff;stroke-width:1.5}.pies path{fill:#fff}
+.pies small{display:block;margin-top:5px;font:500 15px/1.3 var(--sans);letter-spacing:0}
+.nxt{padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(48px,6vw,84px);font-size:clamp(24px,3vw,40px);line-height:1.14;letter-spacing:-.02em}
+.nxt p{max-width:30ch}.nxt a{text-underline-offset:5px;text-decoration-thickness:2px}
+.nxt small{display:block;margin-top:18px;font:400 15px/1.5 var(--sans);letter-spacing:0;color:var(--mut)}
+@media(max-width:900px){
+.wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(132px,auto)}
+.wall li:nth-child(n){grid-area:auto}.wall li:nth-child(1),.wall li:nth-child(4),.wall li:nth-child(9){grid-column:1/3}
+.wall li:nth-child(1){min-height:190px}.wall li:nth-child(9){min-height:170px}
+.pies{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ess .far{display:block}.ess .to{margin-top:12px}.ess .rd{text-align:left}
+}
+@media(max-width:600px){
+.ix a{grid-template-columns:minmax(0,1fr)}
+.pies{grid-template-columns:minmax(0,1fr);gap:0}
+.pies a{display:grid;grid-template-columns:74px minmax(0,1fr);gap:18px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.55);font-size:23px}
+.pies svg{margin:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="../index.html" aria-label="Bestshot home"><img src="../img/logo.svg" alt="Bestshot"></a>
+<nav aria-label="Pages"><a href="../pricing/index.html">Pricing</a><a href="../research/index.html" aria-current="page">For Research</a><a href="../investors/index.html">For Investors</a></nav>
+</div></header>
+<div class="tabs"><div class="wrap"><p>Bestshot Research</p><nav aria-label="Research"><a href="index.html">Abstract</a><a href="articles.html" aria-current="page">Articles</a></nav></div></div>
+
+<main>
+<div class="lede"><div class="wrap">
+<h1>Articles</h1>
+<p class="deck">Each one opens with a question and ends up somewhere else. Here are both ends, and the way between.</p>
+<ol class="ix" reversed>
+<li><a href="#second"><b style="font-weight:400">What Passes Between: Human-Computer Interaction, Design and Human Value</b><span>December 2026</span></a></li>
+<li><a href="#first"><b style="font-weight:400">Ontology-Driven Applied AI: An Experience Engine for the Hospitality Industry</b><span>December 2026</span></a></li>
+</ol>
+</div></div>
+
+<!-- One section per article, newest first. A new article goes on top: give it its own ground color and turn its contents into its own picture. -->
+<article class="ess two2" id="second" aria-labelledby="a2">
+<div class="wrap"><p class="lab">Our second article asks</p>
+<h2 class="q" id="a2">When AI can design almost anything, what is still worth designing for humans?</h2>
+<p class="way">On the way</p></div>
+<div class="wallb"><ol class="wall"><li><a href="what-passes-between.html#copy">The copy won</a></li><li><a href="what-passes-between.html#sender">Same words, different sender</a></li><li><a href="what-passes-between.html#relations">Mondrian painted the space between things</a></li><li><a href="what-passes-between.html#signal">The light that everyone misread</a></li><li><a href="what-passes-between.html#sameness">Why everything starts to look alike</a></li><li><a href="what-passes-between.html#reasons">Rounded corners had a reason</a></li><li><a href="what-passes-between.html#hands">Ideas travel by people</a></li><li><a href="what-passes-between.html#room">The oldest interface in the room</a></li><li><a href="what-passes-between.html#claims"><span>What is still worth designing<svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#2A4FB8" stroke-width="4" d="M46 26C120 2 300 0 366 24C410 42 402 88 340 104C250 124 90 122 34 98C-8 78 -2 36 70 18C110 8 160 5 214 8"/></svg></span></a></li></ol></div>
+<div class="wrap far"><p class="lab">It arrives at</p>
+<p class="to">Machines will make the parts. What’s left to design is what passes between.</p>
+<p class="ttl">What Passes Between: Human-Computer Interaction, Design and Human Value<span>16 figures, 63 sources</span></p>
+<p class="rd"><a class="btn dk" href="what-passes-between.html">Read the article</a></p></div>
+</article>
+
+<article class="ess one" id="first" aria-labelledby="a1">
+<div class="wrap"><p class="lab">Our first article asks</p>
+<h2 class="q" id="a1">Would you believe that someone who loves the number π could live their entire life following it?</h2>
+<p class="way">On the way</p>
+<ol class="pies"><li><a href="ontology-driven-applied-ai.html#pi"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="1.5"/><path fill="#fff" d="M50 50V9A41 41 0 0 1 88.99 62.67Z"/></svg><span>The guest who orders by π</span></a></li><li><a href="ontology-driven-applied-ai.html#cork-section"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="1.5"/><path fill="#fff" d="M50 50V9A41 41 0 0 1 74.10 16.83Z"/></svg><span>One guest, three shapes</span></a></li><li><a href="ontology-driven-applied-ai.html#six"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="1.5"/><path fill="#fff" d="M50 50V9A41 41 0 0 1 74.10 83.17Z"/></svg><span>Six guests walk into a restaurant</span></a></li><li><a href="ontology-driven-applied-ai.html#empty"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="1.5"/><path fill="#fff" d="M50 50V9A41 41 0 0 1 74.10 16.83Z"/></svg><span>The empty set is hungry</span></a></li><li><a href="ontology-driven-applied-ai.html#engine"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="1.5"/><path fill="#fff" d="M50 50V9A41 41 0 0 1 50.00 91.00Z"/></svg><span>Give the machine the reasons</span></a></li><li><a href="ontology-driven-applied-ai.html#wrong"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="1.5"/><path fill="#fff" d="M50 50V9A41 41 0 1 1 25.90 16.83Z"/></svg><span>What would prove us wrong</span></a></li><li><a href="ontology-driven-applied-ai.html#next"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="1.5"/><path fill="#fff" d="M50 50V9A41 41 0 0 1 88.99 37.33Z"/></svg><span>What we found<small>Not written yet</small></span></a></li></ol></div>
+<div class="wrap far"><p class="lab">It arrives at</p>
+<p class="to">Nobody will ever read you the last digit of π, because there isn’t one. But anyone who knows the rule can tell you the next.</p>
+<p class="ttl">Ontology-Driven Applied AI: An Experience Engine for the Hospitality Industry<span>5 figures, 19 sources</span></p>
+<p class="rd"><a class="btn" href="ontology-driven-applied-ai.html">Read the article</a></p></div>
+</article>
+
+<div class="wrap nxt"><p>Think we’re wrong somewhere? <a href="mailto:bestshot_startup@proton.me?subject=Research">Write to us</a>, or see <a href="index.html">the program behind the articles</a>.</p>
+<small>Bestshot Research. Not peer reviewed.</small></div>
+</main>
+<footer><div class="wrap"><span>© 2026 Bestshot</span><nav aria-label="Footer"><a href="../index.html">Home</a><a href="../pricing/index.html">Pricing</a><a href="../investors/index.html">For Investors</a></nav></div></footer>
+</body>
+</html>
