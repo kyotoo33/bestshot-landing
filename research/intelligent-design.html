@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestshot · Intelligent Design</title>
+<meta name="claude:search" content="Interactive research article on intelligent design: whether a perfect fit shows that somebody meant it. The reader sorts five strange shapes, renames 150 words from a court case, weighs the evidence in The Probability of God, breeds a dinner table that becomes the cover, and tests four waiters’ reasons. At the end the page itself can be asked why. White journal pages, Newsreader type, flat yellow, red, blue and black fields. Also called an explorable explanation or visual essay.">
+<meta name="description" content="When something fits you perfectly, did anyone mean it? An article on intelligent design, The Probability of God, and what it takes for a dinner to be meant.">
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Satoshi";src:url(../fonts/satoshi-variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--ink:#111;--mut:#5B5B62;--hair:#DCDCDF;--blue:#2A4FB8;--red:#C23B2E;--yel:#F4C64E;--night:#050507;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Satoshi","Helvetica Neue",Arial,sans-serif;--pad:clamp(18px,4vw,48px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:#fff;color:var(--ink);font:400 19px/1.6 var(--serif);font-optical-sizing:auto;overflow-x:clip}
+a{color:inherit}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{width:min(1200px,100%);margin:0 auto;padding:0 var(--pad)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px)}
+
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--ink)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:56px}
+.top img{height:20px;width:auto;display:block}
+
+.hero{background:var(--yel);color:var(--ink);overflow:hidden;transition:background .4s,color .4s}
+.hero .g{padding-top:clamp(26px,4vw,52px)}
+.q{grid-column:1/10;font:400 clamp(35px,5.1vw,68px)/1.04 var(--serif);letter-spacing:-.022em;text-wrap:balance}
+.ti{grid-column:10/13;align-self:end;font:500 15px/1.45 var(--sans)}
+.ti h1{font:700 20px/1.25 var(--sans);letter-spacing:-.005em}
+.ti p{margin-top:8px}.ti .by{padding-top:10px;margin-top:12px;border-top:1px solid currentColor}
+.under{padding:10px 0 20px;font:500 14px/1.5 var(--sans)}
+
+section{padding-top:clamp(58px,8vw,112px)}
+.obj{grid-column:1/3;align-self:start}.obj svg{display:block;width:min(100%,168px);height:auto;margin-top:-6px}
+.main{grid-column:3/9}.side{grid-column:9/13;padding-top:8px}
+h2{font:500 clamp(34px,4.1vw,54px)/1.04 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.main p{margin-top:18px;max-width:64ch;text-wrap:pretty}
+.main h2+p{margin-top:24px}
+.main p.big{font-size:clamp(24px,2.4vw,31px);line-height:1.28;letter-spacing:-.01em}
+.after{padding-top:clamp(30px,4vw,48px)}
+.note{font:400 15px/1.5 var(--sans);color:#3c3c42;padding-top:12px;border-top:1px solid var(--ink)}
+.note+.note{margin-top:24px}
+.note b{display:block;color:var(--ink);font-weight:700}
+sup{white-space:nowrap;font:600 .62em/0 var(--sans);vertical-align:.5em;margin-left:1px}sup a{text-decoration:none;color:var(--blue);padding:4px 1px}
+figure sup a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+figure{margin-top:clamp(34px,4.6vw,60px)}
+.field{padding:clamp(24px,3.6vw,46px) 0 clamp(20px,2.6vw,32px)}
+.blue{background:var(--blue);color:#fff}.yel{background:var(--yel)}.red{background:var(--red);color:#fff}.night{background:var(--night);color:#fff}
+.plain{border-top:7px solid var(--ink);border-bottom:7px solid var(--ink)}
+figcaption{margin-top:clamp(20px,2.6vw,30px);padding-top:12px;border-top:1px solid currentColor;font:400 14px/1.5 var(--sans)}
+figcaption span{display:block;max-width:92ch}
+figcaption b{font-weight:700}
+.ft{font:500 clamp(25px,2.7vw,36px)/1.12 var(--serif);letter-spacing:-.015em}
+.fs{font:400 16px/1.5 var(--sans);margin-top:8px;max-width:54ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;font:700 15.5px/1.15 var(--sans);border:1.5px solid currentColor;border-radius:0;transition:background .15s,color .15s}
+.btn:disabled{opacity:.42;cursor:default}
+.bts{display:flex;flex-wrap:wrap;gap:10px}
+.blue .btn.p,.blue .btn[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.red .btn.p,.red .btn[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+.yel .btn[aria-pressed=true],.plain .btn.p,.plain .btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.night .btn[aria-pressed=true]{background:#fff;color:var(--night);border-color:#fff}
+
+/* nine */
+.cq{font:400 clamp(29px,3.9vw,52px)/1.12 var(--serif);letter-spacing:-.02em;grid-column:1/12;text-wrap:balance}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:clamp(30px,4vw,48px);font:400 15.5px/1.48 var(--sans)}
+th{text-align:left;font-weight:700;font-size:15px;padding:0 20px 10px 0;border-bottom:7px solid var(--ink)}
+td{vertical-align:top;padding:18px 20px 20px 0;border-bottom:1px solid var(--ink)}
+th:nth-child(1){width:19%}th:nth-child(2){width:28%}th:nth-child(4){width:24%}
+td:first-child{font:500 24px/1.15 var(--serif)}
+td:last-child{color:var(--red);font-weight:500}
+.end{background:var(--yel);margin-top:clamp(64px,8vw,112px);padding:clamp(48px,7vw,96px) 0}
+.refs{padding:clamp(34px,5vw,60px) 0;border-top:7px solid var(--ink);font:400 14.5px/1.5 var(--sans)}
+.refs h2{font:700 21px/1.2 var(--sans);letter-spacing:-.01em}
+.refs ol{columns:2;column-gap:44px;margin-top:18px;padding-left:1.7em}
+.refs li{break-inside:avoid;margin-bottom:10px;padding-left:4px}.refs a{text-underline-offset:2px}
+footer{border-top:1px solid var(--ink);padding:18px 0 32px;font:400 14px/1.5 var(--sans)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}footer nav{display:flex;gap:20px}footer nav a{padding:10px 0;margin:-10px 0}.home{display:flex;align-items:center;min-height:44px}.by a{text-underline-offset:3px;padding:8px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.things{display:flex}.things a{display:grid;place-items:center;width:44px;height:55px;border-bottom:3px solid transparent}
+.things svg{width:27px;height:27px}.things a:hover,.things a.on{border-color:var(--ink)}
+.lab{font:700 14px/1.4 var(--sans);margin-bottom:6px}
+#lay{height:clamp(230px,31vw,430px);margin-top:clamp(20px,3vw,40px)}
+#lay svg,#lay2 svg,#pen svg{display:block;width:100%;height:100%}
+.hero .ti h1{font:600 clamp(26px,2.5vw,33px)/1.05 var(--serif);letter-spacing:-.02em}
+.night .btn.p{background:#fff;color:var(--night);border-color:#fff}
+
+/* figure 1 */
+.sort{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:20px}
+#pic svg{display:block;width:100%;height:auto}
+#sq{font:400 clamp(22px,2.2vw,29px)/1.24 var(--serif);letter-spacing:-.01em;min-height:7.6em}
+.sort .bts{min-height:46px}
+#tally{list-style:none;display:flex;gap:8px;padding:0;margin-top:24px}
+#tally li{width:34px;height:34px;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 15px/1 var(--sans)}
+#tally .y{background:var(--ink);color:#fff}
+
+/* figure 2 */
+.rep{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:20px}
+.rep p{font:500 16px/1.4 var(--sans);flex:1 1 260px}
+#words{margin-top:24px;font:400 clamp(16px,2.05vw,28px)/1.24 var(--serif);letter-spacing:-.01em;text-wrap:wrap}
+#words span{opacity:.72}#words .z{opacity:1;font-weight:600}
+
+/* figure 3 */
+.pre{margin-top:20px}
+.sum{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(20px,3.4vw,52px);margin-top:24px;align-items:end}
+.rw{display:grid;grid-template-columns:minmax(0,1.25fr) 250px minmax(0,1.5fr);gap:18px;align-items:center;border-top:1px solid rgba(255,255,255,.45);min-height:56px;font:500 16px/1.25 var(--sans)}
+.rw:last-child{border-bottom:1px solid rgba(255,255,255,.45)}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.sc button{height:46px;text-align:center;font:600 15px/1 var(--sans);border-bottom:3px solid transparent}
+.sc button:hover{border-color:rgba(255,255,255,.6)}
+.sc button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 66px;gap:10px;align-items:center;font:700 15px/1 var(--sans);text-align:right}
+.br i{display:block;height:22px;position:relative;border-left:1.5px solid #fff}.br i b{position:absolute;inset:0 auto 0 0;background:var(--yel);transition:width .35s}
+.rw.no span:first-child{text-decoration:line-through;text-decoration-thickness:2px}.rw.no>span+span{grid-column:2/4;font-weight:400}
+#tot{font:300 clamp(66px,7.6vw,112px)/.9 var(--serif);letter-spacing:-.05em}#tots{font:400 15px/1.45 var(--sans);margin-top:14px;min-height:5.8em}
+
+/* figure 4 */
+#pen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.1vw,16px);margin-top:20px}
+#pen button{display:block;aspect-ratio:3/2;border:2px solid var(--ink);overflow:hidden;position:relative}
+#pen button:hover{outline:5px solid var(--ink);outline-offset:0}
+#pen .me{border-width:7px}
+#pen.one{grid-template-columns:minmax(0,1fr)}#pen .last{overflow:hidden;aspect-ratio:5/2;border:2px solid var(--ink)}
+
+/* figure 5 */
+.wait{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:28px 0 24px;border-top:1px solid rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.5)}
+.wt{padding:18px clamp(12px,1.6vw,22px) 20px;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:14px;align-content:start}
+.wt+.wt{border-left:1px solid rgba(255,255,255,.3)}.wt:first-child{padding-left:0}.wt:last-child{padding-right:0}
+.wt h3{font:500 clamp(25px,2.3vw,31px)/1.06 var(--serif);letter-spacing:-.015em}
+.wt p{font:400 16px/1.42 var(--sans)}.wt .btn{justify-self:start}.wt .an{font:400 21px/1.24 var(--serif);min-height:5em}
+.wt .mt{font:600 14px/1.4 var(--sans)}.wt .mt i{display:block;height:10px;margin-top:8px;border:1px solid #fff;position:relative}.wt .mt i b{position:absolute;inset:0 auto 0 0;background:#fff;transition:width .4s,background .4s}
+#wsay{min-height:2.3em}
+
+/* the end, and asking */
+.end{padding-bottom:clamp(48px,7vw,96px)}
+.end .cq{grid-column:1/13;font-size:clamp(40px,6.7vw,94px);line-height:.98;letter-spacing:-.036em}
+.mine{grid-column:1/7;margin-top:clamp(30px,4vw,56px)}#lay2{aspect-ratio:3/2;border:2px solid var(--ink)}.mine .lab{margin-top:10px;font-weight:500}
+.doit{grid-column:7/13;margin-top:clamp(30px,4vw,56px)}.doit p{font-size:clamp(20px,1.8vw,24px);line-height:1.38}.doit .btn{margin-top:22px;min-height:58px;padding:0 28px;font-size:18px}.doit .fs{font:400 16px/1.5 var(--sans);margin-top:14px}
+.end .btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.unread{margin-top:12px;max-width:86ch}
+#bar{position:fixed;inset:auto 0 0 0;z-index:20;background:#fff;color:var(--ink);border-top:7px solid var(--ink);padding:16px 0 18px}
+#bar .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 40px}
+#aq{font:700 15px/1.4 var(--sans)}#aa{font:400 clamp(20px,2vw,27px)/1.22 var(--serif);letter-spacing:-.01em;margin-top:4px;max-width:52ch}
+.bs{flex:none;display:flex;align-items:center;gap:18px;font:500 15px/1.3 var(--sans)}
+.ask main{padding-bottom:0}.ask footer{padding-bottom:210px}
+.ask [data-q]{outline:2px dashed currentColor;outline-offset:6px;cursor:help}
+.ask #lay[data-q],.ask .in{outline-offset:-4px}.ask .in{outline-offset:3px;display:inline-block}
+.ask [data-q].got{outline-style:solid}
+figcaption span.in{display:inline}
+
+@media(max-width:940px){
+.q,.ti,.main,.side,.cq{grid-column:1/-1}.obj{grid-column:1/-1;margin-bottom:22px}.obj svg{width:104px;margin:0}
+.ti{margin-top:22px}.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 28px;padding-top:30px}.note+.note{margin-top:0}
+.sum{grid-template-columns:minmax(0,1fr)}#tots{min-height:0}
+.wait{grid-template-columns:repeat(2,minmax(0,1fr))}.wt:nth-child(odd){padding-left:0;border-left:0}.wt:nth-child(even){padding-right:0}.wt:nth-child(n+3){border-top:1px solid rgba(255,255,255,.3)}
+}
+@media(max-width:860px){
+table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--ink);padding:20px 0}tbody tr:first-child{border-top:7px solid var(--ink)}
+td,td:first-child{width:auto;border:0;padding:0}td+td{margin-top:12px}td[data-l]::before{content:attr(data-l);display:block;font-weight:700;color:var(--ink)}
+}
+@media(max-width:700px){
+body{font-size:18px}.top img{height:17px}.things a{width:clamp(31px,9.6vw,40px)}.things svg{width:23px;height:23px}
+.sort{grid-template-columns:minmax(0,1fr)}#sq{min-height:6.4em}
+.refs ol{columns:1}
+.rw{grid-template-columns:minmax(0,1fr) 92px;gap:4px 12px;padding:12px 0 6px}.rw>span:first-child{grid-column:1}.rw .sc{grid-column:1/3;grid-row:2}.rw .br{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr)}.rw .br i{display:none}
+.rw.no>span+span{grid-column:1/3}
+.mine,.doit{grid-column:1/13}
+#bar .wrap{flex-direction:column;align-items:stretch}.bs{justify-content:space-between}.ask footer{padding-bottom:300px}
+}
+@media(max-width:520px){
+.wait{grid-template-columns:minmax(0,1fr)}.wt:nth-child(n){padding:20px 0;border-left:0}.wt+.wt{border-top:1px solid rgba(255,255,255,.3)}.wt .an{min-height:3.8em}
+#pen{gap:6px}#pen .me{border-width:5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="../index.html" aria-label="Bestshot home"><img src="../img/logo.svg" alt="Bestshot"></a>
+<nav class="things" aria-label="Sections"><a href="#watch" aria-label="The watch on the heath"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#2A4FB8"/><circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-width="3"/></svg></a><a href="#name" aria-label="What the name means"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4 92H96L50 8Z" fill="#C23B2E"/><path d="M50 8L64 92" stroke="#fff" stroke-width="3"/></svg></a><a href="#weight" aria-label="Weighing it"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M31 36H69L78 95H22Z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M27 64H73L78 95H22Z" fill="#111"/><path d="M32 30A18 22 0 0 1 68 30Z" fill="#111"/><path d="M43 19h.1M50 14h.1M57 19h.1" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></a><a href="#table" aria-label="Nobody laid this table"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 90V52C-2 40 8 16 30 16H70C92 16 102 40 90 52V90Z" fill="#F4C64E"/><path d="M34 34L28 52M52 34L46 52M70 34L64 52" stroke="#111" stroke-width="4"/></svg></a><a href="#why" aria-label="Ask it why"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 97V52M34 5V34Q34 50 50 50T66 34V5M50 5V48" fill="none" stroke="#2A4FB8" stroke-width="8"/></svg></a><a href="#wrong" aria-label="What we’d have to show"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 44H62V96H38Z" fill="#C23B2E"/><path d="M50 4C62 18 62 34 50 38C38 34 38 18 50 4Z" fill="#F4C64E"/><path d="M50 32V44" stroke="#111" stroke-width="3"/></svg></a></nav>
+</div></header>
+
+<main>
+<div class="hero" id="cover">
+<div class="wrap g">
+<p class="q" data-q="Why does the page open with a question?" data-a="So that you know what to disagree with. If we already had the answer, this line would be a slogan.">When something fits you perfectly, did anyone mean it?</p>
+<div class="ti"><h1 data-q="Why keep a title that already belongs to an argument?" data-a="Because the article is about those two words. If it were only about menus, it would be called something else.">Intelligent Design</h1><p>On a watch, a court case, a number for God, and dinner</p><p class="by"><a href="articles.html">Bestshot Research</a><br>December 2026</p></div>
+</div>
+<div id="lay" role="img" aria-label="A dinner table seen from above" data-q="Why is the table laid like that?" data-a="No reason. Dice laid it."></div>
+<div class="wrap"><p class="under" id="laytip">The cloth is ours. Dice laid everything else a moment ago, and they’ll do it differently for the next reader.</p></div>
+</div>
+
+<section id="watch">
+<div class="wrap g">
+<div class="obj" data-q="Why a plate, where the first article had a number?" data-a="The six sections are six things on a dinner table. Add a seventh section and we’d have to find the pepper."><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#2A4FB8"/><circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-width="3"/></svg></div>
+<div class="main">
+<h2>The watch on the heath</h2>
+<p>In 1802 the clergyman William Paley asked his readers to imagine crossing a heath. Kick a stone, and for all you know it has always been there. Find a watch, and that answer won’t do. Its parts work together too well, so “the watch must have had a maker.”<sup><a href="#r1" aria-label="Source 1">1</a></sup> Nature is full of parts that work together, he went on, so nature must have a maker too.</p>
+<p>The feeling is older than Paley, and we use it every day. The table by the window is free, the music is low, and the soup is just what you wanted. Somebody thought of me.</p>
+<p>So before anyone argues about the universe, try the instinct on something smaller.</p>
+</div>
+<aside class="side">
+<div class="note"><b>One man had already objected</b>David Hume died in 1776, but he left a reply in a drawer. Admire a ship and you’ll think its carpenter a genius, until you learn how many ships came before it. Perhaps, says a character in his <i>Dialogues</i>, “many worlds might have been botched and bungled” before this one.<sup><a href="#r2" aria-label="Source 2">2</a></sup></div>
+</aside>
+</div>
+<figure class="field plain"><div class="wrap">
+<p class="ft" data-q="Why is this figure in black and white?" data-a="Color would have given hints. If all five had come in the same colors, we’d have used them.">Did somebody shape this?</p>
+<div class="sort">
+<div id="pic" role="img" aria-label=""></div>
+<div>
+<p class="lab" id="sn"></p>
+<p id="sq" aria-live="polite"></p>
+<div class="bts" id="sb"><button class="btn" id="s1">Somebody did</button><button class="btn" id="s0">Nobody did</button></div>
+<div class="bts" id="sc" hidden><button class="btn p" id="sx">Next</button></div>
+<ol id="tally" aria-label="Your answers"></ol>
+</div>
+</div>
+<figcaption><span><b>Figure 1.</b> Our own sketches of five real things: stone columns,<sup><a href="#r3" aria-label="Source 3">3</a></sup> a garden,<sup><a href="#r4" aria-label="Source 4">4</a></sup> an antenna,<sup><a href="#r5" aria-label="Source 5">5</a></sup> a record in string<sup><a href="#r6" aria-label="Source 6">6</a></sup> and a living network.<sup><a href="#r7" aria-label="Source 7">7</a></sup> They show the kind of shape, and none is a measured drawing.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">Some things look meant and weren’t. Some were meant and look like an accident.</p>
+</div>
+</div>
+</section>
+
+<section id="name">
+<div class="wrap g">
+<div class="obj" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4 92H96L50 8Z" fill="#C23B2E"/><path d="M50 8L64 92" stroke="#fff" stroke-width="3"/></svg></div>
+<div class="main">
+<h2>What the name means</h2>
+<p>The two words in our title are taken. Today “intelligent design” usually names one claim: that certain features of the universe and of living things, as its supporters put it, “are best explained by an intelligent cause, not an undirected process such as natural selection.”<sup><a href="#r8" aria-label="Source 8">8</a></sup></p>
+<p>In 2004 the school board of Dover, Pennsylvania, voted to have it mentioned in biology class. Parents sued. In December 2005 a federal judge, John E. Jones III, ruled that the policy broke the Constitution’s rule against establishing religion, and that intelligent design is “a mere re-labeling of creationism, and not a scientific theory.”<sup><a href="#r9" aria-label="Source 9">9</a></sup></p>
+<p>“Re-labeling” was meant literally. The court had the drafts of a textbook.</p>
+</div>
+<aside class="side">
+<div class="note"><b>So why use it?</b>Because the two words deserve a better question than the one they’re stuck with. We’d like to know what would make a design intelligent, and dinner is a good place to look. Nothing in this article is evidence about how life began.</div>
+</aside>
+</div>
+<figure class="field red"><div class="wrap">
+<p class="ft" data-q="Why is this one red?" data-a="It’s the only section with a court case in it. No court case, no red.">Find and replace</p>
+<div class="rep"><button class="btn p" id="rb">Replace all</button><p id="rs" aria-live="polite">The early drafts: “creation” and its relatives, about 150 times.</p></div>
+<div id="words" role="img" aria-label="The replaced words, 150 of them" data-q="Why 150 words?" data-a="The court counted approximately 150. If it had counted 90, you’d see 90."></div>
+<figcaption><span><b>Figure 2.</b> One word here for each word there. In 1987 the Supreme Court ruled that creation science couldn’t be taught in public school science classes. Shortly afterwards, the Dover court found, about 150 uses of “creation” words in the drafts of <i>Of Pandas and People</i> were “deliberately and systematically replaced with the phrase ID.”<sup><a href="#r9" aria-label="Source 9">9</a></sup> The definition stayed the same. The words shown are ours, not a page of the book.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">A new name is not a new reason.</p>
+<p>The judge was just as clear about what he hadn’t decided. The arguments for design “may be true, a proposition on which the Court takes no position.”<sup><a href="#r9" aria-label="Source 9">9</a></sup> This article takes none either.</p>
+<p>It also isn’t a match between two teams. In a large US survey published in 2025, 47% said that humans evolved and that God or a higher power guided or allowed it. Another 33% said humans evolved with no such role, and 17% that humans have always been as they are.<sup><a href="#r10" aria-label="Source 10">10</a></sup></p>
+</div>
+</div>
+</section>
+
+<section id="weight">
+<div class="wrap g">
+<div class="obj" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M31 36H69L78 95H22Z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M27 64H73L78 95H22Z" fill="#111"/><path d="M32 30A18 22 0 0 1 68 30Z" fill="#111"/><path d="M43 19h.1M50 14h.1M57 19h.1" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div class="main">
+<h2>Weighing it</h2>
+<p>Stephen Unwin, a physicist who went to work in risk,<sup><a href="#r11" aria-label="Source 11">11</a></sup> tried something braver than an argument. In <i>The Probability of God</i>, from 2003, he does a sum. Start at 50%, because you don’t know. Then take six kinds of evidence, one at a time, and ask of each: how much likelier is this if God exists than if not?</p>
+<p>Ten times likelier counts 10. Equally likely counts 1. Ten times less likely counts 0.1. The rule for combining them goes back to another clergyman, Thomas Bayes. Unwin arrives at 67%.<sup><a href="#r12" aria-label="Source 12">12</a></sup></p>
+</div>
+<aside class="side">
+<div class="note"><b>In symbols</b>Odds after = odds before × weight. At 50% the odds are 1 to 1. Unwin’s six weights multiply to 2, so the odds end at 2 to 1, which is 67%.</div>
+</aside>
+</div>
+<figure class="field blue"><div class="wrap">
+<p class="ft">Set the weights yourself</p>
+<p class="fs">Start from a reader’s weights, or from none, and change any of them.</p>
+<div class="bts pre" id="pre"></div>
+<div class="sum">
+<div class="rowz" id="rowz"></div>
+<div class="tot"><p class="lab">Your number</p><p id="tot" aria-live="polite"></p><p id="tots"></p></div>
+</div>
+<figcaption><span><b>Figure 3.</b> The six kinds of evidence and the weights are as reported by a reviewer at Harvard,<sup><a href="#r12" aria-label="Source 12">12</a></sup> by Michael Shermer<sup><a href="#r13" aria-label="Source 13">13</a></sup> and by Joe Carter.<sup><a href="#r14" aria-label="Source 14">14</a></sup> The short wording is ours. The scale is Unwin’s.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big" data-q="Why this typeface?" data-a="Because the first two articles use it. If they didn’t, we’d probably have picked it anyway, so that can’t be the real reason. We like it.">The sum tells you what follows from your weights. It can’t tell you the weights.</p>
+<p>Three readers, one rule. Carter, writing in a Christian magazine, reaches 99%.<sup><a href="#r14" aria-label="Source 14">14</a></sup> Unwin gets 67%. Shermer, a professional skeptic, reports 2%.<sup><a href="#r13" aria-label="Source 13">13</a></sup> When we multiplied the weights Shermer printed, we got 0.025%, about 80 times less than he says. We may be missing a step he didn’t print. Either way, nothing in the method raised its hand.</p>
+<p>Now look at what isn’t on the list. The book leaves out the watch on the heath. According to Shermer, Unwin sets intelligent design aside because it “is not the sort of evidence that points in either direction, for or against.”<sup><a href="#r13" aria-label="Source 13">13</a></sup> In his own terms, that’s a weight of 1.</p>
+<p>So a book that puts a number on God gives the look of design no vote at all. That’s worth understanding, whatever number you reached.</p>
+</div>
+<aside class="side">
+<div class="note"><b>Your start matters too</b>Keep Unwin’s weights and begin at 10%, and you end at 18%. Begin at 75%, and you end at 86%.<sup><a href="#r12" aria-label="Source 12">12</a></sup></div>
+</aside>
+</div>
+</section>
+
+<section id="table">
+<div class="wrap g">
+<div class="obj" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 90V52C-2 40 8 16 30 16H70C92 16 102 40 90 52V90Z" fill="#F4C64E"/><path d="M34 34L28 52M52 34L46 52M70 34L64 52" stroke="#111" stroke-width="4"/></svg></div>
+<div class="main">
+<h2>Nobody laid this table</h2>
+<p>A clue counts only when it’s likelier in one story than in the other. Wet streets are good evidence of rain, except in a town that washes its streets every morning.</p>
+<p>So is a perfect fit likelier when somebody meant it? That depends on whether anything else produces perfect fits. Something does, and breeders knew it first. Darwin, writing about pigeons and cattle, put it in a line: “nature gives successive variations; man adds them up.”<sup><a href="#r15" aria-label="Source 15">15</a></sup></p>
+<p>You try. The table at the top of this page was laid by dice. Here it is again in the middle, with eight copies, each a little wrong.</p>
+</div>
+</div>
+<figure class="field yel"><div class="wrap">
+<p class="ft" id="bt" aria-live="polite"></p>
+<div id="pen"></div>
+<div class="rep"><button class="btn" id="br">Throw the dice again</button><p id="bs"></p></div>
+<figcaption><span><b>Figure 4.</b> <span class="in" data-q="Why eight rounds?" data-a="Long enough to forget the first table, short enough to finish. Seven would have done just as well, so don’t look for more in it.">Eight rounds.</span> Each new table copies the one you kept and changes two to four settings at random. Nothing in the program knows what a good table is.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">It suits you, and it was never anybody’s idea.</p>
+<p>You did the choosing, so there was a mind here. But it never drew a table, didn’t need a plan, and couldn’t have said in round one where round eight would end. In nature nobody visible does the choosing. Some variations live to be copied and some don’t.</p>
+<p>That doesn’t settle whether God stands behind the process, and plenty of believers think so. It settles something smaller. Since fits turn up with a plan and without one, a fit alone hardly moves the scale. We’d give it a 1.</p>
+</div>
+<aside class="side">
+<div class="note"><b>Luck didn’t do it either</b><span id="ways"></span></div>
+</aside>
+</div>
+</section>
+
+<section id="why">
+<div class="wrap g">
+<div class="obj" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 97V52M34 5V34Q34 50 50 50T66 34V5M50 5V48" fill="none" stroke="#2A4FB8" stroke-width="8"/></svg></div>
+<div class="main">
+<h2>Ask it why</h2>
+<p>A menu can be bred like that table. Show the dishes, keep what gets ordered, drop what doesn’t. After enough dinners the fit may be uncanny. Then ask why the soup is on top, and the only true answer is that it was ordered.</p>
+<p>So ask for a reason? Careful. Reasons are easy to make. In a Swedish supermarket, researchers let 180 shoppers choose between two jams, or two teas, and then secretly swapped the jars. No more than a third of the swaps were noticed.<sup><a href="#r16" aria-label="Source 16">16</a></sup> The rest went on to explain a choice they hadn’t made. Machines do it too: a language model’s account of its own steps “can systematically misrepresent the true reason” for its answer.<sup><a href="#r17" aria-label="Source 17">17</a></sup></p>
+<p>There’s a better test than listening. Take the reason away, and watch the answer.</p>
+</div>
+<aside class="side">
+<div class="note"><b>A thermostat passes</b>Take away the cold and the heating stops. So this test doesn’t find a mind, or a soul. It finds out whether the reason you were given is the one doing the work. A guest can check that from a chair.</div>
+</aside>
+</div>
+<figure class="field night"><div class="wrap">
+<p class="ft" data-q="Why is it dark in here?" data-a="These four work the dinner shift. If they worked lunch, this would be white.">Four waiters, four perfect suggestions</p>
+<p class="fs">Every dish fits you. Every reason sounds good. Pull each reason out and see what the waiter does.</p>
+<div class="wait" id="wait"></div>
+<p class="ft" id="wsay" aria-live="polite"></p>
+<figcaption><span><b>Figure 5.</b> The waiters are invented and so are their weights: a fit counts 1, a dish that moves with its reason counts 10, and a dish that stays put counts 0.1. If you disagree, you know how: Figure 3 is still open. A dish can also stay for a second good reason. Ask for that one, and pull it too.</span></figcaption>
+</div></figure>
+<div class="wrap g after">
+<div class="main">
+<p class="big">Good fit, weight 1. A reason that moves the answer, weight 10.</p>
+<p>That’s our definition, and it’s smaller than Paley’s. We’d call a design intelligent when it can tell you why it’s like this, and when it would be different if the why were different. Somebody meant it, and you can hold them to it.</p>
+</div>
+</div>
+</section>
+
+<section id="wrong">
+<div class="wrap g">
+<div class="obj" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 44H62V96H38Z" fill="#C23B2E"/><path d="M50 4C62 18 62 34 50 38C38 34 38 18 50 4Z" fill="#F4C64E"/><path d="M50 32V44" stroke="#111" stroke-width="3"/></svg></div>
+<div class="main">
+<h2>What we’d have to show</h2>
+<p>It gives us a rule for the engine we’re building at Bestshot. Every suggestion carries its reason, and when the reason goes, the suggestion goes with it. That’s a rule we’ve set, not a result. No restaurant has tested any of this yet.</p>
+</div>
+</div>
+<div class="wrap">
+<table><thead><tr><th scope="col">Idea</th><th scope="col">What we believe</th><th scope="col">How we’d test it</th><th scope="col" data-q="Why say how we could be wrong?" data-a="Because we have no results. When we have some they’ll replace this column, whichever way they went.">We’re wrong if</th></tr></thead><tbody>
+<tr><td>Honest reasons</td><td data-l="What we believe">The reason on the screen can be the one that did the work.</td><td data-l="How we’d test it">Remove each stated reason, run the same dinner again, and count how often the dish changes.</td><td data-l="We’re wrong if">The dish usually stays when its only reason is gone.</td></tr>
+<tr><td>Reasons you can pull</td><td data-l="What we believe">Guests judge a suggestion better when they can change its reason and watch.</td><td data-l="How we’d test it">Same dishes, same guests, with and without a reason they can switch off. Include some bad suggestions.</td><td data-l="We’re wrong if">They accept the bad ones just as often.</td></tr>
+<tr><td>The strange night</td><td data-l="What we believe">A menu bred on past orders fits ordinary nights. Reasons help on the others.</td><td data-l="How we’d test it">Compare the two during a heat wave, a holiday and a power cut.</td><td data-l="We’re wrong if">The bred menu does just as well.</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<div class="end" id="end">
+<div class="wrap g">
+<p class="cq">Intelligent design is a dinner you can ask why.</p>
+<div class="mine"><div id="lay2" role="img" aria-label="The table on the cover"></div><p class="lab" id="mine"></p></div>
+<div class="doit"><p>It would be odd to end there and not let you try. Somebody designed this page. Press the button, then press anything with a dashed line, and it’ll tell you its reason and what would have changed it.</p>
+<button class="btn p" id="ask" aria-pressed="false">Ask this page why</button>
+<p class="fs">One thing on the page can’t answer. You’ll know it when you reach it.</p></div>
+</div>
+</div>
+
+<div class="refs"><div class="wrap">
+<h2>Sources, and what we didn’t read</h2>
+<p class="unread">We couldn’t get hold of <i>The Probability of God</i> itself. What we say about it rests on three people who read it and agree on its six weights and its 67%, and on its publisher’s page. That Unwin sets intelligent design aside comes from Shermer; the Harvard review says the same of the “watchmaker” argument. Of the court’s opinion we read the parts used here. Of the studies on antennas, networks and language models we read the abstracts.</p>
+<ol>
+<li id="r1">Paley, W. (1802). <a href="https://courses.lumenlearning.com/suny-oneonta-classicreadings/chapter/william-paley-on-the-teleological-argument/">Natural Theology</a>, chapter 1.</li>
+<li id="r2">Hume, D. (1779). <a href="https://davidhume.org/texts/d/5">Dialogues Concerning Natural Religion</a>, part 5. The speaker is Philo.</li>
+<li id="r3">US National Park Service. <a href="https://www.nps.gov/subjects/volcanoes/columnar-jointing.htm">Columnar jointing</a>.</li>
+<li id="r4">Smarthistory. <a href="https://smarthistory.org/ryoanji-peaceful-dragon-temple">Ryōanji (Peaceful Dragon Temple)</a>.</li>
+<li id="r5">Hornby, G. S., Lohn, J. D. and Linden, D. S. (2011). <a href="https://gpbib.cs.ucl.ac.uk/gp-html/Hornby_2011_EC.html">Computer-automated evolution of an X-band antenna for NASA’s Space Technology 5 mission</a>. <i>Evolutionary Computation</i>, 19(1), 1-23. Abstract.</li>
+<li id="r6">Freiberger, M. (2005). <a href="https://plus.maths.org/not-just-knots-secrets-khipu">Not just knots: the secrets of khipu</a>. <i>Plus Magazine</i>.</li>
+<li id="r7">Tero, A. and others (2010). <a href="https://ora.ox.ac.uk/objects/uuid:01616eb5-3b21-4848-8b63-f909f34a83cc">Rules for biologically inspired adaptive network design</a>. <i>Science</i>, 327, 439-442. Abstract.</li>
+<li id="r8">Center for Science and Culture, Discovery Institute. <a href="https://intelligentdesign.org/whatisid/">What is intelligent design?</a> The institute promotes the idea.</li>
+<li id="r9"><i>Kitzmiller v. Dover Area School District</i>, <a href="https://www.pamd.uscourts.gov/sites/pamd/files/kitzmiller_342.pdf">memorandum opinion</a>, US District Court, Middle District of Pennsylvania, December 20, 2005. Quotations from pages 32, 43 and 64.</li>
+<li id="r10">Pew Research Center (2025). <a href="https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/">Religious and spiritual beliefs</a>. Religious Landscape Study.</li>
+<li id="r11">Penguin Random House. <a href="https://www.penguinrandomhouse.com/books/181850/the-probability-of-god-by-stephen-d-unwin-phd">The Probability of God</a> by Stephen D. Unwin. Publisher’s page.</li>
+<li id="r12">Harvard IQSS, Social Science Statistics Blog. <a href="https://blogs.iq.harvard.edu/book_review_the_1">Book review: The Probability of God</a>.</li>
+<li id="r13">Shermer, M. (2004). <a href="https://michaelshermer.com/sciam-columns/gods-number-is-up/">God’s number is up</a>. <i>Scientific American</i>. The product of his weights was computed for this article.</li>
+<li id="r14">Carter, J. (2010). <a href="https://firstthings.com/the-probability-of-god/">The probability of God</a>. <i>First Things</i>.</li>
+<li id="r15">Darwin, C. (1859). <a href="https://www.marxists.org/reference/archive/darwin/works/origins/ch01.htm">On the Origin of Species</a>, chapter 1.</li>
+<li id="r16">Hall, L. and others (2010). <a href="https://www.lucs.lu.se/fileadmin/user_upload/lucs/2011/01/Hall-et-al.-2010-Magic-at-the-Marketplace-Choice-Blindness-for-the-Taste-of-Jam-and-the-Smell-of-Tea.pdf">Magic at the marketplace: choice blindness for the taste of jam and the smell of tea</a>. <i>Cognition</i>, 117, 54-61.</li>
+<li id="r17">Turpin, M. and others (2023). <a href="https://arxiv.org/abs/2305.04388v2">Language models don’t always say what they think</a>. arXiv:2305.04388. Abstract.</li>
+</ol></div></div>
+</main>
+
+<div id="bar" hidden role="region" aria-label="Ask this page why"><div class="wrap"><div aria-live="polite"><p id="aq"></p><p id="aa"></p></div><div class="bs"><span id="an"></span><button class="btn" id="ax">Stop asking</button></div></div></div>
+<footer><div class="wrap"><span>Bestshot Research, December 2026. Not peer reviewed.</span><nav aria-label="Footer"><a href="../index.html">Home</a><a href="index.html">For Research</a><a href="articles.html">Articles</a></nav></div></footer>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = (n) => Math.floor(Math.random() * n);
+
+/* ---------- Tables. A table is a list of settings, and laid() draws one at any size ---------- */
+const C = ['#F4C64E', '#FFFFFF', '#2A4FB8', '#C23B2E', '#050507'];
+const on = (c) => (c === '#F4C64E' || c === '#FFFFFF' ? '#111' : '#fff');
+const SET = { cloth: 5, places: 5, order: 5, size: 3, rim: 4, plate: 5, food: 7, foodc: 5, glass: 4, glassc: 5, tools: 6, napkin: 4, napc: 5, tilt: 5, crumbs: 3 };
+const KEYS = Object.keys(SET), WAYS = KEYS.reduce((a, k) => a * SET[k], 1);
+const dice = () => Object.fromEntries(KEYS.map((k) => [k, k === 'cloth' ? 0 : rnd(SET[k])]));
+
+function laid(g, W, H) {
+  const cl = C[g.cloth], n = g.places + 2, ink = on(cl);
+  const two = n > 3 && W / n < H * .42, cols = two ? Math.ceil(n / 2) : n; /* a short table seats people on both sides */
+  const R = Math.min(H * (two ? .185 : .34), W / (cols * 2.95)) * [.74, .87, 1][g.size];
+  /* a thing the same color as what it lies on is drawn as an outline */
+  const F = (c, under, w = 2.4) => (c === under ? `fill="none" stroke="${on(under)}" stroke-width="${w}"` : `fill="${c}"`);
+  const line = (w) => `fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="square"`;
+  const f = (x) => x.toFixed(1), pc = C[g.plate], fc = C[g.foodc];
+  let s = `<rect width="${W}" height="${H}" fill="${cl}"/>`;
+  if (g.crumbs) for (let i = 0; i < g.crumbs * 9; i++) { const a = (i * 137.5 * Math.PI) / 180, q = Math.sqrt((i + 1) / 19); s += `<circle cx="${f(W / 2 + Math.cos(a) * W * .47 * q)}" cy="${f(H / 2 + Math.sin(a) * H * .46 * q)}" r="${f(H * .008)}" fill="${ink}"/>`; }
+  for (let i = 0; i < n; i++) {
+    const m = two && i >= cols ? n - cols : cols, j = two ? i % cols : i, e = H * (two ? .5 : 1);
+    const u = (j - (m - 1) / 2) / ((m - 1) / 2), k = (m - 1) / cols;
+    let x = W / 2 + u * W / 2 * k, y = two ? H * (i < cols ? .28 : .74) : H / 2;
+    if (g.order === 1) y += (j % 2 ? 1 : -1) * e * .13;
+    if (g.order === 2) y += (u * u - .5) * e * .2;
+    if (g.order === 3) y += u * e * .15;
+    if (g.order === 4) x = W / 2 + u * Math.min(W / 2 * k, R * 1.25 * (m - 1) / 2);
+    let p = '';
+    const nk = [0, 1, 2, 3][g.napkin], a = R * .98;
+    if (nk === 1) p += `<rect x="${f(-a)}" y="${f(-a)}" width="${f(a * 2)}" height="${f(a * 2)}" ${F(C[g.napc], cl)}/>`;
+    if (nk === 2) p += `<path d="M${f(-a * 1.35)} ${f(a)}H${f(a * 1.35)}L0 ${f(-a * 1.3)}Z" ${F(C[g.napc], cl)}/>`;
+    if (nk === 3) p += `<rect x="${f(-a * .3)}" y="${f(-a * 1.32)}" width="${f(a * .6)}" height="${f(a * 2.64)}" ${F(C[g.napc], cl)}/>`;
+    const w = Math.max(1.6, R * .055), T = R * .82, L = -R * 1.17, r = R * 1.17;
+    const fork = (q) => `<path d="M${f(q)} ${f(T)}V${f(-T * .2)}M${f(q - R * .09)} ${f(-T)}V${f(-T * .3)}H${f(q + R * .09)}V${f(-T)}M${f(q)} ${f(-T)}V${f(-T * .3)}" ${line(w)}/>`;
+    const knife = (q) => `<path d="M${f(q)} ${f(T)}V${f(-T)}" ${line(w * 1.9)}/>`;
+    const spoon = (q) => `<path d="M${f(q)} ${f(T)}V${f(-T * .4)}" ${line(w)}/><ellipse cx="${f(q)}" cy="${f(-T * .72)}" rx="${f(R * .1)}" ry="${f(R * .19)}" fill="${ink}"/>`;
+    if (g.tools === 1) p += fork(L) + knife(r);
+    if (g.tools === 2) p += fork(L);
+    if (g.tools === 3) p += spoon(r);
+    if (g.tools === 4) p += `<path d="M${f(r)} ${f(T)}L${f(r - R * .02)} ${f(-T)}M${f(r + R * .12)} ${f(T)}L${f(r + R * .02)} ${f(-T)}" ${line(w)}/>`;
+    if (g.tools === 5) p += knife(L) + spoon(r);
+    const under = nk && !(C[g.napc] === cl) ? C[g.napc] : cl;
+    p += `<circle r="${f(R)}" ${F(pc, under)}/>`;
+    const pi = on(pc);
+    if (g.rim === 1) p += `<circle r="${f(R * .74)}" fill="none" stroke="${pi}" stroke-width="${f(w * .7)}"/>`;
+    if (g.rim === 2) p += `<circle r="${f(R * .88)}" fill="none" stroke="${pi}" stroke-width="${f(w * 2.2)}"/>`;
+    if (g.rim === 3) p += `<path d="M${f(-R)} 0A${f(R)} ${f(R)} 0 0 0 ${f(R)} 0Z" ${F(C[(g.plate + 2) % 5], pc)}/>`;
+    const q = R * .46, fx = F(fc, pc, 2);
+    if (g.food === 1) p += `<circle r="${f(q)}" ${fx}/>`;
+    if (g.food === 2) p += `<path d="M${f(-q)} ${f(q * .3)}A${f(q)} ${f(q)} 0 0 1 ${f(q)} ${f(q * .3)}Z" ${fx}/>`;
+    if (g.food === 3) p += [[-.55, .35], [.5, .45], [0, -.5]].map(([m, o]) => `<circle cx="${f(m * q)}" cy="${f(o * q)}" r="${f(q * .42)}" ${fx}/>`).join('');
+    if (g.food === 4) p += `<path d="M0 ${f(q)}L${f(q * .8)} ${f(-q * .8)}A${f(q * 1.2)} ${f(q * 1.2)} 0 0 0 ${f(-q * .8)} ${f(-q * .8)}Z" ${fx}/>`;
+    if (g.food === 5) p += `<path d="M${f(-q * 1.25)} 0Q${f(-q * .1)} ${f(-q)} ${f(q * .7)} 0L${f(q * 1.25)} ${f(-q * .5)}V${f(q * .5)}L${f(q * .7)} 0Q${f(-q * .1)} ${f(q)} ${f(-q * 1.25)} 0Z" ${fx}/>`;
+    if (g.food === 6) p += `<rect x="${f(-q * .8)}" y="${f(-q * .8)}" width="${f(q * 1.6)}" height="${f(q * 1.6)}" ${fx}/>`;
+    if (g.glass) {
+      const G = R * [0, .24, .33, .24][g.glass], gx = R * 1.02, gy = -R * 1.02;
+      p += `<circle cx="${f(gx)}" cy="${f(gy)}" r="${f(G)}" ${F(C[g.glassc], cl)}/>`;
+      if (g.glass === 3) p += `<circle cx="${f(-gx)}" cy="${f(gy)}" r="${f(G * .7)}" ${F(C[g.glassc], cl)}/>`;
+    }
+    s += `<g transform="translate(${f(x)} ${f(y)}) rotate(${[-14, -6, 0, 6, 14][g.tilt]})">${p}</g>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+}
+
+/* ---------- Figure 4: breed a table, and hang it on the cover ---------- */
+let mine = dice(), round = 0;
+const ROUNDS = 8;
+function cover() {
+  const el = $('lay'), h = el.clientHeight || 300, w = el.clientWidth || 900, hero = $('cover');
+  el.innerHTML = laid(mine, Math.round(300 * w / h), 300);
+  hero.style.background = C[mine.cloth]; hero.style.color = on(C[mine.cloth]);
+  $('lay2').innerHTML = laid(mine, 300, 200);
+  $('mine').textContent = round >= ROUNDS ? 'Your table, after eight rounds.' : round ? `Your table, after ${round} ${round === 1 ? 'round' : 'rounds'}.` : 'The table the dice laid. You didn’t change it.';
+  el.dataset.a = round ? 'No reason. It’s the one you kept. You can say what you like about it, but not what it’s for.' : 'No reason. Dice laid it, and nobody has chosen anything yet.';
+  if (round) $('laytip').textContent = round >= ROUNDS ? 'You chose this table over eight rounds. Nobody designed it.' : `Dice laid this table. You’ve been choosing for ${round} ${round === 1 ? 'round' : 'rounds'}.`;
+}
+function litter() {
+  const me = laid(mine, 300, 200), seen = new Set([me]), kids = [];
+  while (kids.length < 8) {
+    const k = { ...mine }; let m = 2 + rnd(3);
+    while (m--) { const g = KEYS[rnd(KEYS.length)]; k[g] = (k[g] + 1 + rnd(SET[g] - 1)) % SET[g]; }
+    const d = laid(k, 300, 200); if (!seen.has(d)) { seen.add(d); kids.push(k); }
+  }
+  kids.splice(4, 0, mine); return kids;
+}
+function pen() {
+  const p = $('pen'); p.classList.toggle('one', round >= ROUNDS);
+  if (round >= ROUNDS) {
+    $('bt').textContent = 'That’s your table.';
+    p.innerHTML = `<div class="last" role="img" aria-label="The table you bred">${laid(mine, 500, 200)}</div>`;
+    $('bs').innerHTML = 'It’s on the cover of this article now. <a href="#cover">Go and look</a>, then come back.';
+    return;
+  }
+  $('bt').textContent = round ? `Round ${round + 1} of ${ROUNDS}. Keep the one you like.` : 'Keep the table you like best';
+  $('bs').textContent = round ? 'The one you kept is in the middle. The other eight are its copies.' : 'Your choice moves to the middle and has eight copies of its own.';
+  const kids = litter();
+  p.innerHTML = kids.map((k, i) => `<button ${i === 4 ? 'class="me"' : ''} aria-label="${i === 4 ? 'The current table, keep it' : `Copy ${i < 4 ? i + 1 : i}`}">${laid(k, 300, 200)}</button>`).join('');
+  [...p.children].forEach((b, i) => b.addEventListener('click', () => { const back = b.matches(':focus-visible'); mine = kids[i]; round++; pen(); cover(); if (back) (p.children[i] || $('br')).focus(); }));
+}
+$('br').addEventListener('click', () => { mine = dice(); round = 0; pen(); cover(); $('laytip').textContent = 'The cloth is ours. Dice laid everything else a moment ago.'; });
+$('ways').textContent = `There are ${(WAYS / 1e9).toFixed(1)} billion ways to set the dials behind these tables. In eight rounds you see 65 tables. You didn’t find yours by searching. You got there by keeping.`;
+pen(); cover(); new ResizeObserver(cover).observe($('cover'));
+
+/* ---------- Figure 1: somebody or nobody ---------- */
+{
+  let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const svg = (s) => `<svg viewBox="0 0 520 380" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${s}</svg>`;
+  const columns = () => { /* six-sided cells that share their wobbling corners */
+    const pt = {}, S = 47, k = (x, y) => { const id = Math.round(x) + ',' + Math.round(y); return (pt[id] ??= [x + (r() - .5) * 17, y + (r() - .5) * 17]); };
+    let s = '';
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 7; i++) {
+      const cx = 20 + i * S * 1.7321 + (j % 2) * S * .866, cy = 52 + j * S * 1.5;
+      if (cx > 505) continue;
+      const q = [0, 1, 2, 3, 4, 5].map((m) => { const a = Math.PI / 6 + m * Math.PI / 3; return k(cx + S * Math.cos(a), cy + S * Math.sin(a)); });
+      s += `<path d="M${q.map((v) => v.map((n) => n.toFixed(1)).join(' ')).join('L')}Z" fill="${r() < .16 ? '#111' : r() < .3 ? '#DCDCDF' : '#fff'}"/>`;
+    }
+    return svg(s);
+  };
+  const garden = () => {
+    const G = [[95, 215, 5], [205, 120, 2], [280, 235, 3], [375, 120, 2], [440, 250, 3]]; let s = '';
+    for (let y = 48; y < 345; y += 11) s += `<path d="M20 ${y}H500" stroke-width="1.3"/>`;
+    s += G.map(([x, y, n]) => [54, 44, 34].map((q, i) => `<ellipse cx="${x}" cy="${y}" rx="${q + n * 2}" ry="${q * .62 + n}" fill="#fff" stroke-width="1.3"/>`).join('')).join('');
+    s += G.map(([x, y, n]) => Array.from({ length: n }, (_, i) => { const a = i * 2.4 + 1, d = i ? 21 : 0, z = i ? 7 + r() * 5 : 16; return `<path fill="#111" d="M${(x + Math.cos(a) * d - z).toFixed(1)} ${(y + Math.sin(a) * d * .7 + z * .5).toFixed(1)}l${(z * .5).toFixed(1)} ${(-z * 1.1).toFixed(1)}l${(z * .9).toFixed(1)} ${(z * .15).toFixed(1)}l${(z * .6).toFixed(1)} ${(z * .95).toFixed(1)}Z"/>`; }).join('')).join('');
+    return svg(s + '<rect x="20" y="37" width="480" height="308"/>');
+  };
+  const antenna = () => svg('<ellipse cx="260" cy="318" rx="150" ry="30" fill="#DCDCDF"/><path stroke-width="7" d="M260 312V262L322 226L300 166L364 118L338 62"/><path stroke-width="7" d="M260 262L196 240L214 184L142 160L160 96"/><path stroke-width="7" d="M260 262L286 292L352 276L398 214L374 176"/><path stroke-width="7" d="M260 262L230 290L168 286L120 232L134 200"/>');
+  const khipu = () => {
+    let s = '<path stroke-width="8" d="M24 58C150 40 360 72 496 50"/>';
+    for (let i = 0; i < 17; i++) {
+      const x = 46 + i * 27, y = 55 + Math.sin(i / 3) * 5, L = 150 + r() * 130, b = (r() - .5) * 26; s += `<path d="M${x} ${y.toFixed(1)}q${b.toFixed(1)} ${(L / 2).toFixed(1)} ${(b * .3).toFixed(1)} ${L.toFixed(1)}"/>`;
+      for (const [z, m] of [[.3, 4], [.55, 5], [.82, 4]]) { const n = Math.floor(r() * m); for (let j = 0; j < n; j++) { const t = z + j * .035; s += `<circle fill="#111" stroke="none" cx="${(x + b * 2 * t * (1 - t) + b * .3 * t * t).toFixed(1)}" cy="${(y + L * t).toFixed(1)}" r="4.6"/>`; } }
+    }
+    return svg(s);
+  };
+  const net = () => {
+    const P = [[268, 206], [226, 176], [310, 168], [340, 226], [286, 262], [206, 236], [150, 190], [176, 118], [252, 96], [338, 92], [404, 140], [436, 206], [396, 282], [322, 324], [228, 322], [138, 284], [82, 226], [92, 132], [156, 58], [452, 78], [476, 306], [64, 330]];
+    const E = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 7], [1, 6], [2, 8], [2, 10], [3, 11], [3, 12], [4, 13], [4, 14], [5, 15], [6, 16], [6, 17], [7, 18], [8, 9], [9, 10], [9, 19], [11, 10], [12, 20], [15, 21], [14, 15], [1, 5], [8, 7]];
+    return svg(E.map(([a, b], i) => { const [x, y] = P[a], [u, v] = P[b], m = (r() - .5) * 34, n = (r() - .5) * 34; return `<path stroke-width="${i < 5 ? 9 : i < 15 ? 5.5 : 3}" d="M${x} ${y}Q${((x + u) / 2 + m).toFixed(1)} ${((y + v) / 2 + n).toFixed(1)} ${u} ${v}"/>`; }).join('') + P.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i ? 8 : 14}" fill="#fff"/>`).join(''));
+  };
+  const Q = [
+    [columns, 0, 'Six-sided tiles, packed edge to edge', 'Lava. As it cools it shrinks and cracks, and three cracks meeting at 120 degrees relieve the strain best. The result is six-sided columns.'],
+    [garden, 1, 'Fifteen rocks, dropped on gravel', 'The garden of Ryōan-ji in Kyoto. From any angle you can see at most fourteen of the fifteen rocks. Nobody is sure who made it, but somebody did.'],
+    [antenna, 0, 'A bent piece of wire', 'An antenna for three NASA spacecraft. People set the goal, then a program bred the shape, copy by copy. It beat one designed by hand, and it flew in 2006.'],
+    [khipu, 1, 'Loose string with knots in it', 'A khipu. The Inka kept accounts and counted people in knots like these: three knots in the tens place means 30.'],
+    [net, 0, 'A railway map', 'Slime mold. Researchers gave it food laid out like the cities around Tokyo. The network it grew was comparable to the real railway in efficiency, cost and resilience.'],
+  ];
+  let i = 0, got = [];
+  function show() {
+    const [d, , t] = Q[i]; seed = 7 + i * 31; $('pic').innerHTML = d(); $('pic').setAttribute('aria-label', `Drawing: ${t}`);
+    $('sn').textContent = `${i + 1} of 5`; $('sq').textContent = t + '. Did somebody shape it?'; $('sb').hidden = false; $('sc').hidden = true; marks();
+  }
+  const marks = () => { $('tally').innerHTML = Q.map((_, k) => `<li class="${got[k] ? 'y' : ''}" aria-label="${got[k] === undefined ? 'not yet' : got[k] ? 'right' : 'wrong'}">${got[k] === undefined ? '' : got[k] ? '✓' : '×'}</li>`).join(''); };
+  function say(v) {
+    const [, a, , w] = Q[i]; got[i] = v === a; marks();
+    $('sq').textContent = `${a ? 'Somebody did' : 'Nobody did'}. ${w}`; $('sb').hidden = true; $('sc').hidden = false; $('sx').textContent = i < 4 ? 'Next' : 'How did I do?'; $('sx').focus({ preventScroll: true });
+  }
+  $('s1').addEventListener('click', () => say(1)); $('s0').addEventListener('click', () => say(0));
+  $('sx').addEventListener('click', () => {
+    if (i === 5) { i = 0; got = []; return show(); }
+    if (++i < 5) return show();
+    const n = got.filter(Boolean).length;
+    $('sn').textContent = 'Done'; $('sq').textContent = `${n} of 5. ${n === 5 ? 'Suspiciously good. Were you told, or did you guess?' : n > 2 ? 'A coin would get two or three.' : 'A coin would have done at least as well, and it has never seen a watch.'} The look of a thing is a poor witness.`; $('sx').textContent = 'Start over';
+  });
+  show();
+}
+
+/* ---------- Figure 2: find and replace ---------- */
+{
+  const W = ['creation', 'creationist', 'creation', 'creationism', 'creation', 'creation', 'creationists'], w = $('words'); let t = 0, done = false;
+  w.innerHTML = Array.from({ length: 150 }, (_, i) => `<span>${W[(i * 5 + (i >> 3)) % 7]}</span>`).join(' ');
+  const s = [...w.children], old = s.map((e) => e.textContent);
+  const put = (n, v) => { s[n].textContent = v ? 'intelligent design' : old[n]; s[n].className = v ? 'z' : ''; };
+  $('rb').addEventListener('click', () => {
+    clearInterval(t); done = !done; const v = done; let n = 0;
+    const end = () => { $('rs').textContent = v ? 'The later drafts: 150 words changed. The definition is the same.' : 'The early drafts: “creation” and its relatives, about 150 times.'; };
+    $('rb').textContent = v ? 'Undo' : 'Replace all';
+    if (calm) { s.forEach((_, k) => put(k, v)); return end(); }
+    t = setInterval(() => { for (let k = 0; k < 3 && n < 150; k++) put(n++, v); if (n >= 150) { clearInterval(t); end(); } }, 30);
+  });
+}
+
+/* ---------- Figure 3: the sum ---------- */
+{
+  const E = ['People recognize goodness', 'People do evil', 'Nature does harm', 'Prayers seem to be answered', 'Reports of greater miracles, like a resurrection', 'People have religious experiences'], S = [.1, .5, 1, 2, 10];
+  const P = {
+    'No weights yet': [[1, 1, 1, 1, 1, 1], 'Nothing on the scale, so you’re still where you started.'],
+    'Unwin': [[10, .5, .1, 2, 1, 2], 'Unwin’s weights. He reports 67%, and so do we.'],
+    'Shermer': [[.5, .1, .1, 1, .5, .1], 'Shermer’s weights. He reports 2%. The weights he printed give 0.025%.'],
+    'Carter': [[10, 1, 1, 2, 2, 2], 'Carter’s weights. He reports 99%, and so do we.'],
+  };
+  let f = [...P.Unwin[0]], start = 50, name = 'Unwin';
+  const pc = (o) => { const p = o / (1 + o) * 100; return p < .1 ? p.toPrecision(2) + '%' : p < 1 || p > 99 ? p.toFixed(1) + '%' : Math.round(p) + '%'; };
+  $('pre').innerHTML = Object.keys(P).map((k) => `<button class="btn" data-p="${k}">${k === 'No weights yet' ? k : k + '’s weights'}</button>`).join('');
+  $('rowz').innerHTML = `<div class="rw" role="group" aria-label="Starting point"><span>Where you start</span><span class="sc" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[10, 50, 75].map((v) => `<button data-s="${v}">${v}%</button>`).join('')}</span><span class="br"><i><b></b></i><span></span></span></div>`
+    + E.map((e, i) => `<div class="rw" role="group" aria-label="${e}"><span>${e}</span><span class="sc">${S.map((v) => `<button data-i="${i}" data-v="${v}" aria-label="weight ${v}">${v}</button>`).join('')}</span><span class="br"><i><b></b></i><span></span></span></div>`).join('')
+    + '<div class="rw no" data-q="Why is the last line crossed out?" data-a="The book left it out. If Unwin had weighed it, it would have five buttons like the others."><span>The world looks designed</span><span>Not on the book’s list</span></div>';
+  function draw() {
+    let o = start / (100 - start); const rows = [...$('rowz').children];
+    rows.slice(0, 7).forEach((r, i) => { if (i) o *= f[i - 1]; r.querySelector('i b').style.width = o / (1 + o) * 100 + '%'; r.querySelector('.br>span').textContent = pc(o); });
+    $('tot').textContent = pc(o);
+    document.querySelectorAll('[data-s]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.s === start));
+    document.querySelectorAll('[data-i]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === f[b.dataset.i]));
+    document.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === name));
+    $('tots').textContent = name ? (start === 50 ? P[name][1] : `${name === 'No weights yet' ? 'No weights' : name + '’s weights'}, but starting at ${start}% instead of 50%.`) : 'Your weights. Someone else’s would be as easy to press.';
+  }
+  $('pre').addEventListener('click', (e) => { const k = e.target.dataset.p; if (k) { name = k; f = [...P[k][0]]; start = 50; draw(); } });
+  $('rowz').addEventListener('click', (e) => {
+    const d = e.target.dataset; if (d.s) start = +d.s; else if (d.v) { f[d.i] = +d.v; name = Object.keys(P).find((k) => P[k][0].every((v, i) => v === f[i])) || ''; } else return; draw();
+  });
+  draw();
+}
+
+/* ---------- Figure 5: four waiters ---------- */
+{
+  const W = [
+    ['Tomato soup', 'Because it’s pouring, and you came in wet.', 'Stop the rain', '“Then have the green salad, out on the terrace.”', 1],
+    ['Grilled sea bass', 'Because you’re in a hurry, and it’s quick.', 'Take all evening', '“Then the sea bass. It rewards patience.”', 0],
+    ['Chickpea curry', 'Because Ana is vegetarian, and you’re sharing.', 'Leave Ana at home', '“Then the lamb skewers. The curry was for Ana.”', 1],
+    ['Tiramisu', 'Because you ordered coffee, and they belong together.', 'Cancel the coffee', '“Then the tiramisu. It has coffee in it already.”', 0],
+  ];
+  let n = 0;
+  $('wait').innerHTML = W.map(([d, w, b], i) => `<div class="wt"><h3>${d}</h3><p>${w}</p><button class="btn" data-w="${i}">${b}</button><p class="an" aria-live="polite"></p><p class="mt"><span>It fits: weight 1, still 50%</span><i><b style="width:50%"></b></i></p></div>`).join('');
+  const line = ['Four good fits. So far nobody has told you anything.', 'One down.', 'Two down.', 'One to go.', 'Two waiters let go of the dish. Two let go of the reason.'];
+  $('wsay').textContent = line[0];
+  $('wait').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-w]'); if (!b || b.disabled) return; const w = W[b.dataset.w], c = b.parentElement; b.disabled = true; n++;
+    c.querySelector('.an').textContent = w[3]; c.querySelector('.mt span').textContent = w[4] ? 'The dish moved: weight 10, now 91%' : 'The dish stayed: weight 0.1, now 9%';
+    const m = c.querySelector('i b'); m.style.width = w[4] ? '90.9%' : '9.1%'; m.style.background = w[4] ? '#F4C64E' : '#C23B2E'; $('wsay').textContent = line[n];
+  });
+}
+
+/* ---------- The page answers ---------- */
+{
+  const all = [...document.querySelectorAll('[data-q]')], got = new Set(), b = document.body, role = new Map(all.map((e) => [e, e.getAttribute('role')])); let was = null;
+  function mode(v) {
+    b.classList.toggle('ask', v); $('bar').hidden = !v; $('ask').setAttribute('aria-pressed', v); $('ask').textContent = v ? 'Asking. Press anything dashed.' : 'Ask this page why';
+    all.forEach((e) => { if (v) { e.tabIndex = 0; e.setAttribute('role', 'button'); } else { e.removeAttribute('tabindex'); role.get(e) ? e.setAttribute('role', role.get(e)) : e.removeAttribute('role'); } });
+    if (v) { $('aq').textContent = 'Go ahead.'; $('aa').textContent = 'Scroll anywhere and press something with a dashed line.'; count(); } else (was || $('ask')).focus({ preventScroll: true });
+  }
+  const count = () => { $('an').textContent = got.size === all.length ? 'You’ve asked everything.' : `${got.size} of ${all.length} asked`; };
+  function tell(e) { got.add(e); e.classList.add('got'); $('aq').textContent = e.dataset.q; $('aa').textContent = e.dataset.a; count(); }
+  addEventListener('click', (e) => { if (!b.classList.contains('ask')) return; const t = e.target.closest('[data-q]'); if (t && !e.target.closest('a,button')) { e.preventDefault(); tell(t); } }, true);
+  addEventListener('keydown', (e) => { if (!b.classList.contains('ask')) return; if (e.key === 'Escape') mode(false); const t = document.activeElement; if ((e.key === 'Enter' || e.key === ' ') && t?.dataset?.q) { e.preventDefault(); tell(t); } });
+  $('ask').addEventListener('click', () => { was = $('ask'); mode(!b.classList.contains('ask')); }); $('ax').addEventListener('click', () => mode(false));
+}
+
+/* Which section are we in */
+if ('IntersectionObserver' in window) {
+  const l = [...document.querySelectorAll('.things a')], io = new IntersectionObserver((s) => s.forEach((x) => { if (x.isIntersecting) l.forEach((a) => a.classList.toggle('on', a.hash === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section').forEach((s) => io.observe(s));
+}
+}
+
+</script>
+</body>
+</html>
