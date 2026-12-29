@@ -94,6 +94,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 2
 /* figure 1 */
 .sort{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:20px}
 #pic svg{display:block;width:100%;height:auto}
+#sn{margin-bottom:10px}
 #sq{font:400 clamp(22px,2.2vw,29px)/1.24 var(--serif);letter-spacing:-.01em;min-height:7.6em}
 .sort .bts{min-height:46px}
 #tally{list-style:none;display:flex;gap:8px;padding:0;margin-top:24px}
@@ -118,7 +119,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 2
 .br{display:grid;grid-template-columns:minmax(0,1fr) 66px;gap:10px;align-items:center;font:700 15px/1 var(--sans);text-align:right}
 .br i{display:block;height:22px;position:relative;border-left:1.5px solid #fff}.br i b{position:absolute;inset:0 auto 0 0;background:var(--yel);transition:width .35s}
 .rw.no span:first-child{text-decoration:line-through;text-decoration-thickness:2px}.rw.no>span+span{grid-column:2/4;font-weight:400}
-#tot{font:300 clamp(66px,7.6vw,112px)/.9 var(--serif);letter-spacing:-.05em}#tots{font:400 15px/1.45 var(--sans);margin-top:14px;min-height:5.8em}
+#tot{font:300 clamp(66px,5.9vw,84px)/.9 var(--serif);letter-spacing:-.05em;margin-top:14px}#tots{font:400 15px/1.45 var(--sans);margin-top:14px;min-height:5.8em}
 
 /* figure 4 */
 #pen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.1vw,16px);margin-top:20px}
@@ -428,10 +429,10 @@ function laid(g, W, H) {
   for (let i = 0; i < n; i++) {
     const m = two && i >= cols ? n - cols : cols, j = two ? i % cols : i, e = H * (two ? .5 : 1);
     const u = (j - (m - 1) / 2) / ((m - 1) / 2), k = (m - 1) / cols;
-    let x = W / 2 + u * W / 2 * k, y = two ? H * (i < cols ? .28 : .74) : H / 2;
-    if (g.order === 1) y += (j % 2 ? 1 : -1) * e * .13;
+    let x = W / 2 + u * W / 2 * k, y = two ? H * (i < cols ? .27 : .73) : H / 2;
+    if (g.order === 1) y += (j % 2 ? 1 : -1) * e * .1;
     if (g.order === 2) y += (u * u - .5) * e * .2;
-    if (g.order === 3) y += u * e * .15;
+    if (g.order === 3) y += u * e * .11;
     if (g.order === 4) x = W / 2 + u * Math.min(W / 2 * k, R * 1.25 * (m - 1) / 2);
     let p = '';
     const nk = [0, 1, 2, 3][g.napkin], a = R * .98;
@@ -632,7 +633,7 @@ pen(); cover(); new ResizeObserver(cover).observe($('cover'));
   $('wsay').textContent = line[0];
   $('wait').addEventListener('click', (e) => {
     const b = e.target.closest('[data-w]'); if (!b || b.disabled) return; const w = W[b.dataset.w], c = b.parentElement; b.disabled = true; n++;
-    c.querySelector('.an').textContent = w[3]; c.querySelector('.mt span').textContent = w[4] ? 'The dish moved: weight 10, now 91%' : 'The dish stayed: weight 0.1, now 9%';
+    c.querySelector('.an').textContent = w[3]; c.querySelector('.mt span').textContent = w[4] ? 'It moved: weight 10, now 91%' : 'It stayed: weight 0.1, now 9%';
     const m = c.querySelector('i b'); m.style.width = w[4] ? '90.9%' : '9.1%'; m.style.background = w[4] ? '#F4C64E' : '#C23B2E'; $('wsay').textContent = line[n];
   });
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bestshot Research · Articles</title>
-<meta name="claude:search" content="Bestshot Research articles page, one full-width section per article. Each shows the question the article asks, its sections turned into a picture, and the sentence it arrives at. The second article, on AI and design for humans, is a wall of white, yellow and red rectangles; the first, about a guest who orders by pi, is a row of white pies on blue. Every section name links into the article. Also called a publications, essays or journal index page.">
+<meta name="claude:search" content="Bestshot Research articles page, one full-width section per article. Each shows the question the article asks, its sections turned into a picture, and the sentence it arrives at. The third, on intelligent design, is six things from a dinner table on yellow; the second, on AI and design for humans, is a wall of white, yellow and red rectangles; the first, about a guest who orders by pi, is a row of white pies on blue. Every section name links into the article. Also called a publications or journal index page.">
 <meta name="description" content="Articles by Bestshot Research: the question each one asks, the way through it and where it arrives.">
 <link rel="icon" href="../img/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -203,6 +203,13 @@ figcaption,.join ol{grid-template-columns:minmax(0,1fr)}.mail{margin-left:0;flex
 .wall li:nth-child(9) span{display:block;position:relative;max-width:9.6em;text-align:center}
 .wall svg{position:absolute;left:-13%;top:-42%;width:126%;height:184%;pointer-events:none;overflow:visible}
 .wall svg path{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* article three: its sections are the things on a dinner table */
+.ess.art3{background:#F4C64E}
+.lede+.art3{margin-top:clamp(48px,6vw,84px)}
+.laid{list-style:none;padding:0 var(--pad);margin:26px auto 0;width:min(1200px,100%);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px clamp(14px,2vw,30px)}
+.laid a{display:block;color:var(--ink);text-decoration:none;font-size:clamp(19px,1.75vw,24px);line-height:1.12;letter-spacing:-.015em}
+.laid a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.laid svg{display:block;width:100%;height:auto;margin-bottom:16px}
 /* article one: its sections are the pies */
 .ess.one{background:var(--acc);color:#fff}
 .ess.one :focus-visible{outline-color:#fff}
@@ -222,7 +229,9 @@ figcaption,.join ol{grid-template-columns:minmax(0,1fr)}.mail{margin-left:0;flex
 .pies{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ess .far{display:block}.ess .to{margin-top:12px}.ess .rd{text-align:left}
 }
+@media(max-width:900px){.laid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){
+.laid{grid-template-columns:repeat(2,minmax(0,1fr))}.laid svg{width:78%}
 .ix a{grid-template-columns:minmax(0,1fr)}
 .pies{grid-template-columns:minmax(0,1fr);gap:0}
 .pies a{display:grid;grid-template-columns:74px minmax(0,1fr);gap:18px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.55);font-size:23px}
@@ -242,12 +251,24 @@ figcaption,.join ol{grid-template-columns:minmax(0,1fr)}.mail{margin-left:0;flex
 <h1>Articles</h1>
 <p class="deck">Each one opens with a question and ends up somewhere else. Here are both ends, and the way between.</p>
 <ol class="ix" reversed>
+<li><a href="#third"><b style="font-weight:400">Intelligent Design</b><span>December 2026</span></a></li>
 <li><a href="#second"><b style="font-weight:400">What Passes Between: Human-Computer Interaction, Design and Human Value</b><span>December 2026</span></a></li>
 <li><a href="#first"><b style="font-weight:400">Ontology-Driven Applied AI: An Experience Engine for the Hospitality Industry</b><span>December 2026</span></a></li>
 </ol>
 </div></div>
 
 <!-- One section per article, newest first. A new article goes on top: give it its own ground color and turn its contents into its own picture. -->
+<article class="ess art3" id="third" aria-labelledby="a3">
+<div class="wrap"><p class="lab">Our third article asks</p>
+<h2 class="q" id="a3">When something fits you perfectly, did anyone mean it?</h2>
+<p class="way">On the way</p></div>
+<ol class="laid"><li><a href="intelligent-design.html#watch"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#2A4FB8"/><circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-width="3"/></svg><span>The watch on the heath</span></a></li><li><a href="intelligent-design.html#name"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4 92H96L50 8Z" fill="#C23B2E"/><path d="M50 8L64 92" stroke="#fff" stroke-width="3"/></svg><span>What the name means</span></a></li><li><a href="intelligent-design.html#weight"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M31 36H69L78 95H22Z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M27 64H73L78 95H22Z" fill="#111"/><path d="M32 30A18 22 0 0 1 68 30Z" fill="#111"/><path d="M43 19h.1M50 14h.1M57 19h.1" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span>Weighing it</span></a></li><li><a href="intelligent-design.html#table"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 90V52C-2 40 8 16 30 16H70C92 16 102 40 90 52V90Z" fill="#fff"/><path d="M34 34L28 52M52 34L46 52M70 34L64 52" stroke="#111" stroke-width="4"/></svg><span>Nobody laid this table</span></a></li><li><a href="intelligent-design.html#why"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 97V52M34 5V34Q34 50 50 50T66 34V5M50 5V48" fill="none" stroke="#2A4FB8" stroke-width="8"/></svg><span>Ask it why</span></a></li><li><a href="intelligent-design.html#wrong"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 44H62V96H38Z" fill="#C23B2E"/><path d="M50 4C62 18 62 34 50 38C38 34 38 18 50 4Z" fill="#fff"/><path d="M50 32V44" stroke="#111" stroke-width="3"/></svg><span>What we’d have to show</span></a></li></ol>
+<div class="wrap far"><p class="lab">It arrives at</p>
+<p class="to">Intelligent design is a dinner you can ask why.</p>
+<p class="ttl">Intelligent Design<span>5 figures, 17 sources</span></p>
+<p class="rd"><a class="btn dk" href="intelligent-design.html">Read the article</a></p></div>
+</article>
+
 <article class="ess two2" id="second" aria-labelledby="a2">
 <div class="wrap"><p class="lab">Our second article asks</p>
 <h2 class="q" id="a2">When AI can design almost anything, what is still worth designing for humans?</h2>
