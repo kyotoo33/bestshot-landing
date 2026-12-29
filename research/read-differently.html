@@ -32,14 +32,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* the line everything hangs on, alone */
 .epi{background:var(--night);color:#fff}
 .epi .wrap{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:min(calc(100svh - 96px),860px);padding-top:clamp(40px,7vw,104px);padding-bottom:clamp(24px,3vw,44px)}
-.epi blockquote{font:400 clamp(54px,11.2vw,166px)/.92 var(--serif);letter-spacing:-.045em;margin-left:-.03em;max-width:8.4em}
+.epi blockquote{font:400 clamp(54px,11.2vw,166px)/.98 var(--serif);letter-spacing:-.045em;margin-left:-.03em;max-width:8.4em}
 .epi p{font:500 17px/1.45 var(--sans)}.epi sup a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
 /* cover: the figure is the cover */
 .cover{background:var(--yel)}
 .cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,76px);min-height:min(calc(100svh - 56px),820px);padding-top:clamp(24px,3.4vw,48px);padding-bottom:clamp(18px,2.4vw,32px)}
 .ct{display:flex;flex-direction:column;justify-content:space-between;gap:36px}
-.q{font:400 clamp(50px,7.6vw,112px)/.93 var(--serif);letter-spacing:-.042em;margin-left:-.03em}
+.q{font:400 clamp(50px,7vw,100px)/.95 var(--serif);letter-spacing:-.042em;margin-left:-.03em}
 .ti{font:500 16px/1.45 var(--sans);max-width:30em}
 .ti h1{font:700 clamp(20px,1.8vw,25px)/1.22 var(--sans);letter-spacing:-.01em}
 .ti p{margin-top:8px}.ti .by{padding-top:14px}
@@ -83,7 +83,7 @@ figcaption span{display:block;max-width:92ch}figcaption b{font-weight:700}
 .stage svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
 .stage circle.d{transition:fill .35s,fill-opacity .35s,stroke .35s}
 .stage .tapd{cursor:pointer}
-.stage g.tapd:focus-visible{outline:none}.stage g.tapd:focus-visible .hit{stroke:currentColor;stroke-width:3}
+.stage g.tapd:focus{outline:none}.stage g.tapd:focus-visible .hit{stroke:currentColor;stroke-width:3}
 .stage text{font:700 14px var(--sans);text-anchor:middle;pointer-events:none}
 .ft{font:500 clamp(26px,2.8vw,38px)/1.12 var(--serif);letter-spacing:-.015em}
 .ctl .ft{min-height:2.24em}
@@ -146,7 +146,7 @@ footer{border-top:1px solid var(--ink);padding:18px 0 32px;font:400 14px/1.5 var
 }
 @media(max-width:600px){
 body{font-size:18px}
-.epi blockquote{font-size:15.4vw;line-height:.96}
+.epi blockquote{font-size:15.4vw;line-height:1}
 .bel{grid-template-columns:minmax(0,1fr)}
 .ctl .ft{min-height:0}#playsay,#avsay,#frsay,#jsay{min-height:2.24em}
 .score{gap:0 14px}.score dt{font-size:14px}
@@ -507,14 +507,14 @@ const free=stage('f-freedom',{pick:false,ring:'#fff',layout(W,H,back){
   fair().forEach(t=>el('path',{d:'M'+t.map(i=>P[i].x.toFixed(1)+' '+P[i].y.toFixed(1)).join('L')+'Z',fill:C.red,stroke:C.red,'stroke-width':Math.max(8,s*.62),'stroke-linejoin':'round'},back));
   const r=Math.min(17,s*.33);return P.map((p,i)=>({...p,r:edge(V[i])?r*.8:r,f:['#fff',C.yel,C.night][lab[i]],t:'FDP'[lab[i]],tf:lab[i]===2?'#fff':C.ink}))}});
 free.h=W=>Math.min(500,(W-28)/7.05*6.09+38);
-const usd=n=>n?'$'+n*9:'free',tag=i=>{const v=V[i];return`${WHO[owner(v)]}, with fish at ${usd(v[0])}, duck at ${usd(v[1])}, pie at ${usd(v[2])}: takes the ${PL[lab[i]]}`};
+const usd=n=>n?'at $'+n*9:'free',tag=i=>{const v=V[i];return`${WHO[owner(v)]}, with fish ${usd(v[0])}, duck ${usd(v[1])}, pie ${usd(v[2])}: takes the ${PL[lab[i]]}`};
 free.g.forEach((n,i)=>{if(edge(V[i]))return;n.setAttribute('class','tapd');n.setAttribute('role','button');n.setAttribute('tabindex',0);
   const go=()=>{lab[i]=(lab[i]+1)%3;frSay(i);free.draw()};n.addEventListener('click',go);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 free.svg.setAttribute('role','group');free.svg.setAttribute('aria-label','A triangle of thirty-six ways to price three plates');
 function frSay(last){const F=fair(),t=F[F.length>>1];
   $('frsay').textContent=F.length===1?'One place where all three walk away happy.':`${cap(big(F.length))} places where all three walk away happy.`;
   const m=[0,1,2].map(k=>t.reduce((x,i)=>x+V[i][k]*3,0)),bill=m.map((x,k)=>`the ${PL[k]} ${x?'at $'+x:'free'}`);
-  $('frdet').textContent=(last!=null?tag(last)+'. ':'')+`${F.length>1?'One of them has ':'It has '}${list(bill)}, give or take a step. ${list(t.map(i=>[owner(V[i]),`${WHO[owner(V[i])]} would take the ${PL[lab[i]]}`]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]))}.`;
+  $('frdet').textContent=(last!=null?`At that dot, ${WHO[owner(V[last])]} now takes the ${PL[lab[last]]}. `:'')+`${F.length>1?'One of the happy places has ':'The happy place has '}${list(bill)}, give or take a step. ${list(t.map(i=>[owner(V[i]),`${WHO[owner(V[i])]} would take the ${PL[lab[i]]}`]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]))}.`;
   free.g.forEach((n,i)=>n.setAttribute('aria-label',tag(i)))}
 $('frbad').addEventListener('click',()=>{lab=lab.map((l,i)=>edge(V[i])?l:Math.random()*3|0);frSay();free.draw()});
 $('frok').addEventListener('click',()=>{lab=V.map((_,i)=>want(i));frSay();free.draw()});
