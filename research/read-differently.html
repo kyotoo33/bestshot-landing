@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestshot · Read Differently</title>
+<meta name="claude:search" content="Interactive research article on being read as a person, starting from the book Mathematics for Human Flourishing. It opens on one large line by Simone Weil. One figure, thirty-six dots standing for thirty-six guests, is used seven times: the reader picks a dot, seats a party, finds proofs, empties a table, compares error rates and splits a bill. White journal pages, Newsreader type, large dots on flat yellow, blue, black and red fields. Also called an explorable explanation or visual essay.">
+<meta name="description" content="When did somebody last read you wrong? An article on Francis Su’s Mathematics for Human Flourishing, a secret menu, and thirty-six guests who are not the average.">
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Satoshi";src:url(../fonts/satoshi-variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--ink:#111;--blue:#2A4FB8;--red:#C23B2E;--yel:#F4C64E;--night:#050507;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Satoshi","Helvetica Neue",Arial,sans-serif;--pad:clamp(18px,4vw,48px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:#fff;color:var(--ink);font:400 19px/1.6 var(--serif);font-optical-sizing:auto;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{width:min(1200px,100%);margin:0 auto;padding:0 var(--pad)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px)}
+
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--ink)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;height:56px}
+.top img{height:20px;width:auto;display:block;flex:none}
+#me{display:flex;align-items:center;gap:10px;font:500 15px/1.2 var(--sans);text-align:right}
+#me b{font-weight:700;white-space:nowrap}.nb{white-space:nowrap}
+.ringdot{flex:none;width:18px;height:18px;border:2px solid var(--ink);border-radius:50%;background:radial-gradient(circle,var(--ink) 0 4.5px,transparent 5px)}
+
+/* the line everything hangs on, alone */
+.epi{background:var(--night);color:#fff}
+.epi .wrap{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:min(calc(100svh - 96px),860px);padding-top:clamp(40px,7vw,104px);padding-bottom:clamp(24px,3vw,44px)}
+.epi blockquote{font:400 clamp(54px,11.2vw,166px)/.92 var(--serif);letter-spacing:-.045em;margin-left:-.03em;max-width:8.4em}
+.epi p{font:500 17px/1.45 var(--sans)}.epi sup a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* cover: the figure is the cover */
+.cover{background:var(--yel)}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,76px);min-height:min(calc(100svh - 56px),820px);padding-top:clamp(24px,3.4vw,48px);padding-bottom:clamp(18px,2.4vw,32px)}
+.ct{display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.q{font:400 clamp(50px,7.6vw,112px)/.93 var(--serif);letter-spacing:-.042em;margin-left:-.03em}
+.ti{font:500 16px/1.45 var(--sans);max-width:30em}
+.ti h1{font:700 clamp(20px,1.8vw,25px)/1.22 var(--sans);letter-spacing:-.01em}
+.ti p{margin-top:8px}.ti .by{padding-top:14px}
+.cf{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+#pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;width:100%;max-width:620px;margin-left:auto}
+#pick button{display:block;border-radius:50%}
+#pick svg{display:block;width:100%;height:auto}
+#pick .d{fill:var(--ink);transition:r .18s}#pick .o{fill:none;stroke:var(--ink);stroke-width:4;visibility:hidden}
+#pick button:hover .d{r:40px}
+#pick button:focus-visible{outline-offset:-3px}
+#pick button[aria-pressed=true] .d{r:27px}#pick button[aria-pressed=true] .o{visibility:visible}
+.under{font:500 15px/1.5 var(--sans);width:100%;max-width:620px;margin-left:auto;padding:0 1.6%;min-height:3em}
+
+section{padding-top:clamp(64px,8.5vw,124px)}
+.num{font:300 clamp(46px,8.6vw,124px)/.95 var(--serif);letter-spacing:-.045em;font-feature-settings:"lnum";margin-bottom:clamp(26px,3.6vw,50px);text-wrap:balance}
+#freedom .num{font-size:clamp(38px,6.1vw,88px)}
+.num.ones{font-size:clamp(26px,3.9vw,56px);line-height:1.08;letter-spacing:-.03em;text-wrap:wrap}
+.main{grid-column:3/9}.side{grid-column:9/13;padding-top:8px}
+h2{font:500 clamp(34px,4.1vw,54px)/1.04 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.main p{margin-top:18px;max-width:64ch;text-wrap:pretty}
+.main h2+p{margin-top:24px}
+.main p.big{font-size:clamp(28px,3.2vw,42px);line-height:1.16;letter-spacing:-.018em;max-width:23em;text-wrap:balance}
+.main p.big:first-child{margin-top:0}.main p.big+p{margin-top:26px}
+.main p+.big{margin-top:34px}
+.main.wide{grid-column:3/13}
+.main p.huge{font-size:clamp(42px,6.6vw,92px);line-height:1;letter-spacing:-.036em;max-width:13em}
+.after{padding-top:clamp(30px,4vw,48px)}
+.note{font:400 15px/1.5 var(--sans);color:#3c3c42;padding-top:12px;border-top:1px solid var(--ink)}
+.note+.note{margin-top:24px}
+.note b{display:block;color:var(--ink);font-weight:700}
+sup{white-space:nowrap;font:600 .62em/0 var(--sans);vertical-align:.5em;margin-left:1px}sup a{text-decoration:none;color:var(--blue);padding:4px 1px}
+figure sup a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+figure{margin-top:clamp(34px,4.6vw,60px)}
+.field{padding:clamp(26px,3.8vw,52px) 0 clamp(20px,2.6vw,32px)}
+.blue{background:var(--blue);color:#fff}.yel{background:var(--yel)}.red{background:var(--red);color:#fff}.night{background:var(--night);color:#fff}
+.plain{border-top:7px solid var(--ink);border-bottom:7px solid var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(28px,5vw,76px);align-items:center}
+figcaption{grid-column:1/-1;margin-top:clamp(22px,2.8vw,34px);padding-top:12px;border-top:1px solid currentColor;font:400 14.5px/1.5 var(--sans)}
+figcaption span{display:block;max-width:92ch}figcaption b{font-weight:700}
+.stage svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
+.stage circle.d{transition:fill .35s,fill-opacity .35s,stroke .35s}
+.stage .tapd{cursor:pointer}
+.stage g.tapd:focus-visible{outline:none}.stage g.tapd:focus-visible .hit{stroke:currentColor;stroke-width:3}
+.stage text{font:700 14px var(--sans);text-anchor:middle;pointer-events:none}
+.ft{font:500 clamp(26px,2.8vw,38px)/1.12 var(--serif);letter-spacing:-.015em}
+.ctl .ft{min-height:2.24em}
+.fs{font:400 16.5px/1.5 var(--sans);margin-top:10px;max-width:50ch}
+.lab{display:block;font:700 16px/1.4 var(--sans);margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;font:700 16px/1.15 var(--sans);border:1.5px solid currentColor;border-radius:0;transition:background .15s,color .15s}
+.bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.lab+.bts{margin-top:12px}
+.bts.v{flex-direction:column;align-items:stretch;max-width:340px}.bts.v .btn{justify-content:flex-start}
+.blue .btn[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.red .btn[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+.night .btn[aria-pressed=true]{background:#fff;color:var(--night);border-color:#fff}
+.plain .btn[aria-pressed=true],.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;max-width:420px;height:48px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat;color:inherit;margin-top:4px;cursor:grab}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--yel);border:0}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--yel);border:0}
+.tried{list-style:none;padding:0;margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 16px;font:500 16px/1.4 var(--sans);min-height:1.4em}
+.tried li.no{text-decoration:line-through;opacity:.8}
+.eq{font-size:clamp(25px,3.2vw,43px)}
+
+.fall{list-style:none;padding:0;margin-top:clamp(28px,4vw,52px);display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .42em;font:300 clamp(28px,3.75vw,48px)/1 var(--serif);letter-spacing:-.04em;font-feature-settings:"lnum"}
+.fall li:nth-child(1){font-size:1.9em}.fall li:nth-child(2){font-size:1.55em}.fall li:nth-child(3){font-size:1.3em}.fall li:nth-child(4){font-size:1.12em}.fall li:nth-child(6){font-size:.88em}.fall li:nth-child(7){font-size:.78em}.fall li:nth-child(8){font-size:.68em}.fall li:nth-child(9){font-size:.58em}.fall li:nth-child(10){font-size:.5em}.fall li:nth-child(11){font-size:1.9em;font-weight:500;color:var(--red)}
+
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:0 18px;margin-top:26px;max-width:420px}
+.score dt{font:500 15px/1.3 var(--sans)}.score dd{font:400 clamp(30px,3.2vw,44px)/1.15 var(--serif);letter-spacing:-.02em;font-feature-settings:"lnum","tnum"}
+.keyl{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font:500 16px/1 var(--sans)}
+.keyl li{display:flex;align-items:center;gap:8px}
+.keyl i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:700 14px/1 var(--sans)}
+.kf{background:#fff;color:var(--ink)}.kd{background:var(--yel);color:var(--ink)}.kp{background:var(--night);color:#fff}
+
+.line{margin-bottom:clamp(20px,3vw,36px)}
+#reads{list-style:none;padding:0;margin-top:14px}
+#reads button{display:block;width:100%;padding:9px 0 11px;border-top:1px solid var(--ink);font:400 clamp(24px,3.1vw,42px)/1.12 var(--serif);letter-spacing:-.02em}
+#reads li:last-child button{border-bottom:1px solid var(--ink)}
+#reads button[aria-pressed=true]{text-decoration:line-through;text-decoration-thickness:2px;opacity:.55}
+.own{margin-top:clamp(34px,4.4vw,58px)}
+.ownr{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.own input{flex:1 1 300px;min-height:54px;padding:0 16px;font:400 21px/1.2 var(--serif);color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:0}
+.own input::placeholder{color:#66666c}.own .btn{min-height:54px}
+#mineout{font:400 clamp(34px,5vw,70px)/1.04 var(--serif);letter-spacing:-.03em;margin-top:24px;overflow-wrap:anywhere}#mineout:empty{display:none}
+
+.bel{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,76px);margin-top:clamp(30px,4vw,54px)}
+.bel li{border-top:1px solid var(--ink);padding:18px 0 38px}
+.bel h3{font:500 clamp(26px,2.6vw,34px)/1.1 var(--serif);letter-spacing:-.015em}
+.bel p{margin-top:12px;font:400 17px/1.5 var(--sans);max-width:48ch}.bel b{color:var(--red)}
+#end{padding-bottom:clamp(64px,8.5vw,124px)}
+#end .main p.huge{margin-top:clamp(34px,4.6vw,62px)}
+.refs{padding:clamp(34px,5vw,60px) 0;font:400 14.5px/1.5 var(--sans);border-top:1px solid var(--ink)}
+.refs h2{font:700 21px/1.2 var(--sans);letter-spacing:-.01em}
+.refs ol{columns:2;column-gap:44px;margin-top:18px;padding-left:1.7em}
+.refs li{break-inside:avoid;margin-bottom:10px;padding-left:4px}.refs a{text-underline-offset:2px}
+footer{border-top:1px solid var(--ink);padding:18px 0 32px;font:400 14px/1.5 var(--sans)}
+
+@media(max-width:900px){
+.g{display:block}.side{margin-top:30px}
+.two{grid-template-columns:minmax(0,1fr)}.ctl{margin-top:28px}
+.cover .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
+#pick,.under{max-width:520px;margin-left:0}
+.refs ol{columns:1}
+}
+@media(max-width:600px){
+body{font-size:18px}
+.epi blockquote{font-size:15.4vw;line-height:.96}
+.bel{grid-template-columns:minmax(0,1fr)}
+.ctl .ft{min-height:0}#playsay,#avsay,#frsay,#jsay{min-height:2.24em}
+.score{gap:0 14px}.score dt{font-size:14px}
+#me{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* on the website */
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}footer nav{display:flex;gap:20px}footer nav a{color:inherit;padding:10px 0;margin:-10px 0}.home{display:flex;align-items:center;min-height:44px;flex:none}.by a{color:inherit;text-underline-offset:3px;padding:8px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="../index.html" aria-label="Bestshot home"><img src="../img/logo.svg" alt="Bestshot"></a>
+<p id="me" aria-live="off"><i class="ringdot" aria-hidden="true"></i><span>You: <b id="metext">not picked yet</b></span></p>
+</div></header>
+
+<main>
+<div class="epi"><div class="wrap">
+<blockquote>Every being cries out silently to be read differently.</blockquote>
+<p>Simone Weil, as quoted by Francis Su<sup><a href="#r1" aria-label="Source 1">1</a></sup></p>
+</div></div>
+<div class="cover" id="cover">
+<div class="wrap">
+<div class="ct">
+<p class="q">When did somebody last read you wrong?</p>
+<div class="ti"><h1>Read Differently: Francis Su, Simone Weil and Thirty-Six Guests</h1><p>An article with one figure. You’ll see it seven times.</p><p class="by"><a href="articles.html">Bestshot Research</a><br>December 2026</p></div>
+</div>
+<div class="cf">
+<div id="pick" role="group" aria-label="Thirty-six guests. Pick one to be you."></div>
+<p class="under" id="picktip" aria-live="polite"><b>Figure 1.</b> Thirty-six guests, one evening. Pick one. That’s you until the end.</p>
+</div>
+</div>
+</div>
+
+<section id="play">
+<div class="wrap"><p class="num">4 × 9</p></div>
+<div class="wrap g">
+<div class="main">
+<h2>Thirty-six people walk into a restaurant</h2>
+<p>Ask why anyone should learn mathematics and you’ll usually hear about jobs. Francis Su, a mathematician at Harvey Mudd College and a former president of the Mathematical Association of America, gives a different answer: “Mathematics helps people flourish.”<sup><a href="#r1" aria-label="Source 1">1</a></sup> His book <i>Mathematics for Human Flourishing</i> takes up one human longing after another, among them play, beauty, justice, freedom and love, and shows where mathematics meets it.<sup><a href="#r2" aria-label="Source 2">2</a></sup></p>
+<p>The speech that grew into the book begins with play, so we will too. You have thirty-six guests, and every table must be the same size.</p>
+</div>
+<aside class="side">
+<div class="note"><b>Whose idea is whose</b>The mathematics of flourishing is Su’s. The idea of reading people is Simone Weil’s, and Su led us to it. The restaurant is ours, and so are the mistakes. Neither of them has anything to do with Bestshot.</div>
+<div class="note"><b>What we read</b>Su’s 2017 farewell address to the Mathematical Association of America, which grew into the book, a paper of his from 1999, and reviews of the book. Lines from the book itself are quoted as the reviewers give them.</div>
+</aside>
+</div>
+<figure class="field blue"><div class="wrap two">
+<div class="stage" id="f-play" data-h="440"></div>
+<div class="ctl">
+<p class="ft" id="playsay" aria-live="polite">Drag until nobody eats alone.</p>
+<label class="lab" for="per">Seats at each table: <output id="perout" for="per">7</output></label>
+<input type="range" id="per" min="2" max="12" value="7">
+<div class="bts"><button class="btn" id="cousin" aria-pressed="false">Somebody brings a cousin</button></div>
+<ol class="tried" id="tried" aria-label="Table sizes you have tried"></ol>
+</div>
+<figcaption><span><b>Figure 1.</b> The same thirty-six guests. Each row is a table, and hollow dots have nowhere to sit. The dot with a ring is you. Tap any other dot to be somebody else.</span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main">
+<p class="big">Thirty-six is easy company. Thirty-seven never sits down.</p>
+<p>Numbers like 37 are called prime. You could have been told that. Finding it by failing to seat a cousin is what Su means when he says that “mathematics makes the mind its playground.”<sup><a href="#r1" aria-label="Source 1">1</a></sup></p>
+</div></div>
+</section>
+
+<section id="beauty">
+<div class="wrap"><p class="num">1 + 3 + 5 + 7 + 9 + 11</p></div>
+<div class="wrap g">
+<div class="main">
+<h2>Nobody moved</h2>
+<p>Now put them back in a square and leave them alone. Don’t add a dot and don’t move one. Only change which ones you take together.</p>
+</div>
+</div>
+<figure class="field night"><div class="wrap two">
+<div class="stage" id="f-beauty" data-h="460"></div>
+<div class="ctl">
+<p class="ft eq" id="beqn" aria-live="polite"></p>
+<p class="fs" id="bsay"></p>
+<div class="bts" id="bset" role="group" aria-label="Read the square as"><button class="btn" data-b="rows">Rows</button><button class="btn" data-b="corners">Corners</button><button class="btn" data-b="diag">Diagonals</button><button class="btn" data-b="rings">Frames</button></div>
+<p class="lab">All right, now they may move</p>
+<div class="bts" id="bset2" role="group" aria-label="Rearrange as"><button class="btn" data-b="tri">Triangle</button><button class="btn" data-b="cubes">Cubes</button></div>
+</div>
+<figcaption><span><b>Figure 1, again.</b> Thirty-six is the first number after 1 that makes both a square and a triangle.</span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main">
+<p>Look at the corners once more. Each one wraps the square before it, so it always makes the next square, and it always needs the next odd number. You now know that the first hundred odd numbers add up to 10,000. You didn’t add them, and nobody has to check.</p>
+<p class="big">A proof adds nothing to the picture. It changes how you read it.</p>
+</div>
+<aside class="side"><div class="note"><b>Su on beauty</b>“If mathematics is for human flourishing, we must help others see its beauty.”<sup><a href="#r1" aria-label="Source 1">1</a></sup> We’d add that the dots were this beautiful before you pressed anything. That will matter when the dots are people.</div></aside>
+</div>
+</section>
+
+<section id="average">
+<div class="wrap"><p class="num">(35 + 37) ÷ 2</p></div>
+<div class="wrap g">
+<div class="main">
+<h2>The average guest didn’t come tonight</h2>
+<p>People get read too, and the quickest way to read a crowd is to take its average. In 1952 Gilbert Daniels, a researcher for the US Air Force, tested that habit on 4,063 airmen. He took ten body measurements and was generous: anyone in roughly the middle 30 percent counted as average. Then he asked who was average on the first, on the first two, and so on.<sup><a href="#r3" aria-label="Source 3">3</a></sup></p>
+</div>
+</div>
+<div class="wrap"><ol class="fall" aria-label="Men still average after each measurement"><li>4,063</li><li>1,055</li><li>302</li><li>143</li><li>73</li><li>28</li><li>12</li><li>6</li><li>3</li><li>2</li><li>0</li></ol></div>
+<figure class="field plain"><div class="wrap two">
+<div class="stage" id="f-average" data-h="470"></div>
+<div class="ctl">
+<p class="ft" id="avsay" aria-live="polite">A table is reserved for the average guest.</p>
+<p class="fs" id="avyou">Say what “average” should mean. One thing at a time.</p>
+<div class="bts" id="avset" role="group" aria-label="Average on"><button class="btn" data-a="0" aria-pressed="false">Hunger</button><button class="btn" data-a="1" aria-pressed="false">Spice</button><button class="btn" data-a="2" aria-pressed="false">Spending</button><button class="btn" data-a="3" aria-pressed="false">Hurry</button><button class="btn" data-a="4" aria-pressed="false">Talk</button></div>
+</div>
+<figcaption><span><b>Figure 1, with a table in it.</b> We made these guests up. On each measure the middle twelve of the thirty-six count as average.</span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main">
+<p class="big">The average of 35 and 37 is 36, and neither of them is 36.</p>
+<p>So a menu designed for the average guest has a small problem with attendance. An average is a fine way to buy potatoes. It’s a poor way to meet someone.</p>
+</div>
+<aside class="side"><div class="note"><b>People expect this from machines</b>In studies published in 2019, people were less willing to use medical care from an AI, partly because they believed it would miss what was unique about them. The effect shrank when the care was described as personalized, or when the AI only advised a human.<sup><a href="#r4" aria-label="Source 4">4</a></sup></div></aside>
+</div>
+</section>
+
+<section id="justice">
+<div class="wrap"><p class="num">30 + 6</p></div>
+<div class="wrap g">
+<div class="main">
+<h2>The secret menu</h2>
+<p>Su is of Chinese descent and doesn’t speak Chinese. At some Chinese restaurants, he says, there’s a second menu for Chinese guests. “It has all the good stuff. I don’t get that menu, unless I ask for it.” If he asks, they discourage him: “you won’t like the stuff on that menu.”<sup><a href="#r1" aria-label="Source 1">1</a></sup></p>
+<p>The waiter in that story needn’t be cruel. The waiter may even be right about most people. Su tells it to ask mathematicians who gets to see <i>their</i> secret menu, and we think it’s a question for anyone who builds a machine that recommends dinner.</p>
+<p>Here’s that waiter as a rule. Of our thirty-six guests, thirty want the usual menu and six want the other one. We’ve put you among the six.</p>
+</div>
+<aside class="side">
+<div class="note"><b>To read somebody</b>The line at the top of this article belongs to the philosopher Simone Weil, and it opens Su’s book too.<sup><a href="#r5" aria-label="Source 5">5</a></sup> To read a person, for her, is to interpret or judge them. Justice begins with being ready to see that they are “perhaps something completely different from what we read” in them.<sup><a href="#r1" aria-label="Source 1">1</a></sup></div>
+</aside>
+</div>
+<figure class="field red"><div class="wrap two">
+<div class="stage" id="f-justice" data-h="450"></div>
+<div class="ctl">
+<p class="ft" id="jsay" aria-live="polite">Choose a waiter. We’ll open for thirty nights.</p>
+<div class="bts v" id="jset" role="group" aria-label="Waiter"><button class="btn" data-j="look" aria-pressed="false">Guesses by the look of you</button><button class="btn" data-j="dice" aria-pressed="false">Guesses badly at random</button><button class="btn" data-j="ask" aria-pressed="false">Asks everyone, once</button></div>
+<dl class="score"><div><dt>Nights</dt><dd id="jn">0</dd></div><div><dt>Right</dt><dd id="jr">–</dd></div><div><dt>Wrong</dt><dd id="jw">0</dd></div><div><dt>Yours</dt><dd id="jy">0</dd></div></dl>
+</div>
+<figcaption><span><b>Figure 1, after a month.</b> The area of each dot is how often that guest got the wrong menu. Invented rules, honest arithmetic. We assume that people who are asked tell the truth and don’t change their minds.</span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main">
+<p class="big">The first two waiters have the same score. An error rate is an average too, so ask who’s in it.</p>
+<p>A report would call those two waiters equal. One of them spreads its mistakes across the room. The other makes the same six people pay for all of them, every night, and learns nothing, because it never sees what it got wrong.</p>
+</div>
+<aside class="side"><div class="note"><b>Something worse than a wrong guess</b>Weil also names the next step, “forcing someone to read himself as we read him”, and her word for it is slavery.<sup><a href="#r6" aria-label="Source 6">6</a></sup> She was writing about graver things than dinner. Still, a guest who is only ever shown one menu has no way of knowing there’s another.</div></aside>
+</div>
+</section>
+
+<section id="freedom">
+<div class="wrap"><p class="num">1 + 2 + 3 + 4 + 5 + 6 + 7 + 8</p></div>
+<div class="wrap g">
+<div class="main">
+<h2>Nobody has to explain themselves</h2>
+<p>There is a way to be fair to people without reading them at all, and Su worked on it himself. A friend was moving into a house where the rooms weren’t equal, and wanted to know how to split the rent. In 1999 Su published an answer: under mild conditions there is always a set of prices at which each person prefers a different room.<sup><a href="#r7" aria-label="Source 7">7</a></sup></p>
+<p>We’ve moved it to a restaurant. Ana, Bo and Cy share three plates and a $63 bill. Every dot is one way to price the plates, in steps of $9. At each dot we ask one of the three a single question: at these prices, which plate would you take?</p>
+</div>
+<aside class="side"><div class="note"><b>The conditions</b>At any prices, each person finds some plate acceptable. A plate that costs nothing beats one that costs something. And nobody’s choice jumps at the last cent. Being reasonable isn’t on the list.</div></aside>
+</div>
+<figure class="field blue"><div class="wrap two">
+<div class="stage" id="f-freedom" data-h="500"></div>
+<div class="ctl">
+<p class="ft" id="frsay" aria-live="polite"></p>
+<p class="fs" id="frdet"></p>
+<ul class="keyl"><li><i class="kf">F</i>the fish</li><li><i class="kd">D</i>the duck</li><li><i class="kp">P</i>the pie</li></ul>
+<p class="fs">Tap a dot inside the triangle to change that person’s mind. Try to leave them with nothing to agree on.</p>
+<div class="bts"><button class="btn" id="frbad">Make them difficult</button><button class="btn" id="frok">Sensible again</button></div>
+</div>
+<figcaption><span><b>Figure 1, splitting the bill.</b> A marked triangle is a place where three nearly equal bills get three different answers, one from each friend. Around the edge a plate is free, so the answer is fixed. The number of marked triangles is always odd, so it’s never zero.<sup><a href="#r7" aria-label="Source 7">7</a></sup></span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main">
+<p class="big">It asked what they’d choose. It never asked why, and it never compared them.</p>
+<p>Smaller steps bring the three closer, down to the cent if you have the patience. Our <a href="ontology-driven-applied-ai.html">first article</a> argued that an engine owes you its reasons. This is the other half of the bargain: you don’t owe it yours.</p>
+</div>
+<aside class="side"><div class="note"><b>Su on freedom</b>“True freedom never comes without cost, relationship, or responsibility.”<sup><a href="#r8" aria-label="Source 8">8</a></sup> Here the cost is $63.</div></aside>
+</div>
+</section>
+
+<section id="love">
+<div class="wrap"><p class="num ones">1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1</p></div>
+<div class="wrap g">
+<div class="main">
+<h2>“What are you going through?”</h2>
+<p>Su’s address begins with a man named Christopher, who had written to him from a federal prison to ask for help with studying mathematics. “When you think of who does mathematics, would you think of Christopher?”<sup><a href="#r1" aria-label="Source 1">1</a></sup> Christopher Jackson’s letters now close the chapters of the book,<sup><a href="#r2" aria-label="Source 2">2</a></sup> and he receives a share of its royalties.<sup><a href="#r5" aria-label="Source 5">5</a></sup></p>
+<p>The list of longings ends with love, which sounds like the soft part. Weil makes it exact. To love your neighbor, she writes, means being able to ask, “What are you going through?” It means recognizing a person “not only as a unit in a collection”.<sup><a href="#r9" aria-label="Source 9">9</a></sup></p>
+<p>You’ve been a unit in a collection for some time now. Here’s what we made of you.</p>
+</div>
+</div>
+<figure class="field yel"><div class="wrap">
+<div class="stage line" id="f-love" data-h="70"></div>
+<p class="ft" id="lvt">Tonight you’ve been read as</p>
+<ul id="reads"></ul>
+<p class="fs" id="lvn" aria-live="polite">Cross out whatever you’d rather not be known by.</p>
+<div class="own"><label class="ft" for="mine">And how would you like to be read?</label>
+<div class="ownr"><input id="mine" maxlength="90" autocomplete="off" placeholder="In your own words"><button class="btn p" id="minego">Read me this way</button></div>
+<p id="mineout" aria-live="polite"></p></div>
+<figcaption><span><b>Figure 1, for the last time.</b> What you type stays on this page. We can’t see it, and for once that’s the point.</span></figcaption>
+</div></figure>
+<div class="wrap g after"><div class="main wide">
+<p class="big huge">Every reading of you was true. None of them was you.</p>
+</div></div>
+</section>
+
+<section id="claims">
+<div class="wrap"><p class="num">36 + 0</p></div>
+<div class="wrap g">
+<div class="main">
+<h2>What we’ve proved so far is the zero</h2>
+<p>The mathematics above is proved, by other people. What follows is Bestshot’s, and it’s untested. Each belief comes with the result that would sink it.</p>
+</div>
+</div>
+<div class="wrap"><ol class="bel">
+<li><h3>Show the reading</h3><p>A guest who can see how they’ve been read, and correct it, will trust a recommendation more than one who can’t.</p><p><b>We’re wrong if</b> seeing the reading makes no difference, or simply feels like being watched.</p></li>
+<li><h3>Ask once</h3><p>For guests who don’t resemble the rest, one good question beats any number of clever guesses.</p><p><b>We’re wrong if</b> guessing serves those guests as well as asking does.</p></li>
+<li><h3>Count who, not only how many</h3><p>A system’s mistakes gather on the same few people. An average will hide that, so we should report how the worst-read guests fare beside the score.</p><p><b>We’re wrong if</b> the misread guests turn out to be different people every night.</p></li>
+<li><h3>Choices are enough</h3><p>A table can agree on a shared meal from what people choose, without anyone explaining their diet, budget or mood.</p><p><b>We’re wrong if</b> groups that explain themselves end up happier with dinner.</p></li>
+</ol></div>
+</section>
+
+<section id="end">
+<div class="wrap g">
+<div class="main wide">
+<h2>About those section numbers</h2>
+<p>If you thought they were broken, work them out. Four times nine. Six odd numbers. The average of two others. Every section of this article has the same number, read seven ways.</p>
+<p>We chose thirty-six for its square and its triangle. Then we learned that it was taken. An old Jewish tradition, going back to the Talmud, says that the world always holds at least thirty-six righteous people. In later folk tales they are hidden. They live humbly, nobody notices them, and they pass for anyone.<sup><a href="#r10" aria-label="Source 10">10</a></sup></p>
+<p>It’s a story and not a statistic, but it makes a very good rule for a waiter, and maybe for a machine.</p>
+<p class="big huge">You can’t tell which <span class="nb">thirty-six</span>. So read everyone as if they might be one.</p>
+</div>
+</div>
+</section>
+</main>
+
+<div class="refs"><div class="wrap"><h2>Sources</h2><ol>
+<li id="r1">Su, F. (2017). <a href="https://francissu.substack.com/p/mathematics-for-human-flourishing">Mathematics for human flourishing</a>. Farewell address as president of the Mathematical Association of America, as published by the author. The Weil lines on reading are quoted from it.</li>
+<li id="r2"><a href="https://scholarworks.umt.edu/cgi/viewcontent.cgi?article=1608&context=tme">Review of <i>Mathematics for Human Flourishing</i></a>. <i>The Mathematics Enthusiast</i>. The book: Su, F., with reflections by Christopher Jackson (2020), <a href="https://yalebooks.yale.edu/9780300258516/mathematics-for-human-flourishing">Yale University Press</a>. Winner of the MAA’s 2021 Euler Book Prize.</li>
+<li id="r3">Daniels, G. S. (1952). <a href="https://apps.dtic.mil/sti/tr/pdf/AD0010203.pdf">The “average man”?</a> Technical note, Wright Air Development Center, US Air Force. “Average” meant within 0.3 standard deviations of the mean.</li>
+<li id="r4">Longoni, C., Bonezzi, A. and Morewedge, C. K. (2019). <a href="https://ideas.repec.org/a/oup/jconrs/v46y2019i4p629-650..html">Resistance to medical artificial intelligence</a>. <i>Journal of Consumer Research</i>, 46(4), 629-650. Read as an abstract.</li>
+<li id="r5"><a href="https://www.scientificamerican.com/blog/roots-of-unity/an-inclusive-vision-of-math/">An inclusive vision of math</a>. <i>Scientific American</i>, Roots of Unity.</li>
+<li id="r6">Weil, S. (1952). <a href="https://en.wikiquote.org/wiki/Gravity_and_Grace"><i>Gravity and Grace</i></a>, translated by Arthur Wills, pp. 121-122. Quoted from Wikiquote.</li>
+<li id="r7">Su, F. E. (1999). <a href="https://www.cs.toronto.edu/~nisarg/teaching/2556s19/papers/rent.pdf">Rental harmony: Sperner’s lemma in fair division</a>. <i>The American Mathematical Monthly</i>, 106. The plates and the $63 are ours.</li>
+<li id="r8">Barandes, J. <a href="https://www.harvardmagazine.com/print/68046?page=all">The mystery of mathematics</a>. <i>Harvard Magazine</i>. Quoting the book.</li>
+<li id="r9">Weil, S. (1951). <a href="https://dn760006.eu.archive.org/0/items/Weil1951ReflectionsOnTheRightUseOfSchoolStudiesWithAViewToTheLoveOfGod/Weil%20-%201951%20-%20Reflections%20on%20the%20Right%20Use%20of%20School%20Studies%20With%20a%20View%20To%20the%20Love%20of%20God.pdf">Reflections on the right use of school studies with a view to the love of God</a>. English translation.</li>
+<li id="r10"><a href="https://jewishvirtuallibrary.org/jsource/judaica/ejud_0002_0012_0_11784.html">Lamed vav zaddikim</a>. <i>Encyclopaedia Judaica</i>, Jewish Virtual Library. The Talmud gives the number. The hiding comes from later folklore.</li>
+</ol></div></div>
+<footer><div class="wrap"><span>Bestshot Research, December 2026. Not peer reviewed.</span><nav aria-label="Footer"><a href="../index.html">Home</a><a href="index.html">For Research</a><a href="articles.html">Articles</a></nav></div></footer>
+<script>
+{
+// One figure: thirty-six guests, i = 0..35. Every stage below draws the same guests with a different reading.
+const $=i=>document.getElementById(i),N=36,NS='http://www.w3.org/2000/svg';
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let you=16,picked=false;
+const C={ink:'#111',blue:'#2A4FB8',red:'#C23B2E',yel:'#F4C64E',night:'#050507',w:'#fff'};
+const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+const stages=[];
+
+// a stage: layout(W,H) returns {d:[{x,y,r,f,o,s,t}], back(svg)}; dots glide to it
+function stage(id,{layout,count=N,ring='#fff',pick=true}){
+  const box=$(id),svg=el('svg',{role:'img','aria-label':'Thirty-six dots, one for each guest'},box),back=el('g',{},svg),front=el('g',{},svg);
+  let now=[],raf=0,W=0;
+  const g=[...Array(count)].map((_,i)=>{const n=el('g',{class:pick&&i<N?'tapd':''},front);el('circle',{class:'hit',fill:'transparent',r:12},n);el('circle',{class:'d',r:0},n);el('text',{dy:5},n);if(pick&&i<N)n.addEventListener('click',()=>setYou(i));return n});
+  const halo=el('circle',{fill:'none',stroke:ring,'stroke-width':2.5,'pointer-events':'none'},front);
+  const put=()=>{now.forEach((p,i)=>{const [h,c]=g[i].children;for(const e of[h,c]){e.setAttribute('cx',p.x.toFixed(1));e.setAttribute('cy',p.y.toFixed(1))}h.setAttribute('r',Math.max(p.r+3,12));c.setAttribute('r',Math.max(p.r,0).toFixed(1));g[i].children[2].setAttribute('x',p.x);g[i].children[2].setAttribute('y',p.y)});const p=now[you];halo.setAttribute('cx',p.x);halo.setAttribute('cy',p.y);halo.setAttribute('r',p.r+5)};
+  const S={svg,back,g,draw(fast){
+    W=box.clientWidth||W||360;const H=S.h?S.h(W):Math.min(+box.dataset.h,Math.max(W*.98,300));
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);back.replaceChildren();
+    const to=layout(W,H,back);
+    to.forEach((p,i)=>{const c=g[i].children[1],t=g[i].children[2];c.setAttribute('fill',p.f||'#fff');c.setAttribute('fill-opacity',p.o??1);c.setAttribute('stroke',p.s||'none');c.setAttribute('stroke-width',p.s?2:0);t.textContent=p.t||'';t.setAttribute('fill',p.tf||C.ink)});
+    cancelAnimationFrame(raf);
+    if(fast||still||!now.length){now=to.map(p=>({x:p.x,y:p.y,r:p.r}));return put()}
+    const from=now.map(p=>({...p})),t0=performance.now(),T=620;
+    const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/T)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;now=from.map((p,i)=>({x:p.x+(to[i].x-p.x)*e,y:p.y+(to[i].y-p.y)*e,r:p.r+(to[i].r-p.r)*e}));put();if(k<1)raf=requestAnimationFrame(step)};
+    raf=requestAnimationFrame(step)}};
+  stages.push(S);
+  new ResizeObserver(()=>{if(box.clientWidth!==W)S.draw(true)}).observe(box);
+  return S}
+const square=(W,H,k=.33)=>{const s=Math.min(W,H)/6,x0=(W-6*s)/2+s/2;return[...Array(N)].map((_,i)=>({x:x0+i%6*s,y:s/2+(i/6|0)*s,r:s*k}))};
+
+// cover
+const pick=$('pick');
+pick.innerHTML=[...Array(N)].map((_,i)=>`<button type="button" aria-label="Guest ${i+1}" aria-pressed="false"><svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true"><circle class="d" cx="50" cy="50" r="35"/><circle class="o" cx="50" cy="50" r="41"/></svg></button>`).join('');
+[...pick.children].forEach((b,i)=>b.addEventListener('click',()=>setYou(i)));
+
+// play
+let per=7,cousin=0;const tried=new Set();
+const play=stage('f-play',{count:N+1,layout(W,H){
+  const n=N+cousin,rows=Math.ceil(n/per),full=Math.floor(n/per),s=Math.min(W/per,H/rows,60),x0=(W-per*s)/2+s/2,y0=(H-rows*s)/2+s/2;
+  return[...Array(N+1)].map((_,i)=>{if(i>=n)return{x:W-20,y:H+10,r:0};const r=i/per|0,alone=r>=full;return{x:x0+i%per*s,y:y0+r*s,r:s*.34,f:i===N?C.yel:'#fff',o:alone?0:1,s:alone?(i===N?C.yel:'#fff'):0}})}});
+const word=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'],big=n=>n<13?word[n]:String(n),cap=s=>s[0].toUpperCase()+s.slice(1);
+function playSay(){const n=N+cousin,left=n%per,t=n/per|0;
+  $('perout').textContent=per;
+  $('playsay').textContent=left?`${cap(big(t))} full tables, and ${left===1?'one person':big(left)+' people'} with nowhere to sit.`:`${cap(big(t))} tables of ${big(per)}, and nobody left over.`;
+  if(cousin&&[...tried].filter(k=>k>100).length>10)$('playsay').textContent='You’ve tried them all. Send the cousin home or order pizza.';
+  $('tried').innerHTML=[...tried].filter(k=>cousin?k>100:k<100).map(k=>k%100).sort((a,b)=>a-b).map(k=>`<li${n%k?' class="no"':''}>${k}</li>`).join('')}
+$('per').addEventListener('input',e=>{per=+e.target.value;tried.add(per+cousin*100);playSay();play.draw()});
+$('cousin').addEventListener('click',e=>{cousin=1-cousin;e.currentTarget.setAttribute('aria-pressed',!!cousin);e.currentTarget.textContent=cousin?'Send the cousin home':'Somebody brings a cousin';tried.add(per+cousin*100);playSay();play.draw()});
+
+// beauty
+let bmode='rows';
+const T=[];for(let r=0,i=0;r<8;r++)for(let c=0;c<=r;c++,i++)T.push([r,c]);
+const cube=[[0,0,1]];for(let b=0;b<2;b++)for(let i=0;i<4;i++)cube.push([b,i,2]);for(let b=0;b<3;b++)for(let i=0;i<9;i++)cube.push([b,i,3]);
+const B={rows:[i=>i/6|0,'6 + 6 + 6 + 6 + 6 + 6','Six rows of six. True, and a little dull. This is how a form reads people.'],
+ corners:[i=>Math.max(i%6,i/6|0),'1 + 3 + 5 + 7 + 9 + 11','The first six odd numbers. They were in there all along.'],
+ diag:[i=>i%6+(i/6|0),'1 + 2 + 3 + 4 + 5 + 6 + 5 + 4 + 3 + 2 + 1','Count up to six and back down again, and you’ve squared it.'],
+ rings:[i=>Math.min(i%6,i/6|0,5-i%6,5-(i/6|0)),'20 + 12 + 4','Three frames, one inside the other. Each has eight dots fewer than the last.'],
+ tri:[i=>T[i][0],'1 + 2 + 3 + 4 + 5 + 6 + 7 + 8','The square was a triangle that nobody had asked.'],
+ cubes:[i=>cube[i][2],'1³ + 2³ + 3³','One 1, two squares of four, three squares of nine. Add 1, 2 and 3, square the answer, and you’re back at thirty-six.']};
+const beauty=stage('f-beauty',{ring:'#fff',layout(W,H){
+  let p;
+  if(bmode==='tri'){const s=Math.min(W/8,H/7.2);p=T.map(([r,c])=>({x:W/2+(c-r/2)*s,y:s*.45+r*s*.87,r:s*.33}))}
+  else if(bmode==='cubes'){const s=Math.min(W/10.4,H/7.6);p=cube.map(([b,i,n])=>{const y=[0,.3*s,1.8*s,4.5*s][n],x=(W-(n*n+(n-1)*.6)*s)/2+s/2+b*(n+.6)*s;return{x:x+i%n*s,y:y+(i/n|0)*s,r:s*.36}})}
+  else p=square(W,H);
+  const f=B[bmode][0];return p.map((q,i)=>({...q,f:f(i)%2?C.yel:'#fff'}))}});
+function beautySay(){$('beqn').textContent=B[bmode][1];$('bsay').textContent=B[bmode][2];document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===bmode))}
+document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{bmode=b.dataset.b;beautySay();beauty.draw()}));
+
+// the average table
+const A=["--++0-+--+00-0++--0-++0+-000-0-+0++0", "00--0-00+-+++-++--+--+-+-0+0+000-+00", "-0++-++00-0+0+--00-++00--0+0--0+-+-+", "--0+-++0-++0+0++00-00--0+-++--0-00-+", "-000-+0--+0-+--000--++00++++0+-++-0-"],AN=['hunger','spice','spending','hurry','talk'],
+ LOW=['not hungry enough','too careful with chili','too thrifty','in no hurry at all','too quiet'],HIGH=['too hungry','too fond of chili','too generous','in too much of a hurry','too talkative'];
+const on=new Set(),fits=i=>[...on].every(k=>A[k][i]==='0');
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const avg=stage('f-average',{ring:C.red,layout(W,H,back){
+  const R=Math.min(W*.3,H*.31),cx=W/2,cy=H/2,r=Math.max(7,R*.085);
+  el('circle',{cx,cy,r:R,fill:C.yel},back);
+  const inn=[],out=[];for(let i=0;i<N;i++)(fits(i)?inn:out).push(i);
+  const p=[];inn.forEach((i,n)=>{const q=inn.length<2?0:R*.86*Math.sqrt((n+.35)/inn.length)*(inn.length<5?.55:1),a=n*2.39996;p[i]={x:cx+q*Math.cos(a),y:cy+q*Math.sin(a),r:r*1.1,f:C.ink}});
+  const ro=Math.min(W/2-r-7,H/2-r-7,R+r*4.4);out.forEach((i,n)=>{const a=-Math.PI/2+n/Math.max(out.length,24)*2*Math.PI;p[i]={x:cx+ro*Math.cos(a),y:cy+ro*Math.sin(a),r:Math.min(r,ro*Math.PI/Math.max(out.length,24)*.8),f:'#fff',s:C.ink}});
+  return p}});
+function avSay(){const k=[...on].sort(),n=[...Array(N).keys()].filter(fits).length;
+  $('avsay').textContent=!k.length?'A table is reserved for the average guest.':n===0?'The table is empty. The average guest didn’t come.':n===1?'One guest is average so far. Ask one more thing.':`${n} of 36 are average on ${list(k.map(i=>AN[i]))}.`;
+  const off=k.filter(i=>A[i][you]!=='0').map(i=>A[i][you]==='-'?LOW[i]:HIGH[i]);
+  $('avyou').textContent=!k.length?'Say what “average” should mean. One thing at a time.':off.length?`You’re standing. You’re ${list(off)}.`:'You’re still sitting. Don’t get comfortable.'}
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.a;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));avSay();avg.draw()}));
+
+// thirty nights
+const six=()=>{const s=new Set([you]);for(const i of[3,11,14,22,27,31,8])if(s.size<6)s.add(i);return s};
+let miss=Array(N).fill(0),nights=0,rule='',tick=0;
+const just=stage('f-justice',{layout(W,H){const p=square(W,H),s=Math.min(W,H)/6;return p.map((q,i)=>({...q,r:miss[i]?s*.47*Math.sqrt(miss[i]/30):2.5}))}});
+function justSay(){const w=miss.reduce((a,b)=>a+b,0);$('jn').textContent=nights;$('jw').textContent=w;$('jy').textContent=miss[you];$('jr').textContent=nights?Math.round(100*(1-w/(36*nights)))+'%':'–';
+  document.querySelectorAll('[data-j]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===rule));
+  $('jsay').textContent=!rule?'Choose a waiter. We’ll open for thirty nights.':nights<30?'Open.':rule==='look'?'The same six, every single night. One of them is you.':rule==='dice'?'A few bad nights for everybody, you included.':'Nobody got the wrong menu. It cost thirty-six questions, all on the first night.'}
+function month(j){rule=j;miss=Array(N).fill(0);nights=0;clearInterval(tick);
+  const night=()=>{nights++;let w=j==='look'?[...six()]:[];if(j==='dice'){const a=[...Array(N).keys()];while(w.length<6)w.push(a.splice(Math.random()*a.length|0,1)[0])}w.forEach(i=>miss[i]++)};
+  if(still){while(nights<30)night();just.draw(true);return justSay()}
+  just.draw(true);justSay();tick=setInterval(()=>{night();just.draw(true);justSay();if(nights>=30)clearInterval(tick)},55)}
+document.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',()=>month(b.dataset.j)));
+
+// the bill: prices fish 9i, duck 9j, pie 9k with i+j+k=7. Row r from the top has i=7-r.
+const V=T.map(([r,c])=>[7-r,r-c,c]),at=Object.fromEntries(V.map((v,i)=>[v.join(),i])),PL=['fish','duck','pie'],WHO=['Ana','Bo','Cy'];
+const owner=v=>((v[0]-v[1])%3+3)%3,edge=v=>v.some(q=>!q);
+const taste=[[4,2.7,2.3],[2.4,3.8,2.5],[2.1,2.3,3.2]]; // what each would happily pay, in steps of $9
+const want=i=>{const v=V[i];if(edge(v)){const z=[0,1,2].filter(k=>!v[k]);return z.length>1?z.sort((a,b)=>taste[owner(v)][b]-taste[owner(v)][a])[0]:z[0]}return[0,1,2].sort((a,b)=>taste[owner(v)][b]-v[b]-taste[owner(v)][a]+v[a])[0]};
+let lab=V.map((_,i)=>want(i));
+const TRI=[];V.forEach(([i,j,k])=>{const a=at[[i,j,k].join()],b=at[[i-1,j+1,k].join()],c=at[[i-1,j,k+1].join()],d=at[[i-1,j+1,k].join()],e=at[[i,j+1,k-1].join()];if(b!=null&&c!=null)TRI.push([a,b,c]);if(d!=null&&e!=null)TRI.push([a,d,e])});
+const fair=()=>TRI.filter(t=>new Set(t.map(i=>lab[i])).size===3);
+const free=stage('f-freedom',{pick:false,ring:'#fff',layout(W,H,back){
+  const s=Math.min((W-28)/7.05,(H-34)/6.2),x=([r,c])=>W/2+(c-r/2)*s,y=([r])=>19+r*s*.87,P=T.map(q=>({x:x(q),y:y(q)}));
+  TRI.forEach(t=>el('path',{d:'M'+t.map(i=>P[i].x.toFixed(1)+' '+P[i].y.toFixed(1)).join('L')+'Z',fill:'none',stroke:'#fff','stroke-opacity':.38,'stroke-width':1},back));
+  fair().forEach(t=>el('path',{d:'M'+t.map(i=>P[i].x.toFixed(1)+' '+P[i].y.toFixed(1)).join('L')+'Z',fill:C.red,stroke:C.red,'stroke-width':Math.max(8,s*.62),'stroke-linejoin':'round'},back));
+  const r=Math.min(17,s*.33);return P.map((p,i)=>({...p,r:edge(V[i])?r*.8:r,f:['#fff',C.yel,C.night][lab[i]],t:'FDP'[lab[i]],tf:lab[i]===2?'#fff':C.ink}))}});
+free.h=W=>Math.min(500,(W-28)/7.05*6.09+38);
+const usd=n=>n?'$'+n*9:'free',tag=i=>{const v=V[i];return`${WHO[owner(v)]}, with fish at ${usd(v[0])}, duck at ${usd(v[1])}, pie at ${usd(v[2])}: takes the ${PL[lab[i]]}`};
+free.g.forEach((n,i)=>{if(edge(V[i]))return;n.setAttribute('class','tapd');n.setAttribute('role','button');n.setAttribute('tabindex',0);
+  const go=()=>{lab[i]=(lab[i]+1)%3;frSay(i);free.draw()};n.addEventListener('click',go);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+free.svg.setAttribute('role','group');free.svg.setAttribute('aria-label','A triangle of thirty-six ways to price three plates');
+function frSay(last){const F=fair(),t=F[F.length>>1];
+  $('frsay').textContent=F.length===1?'One place where all three walk away happy.':`${cap(big(F.length))} places where all three walk away happy.`;
+  const m=[0,1,2].map(k=>t.reduce((x,i)=>x+V[i][k]*3,0)),bill=m.map((x,k)=>`the ${PL[k]} ${x?'at $'+x:'free'}`);
+  $('frdet').textContent=(last!=null?tag(last)+'. ':'')+`${F.length>1?'One of them has ':'It has '}${list(bill)}, give or take a step. ${list(t.map(i=>[owner(V[i]),`${WHO[owner(V[i])]} would take the ${PL[lab[i]]}`]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]))}.`;
+  free.g.forEach((n,i)=>n.setAttribute('aria-label',tag(i)))}
+$('frbad').addEventListener('click',()=>{lab=lab.map((l,i)=>edge(V[i])?l:Math.random()*3|0);frSay();free.draw()});
+$('frok').addEventListener('click',()=>{lab=V.map((_,i)=>want(i));frSay();free.draw()});
+
+// you
+const love=stage('f-love',{ring:C.ink,layout(W,H){const cols=W<640?18:36,s=W/cols;return[...Array(N)].map((_,i)=>({x:s/2+i%cols*s,y:(cols<36?16+(i/cols|0)*32:H/2),r:Math.min(s*.3,9),f:C.ink}))}});
+const struck=new Set();
+function reads(){const r=you/6|0,c=you%6,[a,b]=T[you],v=V[you],k=Math.max(r,c),av=[0,1,2,3,4].filter(q=>A[q][you]==='0');
+  return[`guest ${you+1} of 36`,`the ${nth(c+1)} person at the ${nth(r+1)} table`,
+  k?`one dot out of the odd number ${2*k+1}`:'an odd number, all by yourself',
+  av.length?`average on ${list(av.map(q=>AN[q]))}, and on nothing else`:'not average on anything we asked',
+  'a mistake the waiter makes thirty nights in a row',
+  list(v.map((q,i)=>[PL[i],q*9]).filter(q=>q[1]).map(q=>`${q[1]===18?'an':'a'} $${q[1]} ${q[0]}`))]}
+function readSay(){const R=reads();$('reads').innerHTML=R.map((t,i)=>`<li><button type="button" aria-pressed="${struck.has(i)}">${t}</button></li>`).join('');
+  const n=struck.size;$('lvn').textContent=!n?'Cross out whatever you’d rather not be known by.':n===R.length?'All of them. Fair enough. They’re still all true.':`${cap(big(n))} crossed out. ${n===1?'It’s':'They’re'} still true.`;
+  [...$('reads').children].forEach((l,i)=>l.firstChild.addEventListener('click',()=>{struck.has(i)?struck.delete(i):struck.add(i);readSay();$('reads').children[i].firstChild.focus()}))}
+const own=()=>{const t=$('mine').value.trim();$('mineout').textContent=t?`Guest ${you+1}: ${t}`:''};
+$('minego').addEventListener('click',own);$('mine').addEventListener('keydown',e=>{if(e.key==='Enter')own()});
+
+// the page keeps telling you who you are
+const ME={cover:()=>`guest ${you+1}`,play:()=>`table ${(you/per|0)+1}, seat ${you%per+1}`,beauty:()=>`corner ${Math.max(you/6|0,you%6)+1} of 6`,average:()=>{const n=A.filter(a=>a[you]==='0').length;return`average on ${n} of 5`},justice:()=>'one of the six',freedom:()=>`1 of 36 bills`,love:()=>'6 readings',claims:()=>'untested',end:()=>'one of thirty-six'};
+let where='cover';const me=()=>$('metext').textContent=picked||where!=='cover'?ME[where]():'not picked yet';
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)where=e.target.id});if(!picked&&where!=='cover'&&where!=='play')assign();me()},{rootMargin:'-45% 0px -50% 0px'});
+['cover',...[...document.querySelectorAll('main>section')].map(s=>s.id)].forEach(i=>io.observe($(i)));
+function assign(){picked=true;$('picktip').innerHTML=`<b>Figure 1.</b> You didn’t pick, so we made you guest ${you+1}. It happens to people all the time.`;show()}
+function show(){[...pick.children].forEach((b,i)=>b.setAttribute('aria-pressed',picked&&i===you))}
+function setYou(i){you=i;picked=true;show();$('picktip').innerHTML=`<b>Figure 1.</b> You’re guest ${i+1}. Remember the ring. It will follow you down the page.`;struck.clear();
+  if(rule==='look'&&nights>=30){miss=Array(N).fill(0);six().forEach(k=>miss[k]=30)}
+  stages.forEach(s=>s.draw(true));avSay();justSay();readSay();me();if($('mineout').textContent)own();save()}
+const save=()=>window.claude?.hot?.snapshot?.(()=>({you:picked?you:null,mine:$('mine').value}));
+$('mine').addEventListener('input',save);
+playSay();beautySay();avSay();justSay();frSay();readSay();stages.forEach(s=>s.draw(true));me();
+const back=d=>{if(d&&d.you!=null)setYou(d.you);if(d?.mine)$('mine').value=d.mine};
+window.claude?.hot?.ready?window.claude.hot.ready(back):back(window.claude?.hot?.data);
+}
+
+</script>
+</body>
+</html>
