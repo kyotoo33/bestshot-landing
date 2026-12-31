@@ -8,12 +8,11 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <script>
-/* Happy New Year page: takes the home page's place while the visitor's own calendar says January 1, 2027, then never again. Page and pictures in newyear/. Look at it any day with ?newyear */
+/* Happy New Year: on January 1, 2027, by the visitor's own calendar, the page opens on one more section above the normal opening, then never again. Section and pictures in newyear/. See it any day with ?newyear */
 (function(l,n,D){try{var d=new Date(),q=/[?&]newyear\b/.test(l.search);
-if(!q&&(d.getFullYear()!==2027||d.getMonth()!==0||d.getDate()!==1||l.hash.length>1||/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(n.userAgent)))return;
-try{if(sessionStorage.getItem('bs-ny27'))return}catch(e){}
-window.__nyKeep=q;D.title='Happy New Year from Bestshot';
-D.write('<link rel="stylesheet" href="newyear/ny.css"></head><body><script src="newyear/ny.js" onerror="location.hash=\'top\';location.reload()"><\/script><plaintext style="display:none">')}catch(e){}})(location,navigator,document)
+if(!q&&(d.getFullYear()!==2027||d.getMonth()!==0||d.getDate()!==1||/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(n.userAgent)))return;
+window.__nyKeep=q;window.__nyOn=true;if(l.hash==='#top')history.replaceState(null,'',l.pathname+l.search);
+D.write('<style>.pre{display:none!important}#newyear{position:relative;background:#000;height:150vh;height:150svh}.nav{transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s!important}.ny-gift .nav{opacity:0;pointer-events:none}#newyear~#top .hp-ph::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:40%;background:linear-gradient(#000,transparent);opacity:var(--edge,1)}@media (prefers-reduced-motion:reduce){#newyear{height:100vh;height:100svh}#newyear~#top .hp-ph::before{display:none}}</style>')}catch(e){}})(location,navigator,document)
 </script>
 <link rel="preload" href="fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -1675,6 +1674,7 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
 </div></header>
 
 <main>
+<script>if(window.__nyOn)document.write('<section id="newyear" data-nav="dark" aria-label="Happy New Year 2027"></section><script async src="newyear/ny.js" onerror="document.getElementById(\'newyear\').remove()"><\/script>')</script>
 <section class="hero seq" id="top" data-nav="dark" aria-label="Introduction">
   <div class="pin" id="heroPin">
     <div class="hp-ph" id="hpPh"><img id="hpImg" src="img/v/fine.webp" alt="A waiter pouring white wine for two guests at a dinner table" width="1000" height="1000" fetchpriority="high" decoding="async"></div>
@@ -2027,6 +2027,7 @@ let heroX = 1;
 
 /* ———— 02 hero: the question settles into order, then the pour joins service, moment and guest ———— */
 const heroIntro = { v: 0, start() {} };
+const nyOn = !!$('#newyear'); /* January 1, 2027: one more section stands above this one */
 (() => {
   const sec = $('#top'), pin = $('#heroPin'), ph = $('#hpPh'), img = $('#hpImg'), svg = $('#hpL'), q = $('#hpQ');
   const NS = 'http://www.w3.org/2000/svg', mkS = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
@@ -2068,8 +2069,8 @@ const heroIntro = { v: 0, start() {} };
     sec.classList.add('ord'); requestAnimationFrame(() => requestAnimationFrame(settle));
     const t1 = setTimeout(() => sec.classList.add('no'), 1700), t2 = setTimeout(() => sec.classList.add('lit'), 2300);
     let fin = 0; const done = () => { if (fin) return; fin = 1; clearTimeout(t1); clearTimeout(t2); sec.classList.add('no'); setTimeout(() => sec.classList.add('lit'), 250); };
-    addEventListener('scroll', () => { if (scrollY > 8) done(); }, { once: false, passive: true });
-    ['wheel', 'touchmove', 'keydown'].forEach((ev) => addEventListener(ev, done, { once: true, passive: true }));
+    addEventListener('scroll', () => { if (scrollY > sec.offsetTop + 8) done(); }, { once: false, passive: true });
+    if (!nyOn) ['wheel', 'touchmove', 'keydown'].forEach((ev) => addEventListener(ev, done, { once: true, passive: true }));
   };
   if (motion) scatter();
   img.complete ? layout() : img.addEventListener('load', layout, { once: true });
@@ -3219,7 +3220,13 @@ const h1 = $('#h1');
 const go = () => {
   if (root.classList.contains('ready')) return;
   root.classList.add('ready');
-  setTimeout(() => { h1.classList.add('in'); $$('.hero .fade,.hero .eyebrow').forEach((e) => e.classList.add('in')); heroIntro.start(); }, motion ? 350 : 0);
+  const open = () => setTimeout(() => { h1.classList.add('in'); $$('.hero .fade,.hero .eyebrow').forEach((e) => e.classList.add('in')); heroIntro.start(); }, motion ? 350 : 0);
+  if (!nyOn || !('IntersectionObserver' in window)) { open(); return; }
+  /* the opening waits until it is really in view */
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); open(); } }, { rootMargin: '0px 0px -40% 0px' });
+  io.observe($('#top'));
+  /* the header read its colour while it was still above the page */
+  nav.classList.add('dark'); setTimeout(navTheme, 700);
 };
 const t0 = performance.now();
 Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1800))]).then(() => setTimeout(go, Math.max(0, 900 - (performance.now() - t0))));

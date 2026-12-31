@@ -1,50 +1,40 @@
-/* Bestshot · Happy New Year 2027. Shown on the home page for one day, by the visitor's own calendar.
+/* Bestshot · Happy New Year 2027. The first section of the home page for one day, by the visitor's own calendar.
+   Loaded inside the section's shadow root by ny.js, which also declares the fonts.
    Type: Newsreader, the face of the research articles (OFL, cut down in fonts/). Four cuts, each at its proper optical size:
    greeting (italic 310, display), display (roman 340, display), note (italic 400, 26pt), text (roman 480, 16pt).
-   Sizes and positions come from place() in ny.js: m margin, S greeting size, row button height, yw/yh year, ring, logo. */
-@font-face{font-family:"NY Greeting";src:url(fonts/newsreader-greeting.woff2) format("woff2");font-weight:300;font-style:italic;font-display:block}
-@font-face{font-family:"NY Display";src:url(fonts/newsreader-display.woff2) format("woff2");font-weight:400;font-display:block}
-@font-face{font-family:"NY Note";src:url(fonts/newsreader-note.woff2) format("woff2");font-weight:400;font-style:italic;font-display:block}
-@font-face{font-family:"NY Text";src:url(fonts/newsreader-text.woff2) format("woff2");font-weight:500;font-display:block}
-:root{--night:#020706;--ivory:#F3F0E9;--ochre:#D9A43A;--ink:#0A120F}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%;background:var(--night);color:var(--ivory);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-body{font:500 17px/1.3 "NY Text",Georgia,serif;font-kerning:normal;-webkit-font-smoothing:antialiased}
-.ny{position:fixed;inset:0;overflow:hidden}
+   Sizes and positions come from place() in ny.js: m margin, S greeting size, row its capitals, yw/yh year, ring. --words, --year, --air fall from 1 to 0 as the page scrolls on. */
+:host{display:block}
+.ny{--ivory:#F3F0E9;--ochre:#D9A43A;--ink:#0A120F;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000;color:var(--ivory);font:500 17px/1.3 "NY Text",Georgia,serif;letter-spacing:normal;font-kerning:normal;text-align:left;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box;margin:0}
 .ny a,.ny button{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ny :focus-visible{outline:2px solid var(--ochre);outline-offset:4px;border-radius:999px}
 /* the room: light the tree throws on the dark behind it */
-.air{position:absolute;inset:0;opacity:0;transition:opacity 3.2s 1s;background:radial-gradient(ellipse 62vmax 58vmax at 50% 46%,rgba(24,92,62,.62),rgba(12,52,36,.42) 34%,rgba(6,26,19,.2) 60%,transparent 78%)}
-.lit .air{opacity:1}
+.air{position:absolute;inset:0;opacity:0;transition:opacity 3.2s 1s;background:radial-gradient(ellipse 62vmax 58vmax at 50% 46%,rgba(24,92,62,.62),rgba(12,52,36,.42) 34%,rgba(6,26,19,.2) 60%,transparent 78%);-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.lit .air{opacity:var(--air,1);transition-duration:3.2s}
+.moving .air{transition:none}
 /* a trace of grain, so the dark gradient never shows rings */
-.ny::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(data:image/png;base64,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) 0 0/128px}
+.ny::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(data:image/png;base64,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) 0 0/128px}
 /* the year, drawn from its own ink: outer edges on the margin, inner edges equally far from the tree */
-.yr{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.yr{position:absolute;inset:0;pointer-events:none;will-change:transform;opacity:var(--year,1)}
 .yr svg{position:absolute;top:var(--yt);width:var(--yw);height:var(--yh);display:block;overflow:visible;opacity:0;transition:opacity 2.4s cubic-bezier(.3,0,.2,1)}
 .yr svg:first-child{left:var(--m)}.yr svg:last-child{right:var(--m)}
 .lit .yr svg{opacity:1}
 .ny canvas,.ny .still{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
-.ny .still{inset:auto;width:auto;max-width:none}
-/* top row: logo and lights share one middle line. the logo file has 3.77% of air on its left and 12.7% above the B */
-.logo{position:absolute;left:calc(var(--m) - var(--logo)*.0377);top:calc(var(--m) - var(--logo)*.0376);width:var(--logo);display:block}
-.logo img{width:100%;height:auto;display:block}
-.sw{position:absolute;right:calc(var(--m) - 14px);top:calc(var(--m) + var(--logo)*.1094 - 22px);display:flex}
-.ny .sw button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
-.sw i{width:16px;height:16px;border-radius:50%;background:var(--c);transition:box-shadow .35s}
-.sw button:hover i{box-shadow:0 0 0 3px var(--night),0 0 0 4px rgba(243,240,233,.5)}
-.sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--night),0 0 0 4.5px var(--ivory)}
-/* bottom row: the button is exactly as tall as the greeting's capitals and stands on the same baseline */
-h1{position:absolute;left:calc(var(--m) + var(--S)*.0413);bottom:calc(var(--m) - var(--S)*.265);font:italic 300 var(--S)/1 "NY Greeting",Georgia,serif;letter-spacing:-.012em;white-space:nowrap;pointer-events:none}
-h1 span{display:inline-block;padding:.1em .12em .3em .1em;margin:-.1em -.12em -.3em -.1em;clip-path:inset(0 100% 0 0);transition:clip-path .85s cubic-bezier(.45,.05,.3,1);transition-delay:calc(var(--i,0)*.5s)}
-h1 span:last-child{margin-left:-.19em}
-.said h1 span{clip-path:inset(0)}
-.go{position:absolute;right:var(--m);bottom:calc(var(--m) - (var(--gh) - var(--row))/2)}
-.ny .go{display:inline-flex;align-items:center;justify-content:center;height:var(--gh);min-width:calc(var(--gh)*3.1);padding:.13em calc(var(--gh)*.55) 0;border-radius:999px;background:var(--ivory);color:var(--ink);font-size:var(--fs);line-height:1;transition:background .3s}
-.ny .go:hover{background:var(--ochre)}
-.out{transition:opacity .5s;opacity:0}
+.ny .still{inset:auto;width:auto;max-width:none;--d:calc(var(--drain,0)*112% - 8%);-webkit-mask-image:linear-gradient(transparent var(--d),#000 calc(var(--d) + 14%));mask-image:linear-gradient(transparent var(--d),#000 calc(var(--d) + 14%))}
+/* bottom row: the greeting, and across from it a quiet sign that the page goes on */
+h2{opacity:var(--words,1);position:absolute;left:calc(var(--m) + var(--S)*.0413);bottom:calc(var(--m) - var(--S)*.265);font:italic 300 var(--S)/1 "NY Greeting",Georgia,serif;letter-spacing:-.012em;white-space:nowrap;pointer-events:none}
+h2 span{display:inline-block;padding:.1em .12em .3em .1em;margin:-.1em -.12em -.3em -.1em;clip-path:inset(0 100% 0 0);transition:clip-path .85s cubic-bezier(.45,.05,.3,1);transition-delay:calc(var(--i,0)*.5s)}
+h2 span:last-child{margin-left:-.19em}
+.said h2 span{clip-path:inset(0)}
+.cue{position:absolute;right:var(--m);bottom:var(--m);height:var(--row);display:flex;align-items:center;gap:14px;font-size:17px;line-height:1;color:rgba(243,240,233,.78);opacity:0;transition:opacity 1.2s .6s;pointer-events:none}
+.ready .cue{opacity:var(--words,1);transition-duration:.2s;transition-delay:0s}
+.cue b{position:relative;width:1.5px;height:max(44px,100%);background:rgba(243,240,233,.22);overflow:hidden}
+.cue b::after{content:"";position:absolute;inset:0 0 auto;height:42%;background:var(--ochre);transform:translateY(-100%);animation:fall 2.6s cubic-bezier(.5,.1,.3,1) infinite}
+@keyframes fall{70%,100%{transform:translateY(240%)}}
 /* the gift. closed, it is the thread ornament and a few words; open, a parcel in the three colours of the B */
 .ny .gift{position:absolute;left:0;top:0;width:0;height:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
 .ready .gift{opacity:1;visibility:visible;transition:opacity .9s}
+.going .gift{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .gift i{position:absolute;left:calc(var(--ring)/-2);top:calc(var(--ring)/-2);width:var(--ring);height:var(--ring);border-radius:50%}
 .gift i::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--ochre);animation:call 3.4s cubic-bezier(.2,.6,.3,1) 1s infinite}
 @keyframes call{0%{transform:scale(.5);opacity:0}18%{opacity:1}60%,100%{transform:scale(1.1);opacity:0}}
@@ -78,13 +68,13 @@ h1 span:last-child{margin-left:-.19em}
 .wish{display:none}
 .plain .gift,.plain .box{display:none}
 .wish{font:italic 400 clamp(18px,calc(var(--row)*.36),25px)/1.28 "NY Note",Georgia,serif}
-.plain .wish{display:block;position:absolute;right:calc(var(--m) + var(--gh)*3.1 + 36px);bottom:calc(var(--m) + var(--row)/2);transform:translateY(50%);width:min(17em,24vw);text-wrap:balance}
-/* portrait: one column, everything as wide as the button */
-.tall h1{left:50%;transform:translateX(-50%);margin-left:-.026em;bottom:calc(var(--m) + var(--row) + var(--S)*.355 + env(safe-area-inset-bottom))}
-.tall .go{left:calc(50% - var(--bw)/2);right:auto;width:var(--bw);bottom:calc(var(--m) + env(safe-area-inset-bottom))}
+.plain .wish{display:block;position:absolute;right:calc(var(--m) + 118px);bottom:calc(var(--m) + var(--row)/2);transform:translateY(50%);width:min(17em,24vw);text-wrap:balance;opacity:var(--words,1)}
+/* portrait: one column, the greeting as wide as the margins allow, the line under it */
+.tall h2{left:50%;transform:translateX(-50%);margin-left:-.026em;bottom:calc(var(--m) + 52px - var(--S)*.265)}
+.tall .cue{right:auto;left:50%;transform:translateX(-50%);height:34px;font-size:0;gap:0}.tall .cue b{height:34px}
 .slim .gift span{left:auto;right:var(--lr)}
 .tall .gift span{top:calc(var(--ly) - 18px);height:36px;padding:.13em 15px 0;font-size:16px}
-.tall.plain h1{bottom:calc(var(--m) + var(--row) + var(--S)*.355 + 66px + env(safe-area-inset-bottom))}
-.tall.plain .wish{left:var(--m);right:var(--m);width:auto;text-align:center;font-size:18px;transform:none;bottom:calc(var(--m) + var(--row) + 18px + env(safe-area-inset-bottom))}
+.tall.plain h2{bottom:calc(var(--m) + 122px - var(--S)*.265)}
+.tall.plain .wish{left:var(--m);right:var(--m);width:auto;text-align:center;font-size:18px;transform:none;bottom:calc(var(--m) + 50px)}
 @media (max-height:480px) and (min-aspect-ratio:1/1){.gift span{display:none}}
 @media (prefers-reduced-motion:reduce){.ny *{transition:none!important;animation:none!important}}
