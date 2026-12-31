@@ -1,18 +1,16 @@
-# Bestshot · V3 landing
+# Bestshot website
 
-Static landing page. No build step, no framework, no dependencies beyond the bundled `lenis.min.js` (smooth scroll).
+Source of https://www.bestshot.cc. Static site. No build step, no framework, no dependencies beyond the bundled `lenis.min.js` (smooth scroll).
 
 ## Run it
 
 The page loads images by relative path, so serve the folder rather than opening the file directly:
 
 ```
-cd bestshot-v3-landing
+cd <this folder>
 python3 -m http.server 8080
 # open http://localhost:8080
 ```
-
-`bestshot-v3-landing-single.html` (next to this folder) is the same page with every image and font inlined, for quick previews. Edit this folder, not that file.
 
 ## Files
 
