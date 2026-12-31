@@ -7,6 +7,14 @@
 <meta name="description" content="The best experience happens when the right service meets the right person at the right moment. Bestshot - Every guest. The right match. An experience worth every penny.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<script>
+/* Happy New Year page: takes the home page's place while the visitor's own calendar says January 1, 2027, then never again. Page and pictures in newyear/. Look at it any day with ?newyear */
+(function(l,n,D){try{var d=new Date(),q=/[?&]newyear\b/.test(l.search);
+if(!q&&(d.getFullYear()!==2027||d.getMonth()!==0||d.getDate()!==1||l.hash.length>1||/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(n.userAgent)))return;
+try{if(sessionStorage.getItem('bs-ny27'))return}catch(e){}
+window.__nyKeep=q;D.title='Happy New Year from Bestshot';
+D.write('<link rel="stylesheet" href="newyear/ny.css"></head><body><script src="newyear/ny.js" onerror="location.hash=\'top\';location.reload()"><\/script><plaintext style="display:none">')}catch(e){}})(location,navigator,document)
+</script>
 <link rel="preload" href="fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="claude:search" content="Bestshot V3 landing page, built around the line The best experience happens when the right service meets the right person at the right moment, a cinematic scroll-driven hospitality website in six stops: a plated dish whose ingredients connect into a mathematical graph under the headline Are human decisions random, a Menuhub phone moment, a graph that changes from weighted relationships to guests, tables and constraints, a stack of 3D product cards with a venue switcher, a find-your-setup guide with pricing, and a closing brand scene with animal avatars. Also called a product site, startup homepage or brand story page.">
