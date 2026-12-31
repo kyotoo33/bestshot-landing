@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <script>
-/* Happy New Year: on January 1, 2027, by the visitor's own calendar, the page opens on one more section above the normal opening, then never again. Section and pictures in newyear/. See it any day with ?newyear */
-(function(l,n,D){try{var d=new Date(),q=/[?&]newyear\b/.test(l.search);
-if(!q&&(d.getFullYear()!==2027||d.getMonth()!==0||d.getDate()!==1||/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(n.userAgent)))return;
-window.__nyKeep=q;window.__nyOn=true;if(l.hash==='#top')history.replaceState(null,'',l.pathname+l.search);
+/* Happy New Year: until 13:30 on January 2, 2027 in Ulaanbaatar (05:30 UTC, one moment for everyone) the page opens on one more section above the normal opening, then never again. Section and pictures in newyear/. See it any day with ?newyear */
+(function(l,n,D){try{var end=Date.UTC(2027,0,2,5,30),q=/[?&]newyear\b/.test(l.search);
+if(!q&&(Date.now()>=end||/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(n.userAgent)))return;
+window.__nyKeep=q;window.__nyEnd=end;window.__nyOn=true;if(l.hash==='#top')history.replaceState(null,'',l.pathname+l.search);
 D.write('<style>.pre{display:none!important}#newyear{position:relative;background:#000;height:150vh;height:150svh}.nav{transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s!important}.ny-gift .nav{opacity:0;pointer-events:none}#newyear~#top .hp-ph::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:40%;background:linear-gradient(#000,transparent);opacity:var(--edge,1)}@media (prefers-reduced-motion:reduce){#newyear{height:100vh;height:100svh}#newyear~#top .hp-ph::before{display:none}}</style>')}catch(e){}})(location,navigator,document)
 </script>
 <link rel="preload" href="fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -2027,7 +2027,7 @@ let heroX = 1;
 
 /* ———— 02 hero: the question settles into order, then the pour joins service, moment and guest ———— */
 const heroIntro = { v: 0, start() {} };
-const nyOn = !!$('#newyear'); /* January 1, 2027: one more section stands above this one */
+const nyOn = !!$('#newyear'); /* New Year 2027: one more section stands above this one */
 (() => {
   const sec = $('#top'), pin = $('#heroPin'), ph = $('#hpPh'), img = $('#hpImg'), svg = $('#hpL'), q = $('#hpQ');
   const NS = 'http://www.w3.org/2000/svg', mkS = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };

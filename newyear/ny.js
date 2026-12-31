@@ -21,8 +21,8 @@ root.innerHTML='<div class="air"></div><div class="yr" aria-hidden="true"><svg v
  '<div class="box" hidden><div class="wrap" role="dialog" aria-modal="true" aria-labelledby="wish" tabindex="-1"><div class="card"><p id="wish"><b>'+WISH[0].replace('find ','find<br>').replace('one ','one<br>')+'</b> <span>'+WISH[1]+'</span></p><img src="img/mark.svg" alt="" width="96" height="96"></div><i class="r"></i><i class="w"></i><i class="y"></i><i class="b"></i><button class="shut" aria-label="Close the gift"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div></div>';
 sh.appendChild(root);
 var $=function(s){return root.querySelector(s)},cv=$('canvas'),yr=$('.yr');
-/* the day ends while the page is open: the next look at this section brings the normal page back */
-D.addEventListener('visibilitychange',function(){if(!D.hidden&&!W.__nyKeep&&scrollY<innerHeight){var d=new Date();if(d.getDate()!==1||d.getMonth()!==0||d.getFullYear()!==2027)location.reload()}});
+/* its time ends while the page is open: the next look at this section brings the normal page back */
+D.addEventListener('visibilitychange',function(){if(!D.hidden&&!W.__nyKeep&&scrollY<innerHeight&&Date.now()>=W.__nyEnd)location.reload()});
 function show(){root.classList.add('lit','said','ready')}
 /* ———— the gift: the thread ornament at the foot of the tree, wrapped in the three colours ———— */
 var openY=0,GIFT=[.493,.81],gb=$('.gift'),box=$('.box'),wrap=$('.wrap'),plain=calm,shutT=0;if(plain)root.classList.add('plain');
