@@ -1573,6 +1573,7 @@ section.say.seq .say-t{font-size:clamp(30px,calc(64 * var(--u)),88px)}
 .say-s{opacity:var(--s2,0);transform:translateY(calc((1 - var(--s2,0)) * 22px))}
 section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{position:relative;height:auto;padding:calc(150 * var(--u)) var(--pad)}.say.still .say-disc{display:none}.say.still .say-s{opacity:1;transform:none}
 @media (max-width:1024px){section.say.seq{--h:220;padding:0}section.say.seq .say-t{font-size:clamp(28px,8vw,46px)}.say.still .say-pin{padding:110px var(--pad)}}
+@media (max-width:1024px) and (min-height:560px){.say-c{--w:min(21vw,15vh);--t0:max(90px,12vh);--b0:7vh}.say-c img,.say-c img:nth-child(2),.say-c img:nth-child(6){display:block;width:var(--w);left:5%;right:auto;top:auto;bottom:auto}.say-c img:nth-child(1){top:var(--t0)}.say-c img:nth-child(5){left:40%;width:calc(var(--w) * .84);top:calc(var(--t0) - 8px)}.say-c img:nth-child(3){left:auto;right:5%;top:calc(var(--t0) + 8px)}.say-c img:nth-child(2){width:calc(var(--w) * .92);bottom:calc(var(--b0) + 10px)}.say-c img:nth-child(6){left:40%;width:calc(var(--w) * .88);bottom:calc(var(--b0) - 14px)}.say-c img:nth-child(4){left:auto;right:5%;bottom:var(--b0)}.say.still .say-c{--t0:22px;--b0:26px}.say.still .say-pin{padding:calc(min(21vw,15vh) * 1.15 + 54px) var(--pad)}}
 @media (min-width:1025px){section#say.seq{padding-bottom:0}}
 /* closing: four beats */
 .end{padding-top:0;overflow:visible;overflow-x:clip}
