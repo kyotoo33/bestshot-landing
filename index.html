@@ -1549,7 +1549,7 @@ h1,h2,h3{letter-spacing:-.035em}
 #guide .px{border-radius:0;background:#0B0B0E;box-shadow:inset 0 0 0 1px var(--gx-line);overflow:hidden}
 #guide .px::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gx-grad)}
 #guide .px-pl{border-radius:0}
-#guide .px-p b{background:linear-gradient(180deg,#fff 35%,#CFC8B8);-webkit-background-clip:text;background-clip:text;color:transparent}
+#guide .px-p b{flex:none;padding:.1em .08em .1em 0;margin:-.1em -.08em -.1em 0;background:linear-gradient(180deg,#fff 35%,#CFC8B8);-webkit-background-clip:text;background-clip:text;color:transparent}
 #guide .faq2{border-top-color:var(--gx-line)}#guide .faq2 details{border-bottom-color:var(--gx-line)}#guide .faq2 p{color:rgba(255,255,255,.66)}#guide .faq2 summary{color:#fff}
 .gx-more{display:flex;flex-wrap:wrap;gap:12px;margin-top:calc(44 * var(--u))}
 .gx-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:#fff;color:#050507;font-weight:700;text-decoration:none;clip-path:polygon(0 0,100% 0,100% 70%,calc(100% - 14px) 100%,0 100%);transition:background .25s}
@@ -1845,7 +1845,7 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
         <p class="ctag"><span class="tag lt"><i></i>Smart Menu</span><span class="tag lt">Ready</span></p>
         <h3>Soon, no one will ask “What’s good here?”</h3>
         <p class="cp">Guests scan the code on the table. The menu suggests what fits them right now, and gives the reason.</p>
-        <dl class="cfig"><div><dt>$69</dt><dd>a month, per location</dd></div><div><dt>Reasons</dt><dd>behind every pick</dd></div></dl>
+        <dl class="cfig"><div><dt>$123</dt><dd>a month, per location</dd></div><div><dt>Reasons</dt><dd>behind every pick</dd></div></dl>
         <p class="cst">So every guest feels understood.</p>
       </div>
       <div class="cx cx-shot" data-shot="menuhub" style="--op:50% 38%"><img src="img/g/duo.webp" alt="Two friends at a restaurant table choosing from a menu on a phone, with soup, burrata and wine in front of them" loading="lazy" draggable="false"></div>
@@ -1869,7 +1869,7 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
         <p class="ctag"><span class="tag lt"><i></i>Waiter App</span><span class="tag lt">Add-on</span></p>
         <h3>The waiter is more important than the software.</h3>
         <p class="cp">It shows which table needs what, and what to do next. So a new waiter can serve like a senior.</p>
-        <dl class="cfig"><div><dt>+$29</dt><dd>a month, add-on</dd></div><div><dt>Live</dt><dd>every table, in the pocket</dd></div></dl>
+        <dl class="cfig"><div><dt>+$36</dt><dd>a month, add-on</dd></div><div><dt>Live</dt><dd>every table, in the pocket</dd></div></dl>
       </div>
       <div class="cx cx-shot" data-shot="waiter" style="--op:50% 30%"><img src="img/g/waiter.webp" alt="A young waiter carrying plates through the dining room, checking his phone" loading="lazy" draggable="false"></div>
       <span class="cnum" aria-hidden="true">03 / 04</span>
@@ -1932,7 +1932,7 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
   <div class="wrap wl-in">
     <div class="wl-copy">
       <h2 class="h2 rv" id="wlH">Be one of the first.</h2>
-      <p class="wl-sub fade">Smart Menu is $0 during the pilot, then $69 a month per location. We take a few venues at a time. Leave your email and we’ll write when there’s a place for yours.</p>
+      <p class="wl-sub fade">Smart Menu is $0 during the pilot, then $123 a month per location. We take a few venues at a time. Leave your email and we’ll write when there’s a place for yours.</p>
       <p class="wl-mail fade" style="--fd:120ms">Prefer email? Write to <a href="mailto:bestshot_startup@proton.me">bestshot_startup@proton.me</a></p>
     </div>
     <form class="wl-form fade" id="wlForm" style="--fd:160ms" novalidate>
@@ -3118,9 +3118,9 @@ document.addEventListener('click', (e) => {
 
 /* ———— pricing: one plan, one add-on, per location per month ———— */
 const PLANS = [
-  { id: 'menu', n: 'Smart Menu', by: 'Powered by Bestshot', st: 'Ready', c: 'var(--red)', price: '$69', per: 'a month, per location', note: '$0 during the pilot',
+  { id: 'menu', n: 'Smart Menu', by: 'Powered by Bestshot', st: 'Ready', c: 'var(--red)', price: '$123', per: 'a month, per location', note: '$0 during the pilot',
     v: 'A menu that understands the moment, with a reason behind every recommendation.', inc: ['Loyalty', '3D Playground workspace'] },
-  { id: 'waiter', n: 'Waiter App', by: 'Add-on', st: '', c: 'var(--blue)', price: '+$29', per: 'a month, per location', note: '',
+  { id: 'waiter', n: 'Waiter App', by: 'Add-on', st: '', c: 'var(--blue)', price: '+$36', per: 'a month, per location', note: '',
     v: 'Table tracking, live order status and service guidance for your floor team.', inc: [] },
   { id: 'pg', n: '3D Playground', by: 'Workspace', st: 'Ready', c: 'var(--ochre)', price: 'Free', per: 'with Smart Menu', note: '',
     v: 'Your whole room in one living, spatial view.', inc: [] }];
@@ -3128,14 +3128,14 @@ const ARR = `<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path
 const px = (() => {
   const el = $('#pricing'), m = PLANS[0], w = PLANS[1], g = PLANS[2];
   el.innerHTML = `<p class="px-k"><span>Your price</span><span class="px-pl">Smart Menu is ${esc(m.note)}</span></p>
-    <p class="px-p"><b id="pxT">$69</b><span>a month, per location</span></p>
+    <p class="px-p"><b id="pxT">$123</b><span>a month, per location</span></p>
     <ul class="px-l">
       <li style="--c:${m.c}"><span><b>${esc(m.n)}</b><small>${esc(m.by)} · ${esc(m.st)}</small></span><em>${esc(m.price)}</em></li>
       <li style="--c:${g.c}"><span><b>Included</b><small>Loyalty for your regulars, and Playground, your live view of the room</small></span><em>Free</em></li>
       <li style="--c:${w.c}" class="px-add"><span><b>${esc(w.n)}</b><small>${esc(w.by)} for your floor team</small></span><button type="button" class="px-sw" aria-pressed="false" aria-label="Add ${esc(w.n)}, ${esc(w.price)} a month per location"><em>${esc(w.price)}</em><i aria-hidden="true"></i></button></li>
     </ul>`;
   const T = $('#pxT', el), sw = $('.px-sw', el);
-  let cur = 69, raf = 0;
+  let cur = 123, raf = 0;
   const show = (to) => {
     cancelAnimationFrame(raf);
     if (!motion) { cur = to; T.textContent = '$' + to; return; }
@@ -3143,7 +3143,7 @@ const px = (() => {
     const step = (t) => { const k = Math.min(1, (t - t0) / 520), e = 1 - Math.pow(1 - k, 3); cur = Math.round(from + (to - from) * e); T.textContent = '$' + cur; if (k < 1) raf = requestAnimationFrame(step); };
     raf = requestAnimationFrame(step);
   };
-  const set = (on) => { sw.setAttribute('aria-pressed', String(on)); el.classList.toggle('w-on', on); show(on ? 98 : 69); };
+  const set = (on) => { sw.setAttribute('aria-pressed', String(on)); el.classList.toggle('w-on', on); show(on ? 159 : 123); };
   sw.addEventListener('click', () => set(sw.getAttribute('aria-pressed') !== 'true'));
   return { waiter: set };
 })();
@@ -3164,10 +3164,10 @@ const px = (() => {
   const result = () => {
     const w = new Set(A.want), waiter = A.team === 'yes';
     const inc = ['Loyalty', 'the 3D Playground workspace'];
-    const r = [['menu', 'Smart Menu', '$69', w.has('return') ? 'Every guest gets a reason to choose, and Loyalty brings them back.' : 'Every guest gets a reason to choose, not just a list.']];
+    const r = [['menu', 'Smart Menu', '$123', w.has('return') ? 'Every guest gets a reason to choose, and Loyalty brings them back.' : 'Every guest gets a reason to choose, not just a list.']];
     r.push(['pg', 'Included', 'Free', (w.has('room') ? 'The whole room at a glance: ' : '') + inc.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.']);
-    if (waiter) r.push(['waiter', 'Waiter App', '+$29', w.has('train') ? 'Teaches new staff the menu while they serve.' : 'Keeps every table in view for your floor team.']);
-    return { r, total: waiter ? '$98' : '$69' };
+    if (waiter) r.push(['waiter', 'Waiter App', '+$36', w.has('train') ? 'Teaches new staff the menu while they serve.' : 'Keeps every table in view for your floor team.']);
+    return { r, total: waiter ? '$159' : '$123' };
   };
   const render = (focus) => {
     if (step < Q.length) {

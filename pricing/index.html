@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bestshot · Pricing</title>
-<meta name="description" content="Smart Menu is $69 a month per location with Loyalty and the 3D Playground. The Waiter App adds $29. $0 during the pilot.">
+<meta name="description" content="Smart Menu is $123 a month per location with Loyalty and the 3D Playground. The Waiter App adds $36. $0 during the pilot.">
 <link rel="icon" href="../img/mark.svg" type="image/svg+xml">
 <link rel="canonical" href="https://www.bestshot.cc/pricing/">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Bestshot">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bestshot · Pricing">
-<meta property="og:description" content="Smart Menu is $69 a month per location with Loyalty and the 3D Playground. The Waiter App adds $29. $0 during the pilot.">
+<meta property="og:description" content="Smart Menu is $123 a month per location with Loyalty and the 3D Playground. The Waiter App adds $36. $0 during the pilot.">
 <meta property="og:url" content="https://www.bestshot.cc/pricing/">
 <meta property="og:image" content="https://www.bestshot.cc/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -57,7 +57,7 @@ h1 span{color:var(--dim)}
 .seg .pill{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:99px;background:linear-gradient(180deg,#fff,#EDEAE2);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.16,1,.3,1)}
 /* price */
 .price{display:flex;align-items:flex-end;gap:14px;margin-top:clamp(18px,3vh,28px)}
-.price b{font-size:clamp(68px,min(8vw,12.5vh),124px);font-weight:600;letter-spacing:-.07em;line-height:.8;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 30%,#CFC8B8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price b{font-size:clamp(68px,min(8vw,12.5vh),124px);font-weight:600;letter-spacing:-.07em;line-height:.8;font-variant-numeric:tabular-nums;flex:none;padding:.1em .08em .1em 0;margin:-.1em -.08em -.1em 0;background:linear-gradient(180deg,#fff 30%,#CFC8B8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .price span{padding-bottom:6px;color:var(--dim);line-height:1.3}
 .price span em{display:block;font-style:normal;color:var(--gold);font-weight:600}
 /* plan rows */
@@ -151,15 +151,15 @@ svg.g{width:100%;height:auto;max-height:min(62vh,560px);display:block;margin:aut
 <button type="button" data-p="1" aria-pressed="true">Smart Menu</button>
 <button type="button" data-p="2" aria-pressed="false">+ Waiter App</button>
 </div>
-<p class="price"><b id="amt">$69</b><span>a month<br>per location<em id="pnote">Loyalty and Playground included</em></span></p>
+<p class="price"><b id="amt">$123</b><span>a month<br>per location<em id="pnote">Loyalty and Playground included</em></span></p>
 <div class="rows">
-<div class="row" id="rMenu" style="--c:var(--red)"><b>Smart Menu</b><em>$69</em><small>A menu that understands the moment, with a reason behind every recommendation.</small>
+<div class="row" id="rMenu" style="--c:var(--red)"><b>Smart Menu</b><em>$123</em><small>A menu that understands the moment, with a reason behind every recommendation.</small>
 <div class="chips"><span>Dish recommendations</span><span>Shared Room</span><span>Loyalty</span><span>3D Playground</span><span>Menu setup with our team</span></div></div>
-<div class="row" id="rWait" style="--c:var(--gold)"><b>Waiter App <span class="st">Add-on</span></b><em>+$29</em><small>Table alerts, live order status and service guidance for your floor team.</small></div>
+<div class="row" id="rWait" style="--c:var(--gold)"><b>Waiter App <span class="st">Add-on</span></b><em>+$36</em><small>Table alerts, live order status and service guidance for your floor team.</small></div>
 <div class="row" id="rPg" style="--c:var(--green)"><b>3D Playground</b><em>Free</em><small>Your whole room in one live, spatial view. Included with Smart Menu.</small></div>
 </div>
 <div class="acts"><a class="cta" href="../index.html#waitlist">Start a free pilot</a><a class="cta ghost" href="mailto:bestshot_startup@proton.me?subject=Custom%20deal">Make Custom Deal</a></div>
-<p class="terms">The pilot is $0, then $69 a month from a date we agree in writing. We take a few venues at a time and write when there’s a place for yours. Prices in US dollars per location, billed monthly. Sales tax added where it applies. No setup fee and no long contract. Questions: bestshot_startup@proton.me</p>
+<p class="terms">The pilot is $0, then $123 a month from a date we agree in writing. We take a few venues at a time and write when there’s a place for yours. Prices in US dollars per location, billed monthly. Sales tax added where it applies. No setup fee and no long contract. Questions: bestshot_startup@proton.me</p>
 </div>
 
 <div class="gcard">
@@ -185,15 +185,15 @@ const S = [
  { id:'guest', n:'01', t:'Guest', s:'Smart Menu', c:'var(--red)', hex:'#E0533F', add:false,
    h:'The guest chooses with a reason.',
    what:'The guest opens the menu from a QR code and sees the dishes that fit them right now, each with a short reason.',
-   why:'Long or unfamiliar menus make people hesitate or play safe. A clear reason turns doubt into a decision.', inc:'Smart Menu · $69' },
+   why:'Long or unfamiliar menus make people hesitate or play safe. A clear reason turns doubt into a decision.', inc:'Smart Menu · $123' },
  { id:'table', n:'02', t:'Table', s:'Shared Room', c:'var(--blue)', hex:'#8FA8FF', add:false,
    h:'The table agrees together.',
    what:'Everyone at the table adds their taste, and the room suggests dishes that work for all of them.',
-   why:'Most meals are shared. Five tastes and one order is where choosing gets slow and someone ends up unhappy.', inc:'Smart Menu · $69' },
+   why:'Most meals are shared. Five tastes and one order is where choosing gets slow and someone ends up unhappy.', inc:'Smart Menu · $123' },
  { id:'waiter', n:'03', t:'Waiter', s:'Waiter App', c:'var(--gold)', hex:'#F2C46A', add:true,
    h:'The waiter serves with context.',
    what:'Table alerts, live order status and the right pairing to suggest, in the waiter\u2019s pocket.',
-   why:'The waiter is more important than the software. The right word at the right table is where the evening is won.', inc:'Waiter App · +$29' },
+   why:'The waiter is more important than the software. The right word at the right table is where the evening is won.', inc:'Waiter App · +$36' },
  { id:'owner', n:'04', t:'Owner', s:'Playground', c:'var(--green)', hex:'#7FC48A', add:false,
    h:'The owner sees the whole room.',
    what:'A live 3D view of the venue, with every table shown by its state.',
@@ -201,15 +201,15 @@ const S = [
  { id:'return', n:'05', t:'Return', s:'Loyalty', c:'var(--pink)', hex:'#F4B6C2', add:false,
    h:'The guest comes back.',
    what:'Loyalty remembers what each guest enjoyed, so the next visit starts closer to the right match.',
-   why:'Regulars carry an independent restaurant. Being remembered is what makes service feel personal.', inc:'Smart Menu · $69' },
+   why:'Regulars carry an independent restaurant. Being remembered is what makes service feel personal.', inc:'Smart Menu · $123' },
  { id:'core', n:'\u221E', t:'Engine', s:'Ontology \u00d7 Experience', c:'#fff', hex:'#ffffff', add:false, core:true,
    h:'One engine learns from every step.',
    what:'The ontology engine relates dishes, tastes, people and context. Experience Intelligence decides when and how to show it.',
    why:'Without the engine these are five separate tools. With it, every visit makes the next recommendation better.', inc:'Every plan' }];
 const PLANS = [
   { amt:0, note:'Full Smart Menu during your pilot', waiter:false },
-  { amt:69, note:'Loyalty and Playground included', waiter:false },
-  { amt:98, note:'$69 Smart Menu + $29 Waiter App', waiter:true }];
+  { amt:123, note:'Loyalty and Playground included', waiter:false },
+  { amt:159, note:'$123 Smart Menu + $36 Waiter App', waiter:true }];
 
 /* ---- draw graph ---- */
 const svg = $('#g'), C = 300, R = 214, RN = 60;
@@ -236,7 +236,7 @@ const nodes = S.map((s, i) => {
   el('circle', { class:'disc', cx:x, cy:y, r }, sc);
   const tx = (cls, dy, txt) => { const t = el('text', { class:cls, x, y:y + dy, 'text-anchor':'middle' }, sc); t.textContent = txt; };
   tx('num', -18, s.n); tx('t1', 7, s.t); tx('t2', 27, s.s);
-  if (s.add) { const b = el('g', { class:'badge' }, sc); el('rect', { x:x - 24, y:y + r - 4, width:48, height:20, rx:10 }, b); const t = el('text', { x, y:y + r + 10, 'text-anchor':'middle' }, b); t.textContent = '+$29'; }
+  if (s.add) { const b = el('g', { class:'badge' }, sc); el('rect', { x:x - 24, y:y + r - 4, width:48, height:20, rx:10 }, b); const t = el('text', { x, y:y + r + 10, 'text-anchor':'middle' }, b); t.textContent = '+$36'; }
   const go = () => select(i, true);
   g.addEventListener('click', go);
   g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -291,7 +291,7 @@ function tick() {
 }
 
 /* ---- plan picker ---- */
-const amt = $('#amt'); let shown = 69, raf = 0;
+const amt = $('#amt'); let shown = 123, raf = 0;
 function count(to) {
   cancelAnimationFrame(raf);
   if (reduce) { shown = to; amt.textContent = '$' + to; return; }
