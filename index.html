@@ -1093,7 +1093,7 @@ img{-webkit-user-drag:none}
 .say-s{position:relative;z-index:2;margin-top:calc(44 * var(--u));font:500 clamp(28px,calc(62 * var(--u)),84px)/1 var(--sans);letter-spacing:-.052em}
 .say-s em{font-style:normal;color:var(--blue)}
 .say-c{position:absolute;inset:0;pointer-events:none}
-.say-c img{position:absolute;width:calc(var(--s) * var(--u));left:var(--x);top:var(--y);-webkit-mask-image:linear-gradient(#000 62%,transparent 96%);mask-image:linear-gradient(#000 62%,transparent 96%);transform:rotate(var(--r));transition:scale .8s cubic-bezier(.3,1.5,.5,1) calc(var(--k) * 90ms),opacity .4s calc(var(--k) * 90ms)}
+.say-c img{position:absolute;width:calc(var(--s) * var(--u));left:var(--x);top:var(--y);height:auto;transform:rotate(var(--r));transition:scale .8s cubic-bezier(.3,1.5,.5,1) calc(var(--k) * 90ms),opacity .4s calc(var(--k) * 90ms)}
 .js .say-c:not(.in) img{scale:0;opacity:0}
 @media (max-width:1024px){.say{padding:120px var(--pad) 110px}.say-t{font-size:clamp(32px,9.6vw,60px)}.say-s{font-size:clamp(26px,8.8vw,46px);margin-top:28px}.say-c img{width:calc(var(--s) * .5px)}.say-c img:nth-child(2),.say-c img:nth-child(6){display:none}.say-c img:nth-child(1){top:3%}.say-c img:nth-child(3){top:2%}.say-c img:nth-child(4){top:auto;bottom:2%}.say-c img:nth-child(5){top:1%}}
 /* experience cards: short copy, features as one-line items, the quote at the foot */
@@ -1755,12 +1755,12 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
       <p class="hand hn2" aria-hidden="true"><b>↑</b> the owner’s side</p>
     </div>
     <div class="say-c" id="sayC" aria-hidden="true">
-    <img src="img/a/panda.webp" alt="" style="--s:150;--x:5%;--y:16%;--r:-5deg;--k:0">
-    <img src="img/a/frog.webp" alt="" style="--s:112;--x:7%;--y:70%;--r:4deg;--k:1">
-    <img src="img/a/sheep.webp" alt="" style="--s:124;--x:84%;--y:12%;--r:5deg;--k:2">
-    <img src="img/a/fox.webp" alt="" style="--s:156;--x:83%;--y:60%;--r:-4deg;--k:3">
-    <img src="img/a/shiba.webp" alt="" style="--s:92;--x:30%;--y:6%;--r:5deg;--k:4">
-    <img src="img/a/cat.webp" alt="" style="--s:98;--x:62%;--y:78%;--r:-5deg;--k:5">
+    <img src="img/a/fluff-cotton-full.webp" alt="" width="360" height="382" decoding="async" loading="lazy" style="--s:158;--x:5%;--y:16%;--r:-5deg;--k:0">
+    <img src="img/a/fluff-mop-full.webp" alt="" width="360" height="364" decoding="async" loading="lazy" style="--s:122;--x:7%;--y:68%;--r:4deg;--k:1">
+    <img src="img/a/fluff-bun-full.webp" alt="" width="360" height="320" decoding="async" loading="lazy" style="--s:136;--x:83%;--y:12%;--r:5deg;--k:2">
+    <img src="img/a/fluff-block-full.webp" alt="" width="360" height="393" decoding="async" loading="lazy" style="--s:160;--x:83%;--y:60%;--r:-4deg;--k:3">
+    <img src="img/a/fluff-star-full.webp" alt="" width="360" height="386" decoding="async" loading="lazy" style="--s:104;--x:30%;--y:6%;--r:5deg;--k:4">
+    <img src="img/a/fluff-cloud-full.webp" alt="" width="360" height="387" decoding="async" loading="lazy" style="--s:106;--x:62%;--y:78%;--r:-5deg;--k:5">
   </div>
   </div>
 </section>
@@ -2213,7 +2213,7 @@ const fmt = (v) => v.toFixed(2);
 (() => {
   const IT = [['bur', 'Burrata', 'burrata'], ['rag', 'Ragu', 'ragu'], ['mar', 'Margherita', 'margherita'], ['mrt', 'Martini', 'martini'], ['tir', 'Tiramisu', 'tiramisu'], ['win', 'Wings', 'wings']];
   const AT = [['fre', 'Fresh', '#8FA8FF', 'φ₁'], ['ric', 'Rich', '#F0695D', 'φ₂'], ['aci', 'Acidic', '#F2C46A', 'φ₃'], ['swe', 'Sweet', '#F4B6C2', 'φ₄'], ['sav', 'Savory', '#E8E4DA', 'φ₅']];
-  const GU = [['rab', 'rabbit', '#DCE5FB', 'u₁'], ['pan', 'panda', '#2A4FB8', 'u₂'], ['frg', 'frog', '#F6DAD6', 'u₃'], ['shp', 'sheep', '#FBF0D6', 'u₄'], ['fox', 'fox', '#D9A43A', 'u₅']];
+  const GU = [['rab', 'fluff-cloud', '#DCE5FB', 'u₁'], ['pan', 'fluff-cotton', '#2A4FB8', 'u₂'], ['frg', 'fluff-mop', '#F6DAD6', 'u₃'], ['shp', 'fluff-bun', '#FBF0D6', 'u₄'], ['fox', 'fluff-block', '#D9A43A', 'u₅']];
   const CX = [['late', 't = 21:30'], ['veg', 'u₃ ∈ Vegetarian'], ['shr', '|T| = 5, sharing']];
   const nodes = [...IT.map(([id, l, im], i) => ({ id, k: 'item', label: l, img: `img/c/${im}.webp`, sym: `d${'₁₂₃₄₅₆'[i]}` })), ...AT.map(([id, l, c, sym]) => ({ id, k: 'attr', label: l, c, sym })),
     ...GU.map(([id, im, bg, sym]) => ({ id, k: 'guest', img: `img/a/${im}.webp`, bg, sym })), ...CX.map(([id, l]) => ({ id, k: 'ctx', label: l })), { id: 'hub', k: 'hub', label: 'T = Table 07' }];
@@ -2311,7 +2311,7 @@ const fmt = (v) => v.toFixed(2);
   const IDS = Object.keys(D), POP = (id) => D[id][4];
   const PAIR = { ragu: { burrata: .62, tira: .55, martini: .41, soup: .38 }, marg: { burrata: .58, wings: .47, gelato: .33 }, burger: { wings: .66, martini: .29, gelato: .27 }, soup: { burrata: .52 }, tira: { martini: .36 }, wings: { martini: .31 } };
   const pr = (a, b) => (PAIR[a] || {})[b] || (PAIR[b] || {})[a] || 0;
-  const GU = { you: ['rabbit', '#2A4FB8', 'You', 'u₁'], g2: ['panda', '#C23B2E', 'Panda', 'u₂'] };
+  const GU = { you: ['fluff-cloud', '#2A4FB8', 'You', 'u₁'], g2: ['fluff-cotton', '#C23B2E', 'Cotton', 'u₂'] };
   const FL = { raw: '#8FA8FF', rich: '#F0695D', light: '#CFE6C8', spicy: '#FF8A5B', fried: '#F2C46A', warm: '#E8A07A', veg: '#7FC48A', grilled: '#C98A5A', sweet: '#F4B6C2', classic: '#E8E4DA', fresh: '#9EE0D0' };
   const FLS = Object.keys(FL), SUB = '₀₁₂₃₄₅₆₇₈₉', sub = (n) => String(n).split('').map((c) => SUB[+c]).join('');
   const f2 = (v) => v.toFixed(2).replace(/^0/, '0');
@@ -2607,7 +2607,7 @@ const fmt = (v) => v.toFixed(2);
       clear(); show('signin');
       const a = put(6, 6, 76, `${chip('spark', 'Welcome')}<b class="gb">Good evening. Who’s at the table?</b><div class="dm-opts"><span>Just me</span><span data-t="two">Two</span><span>Four</span></div>`);
       await wait(1100 * K, t); await tap($('[data-t="two"]', a), t); S.party = 2; draw(true);
-      put(26, -6, 68, `${chip('check', 'Table set')}<div class="grow">${ava(['rabbit', 'panda'])}<span>You and Panda<i>first plate: Ragu</i></span></div>`);
+      put(26, -6, 68, `${chip('check', 'Table set')}<div class="grow">${ava(['fluff-cloud', 'fluff-cotton'])}<span>You and Cotton<i>first plate: Ragu</i></span></div>`);
       await wait(2300 * K, t);
     },
     async (t) => {
@@ -2636,7 +2636,7 @@ const fmt = (v) => v.toFixed(2);
     },
     async (t) => {
       clear(); backdrop('g/duo'); S.shared = false; show('group');
-      const a = put(5, 6, 82, `<div class="gpk-h">${chip('spark', 'Table 07 · two phones')}${ava(['rabbit', 'panda'])}</div><b class="gb">Something to share?</b><div class="gpk dm-pk3"><span style="--k:0"><img src="${im('ragu')}" alt=""><img class="gpa" src="img/a/rabbit.webp" alt=""></span><span style="--k:1"><img src="${im('wings')}" alt=""><img class="gpa" src="img/a/panda.webp" alt=""></span><span style="--k:2" class="dm-sh"><img src="${im('marg')}" alt=""><img class="gpa" src="img/a/rabbit.webp" alt=""><img class="gpa b" src="img/a/panda.webp" alt=""></span></div><div class="gpk-f"><span class="gs">Margherita suits you both</span><span class="gbtn" data-t="share">Share it</span></div>`);
+      const a = put(5, 6, 82, `<div class="gpk-h">${chip('spark', 'Table 07 · two phones')}${ava(['fluff-cloud', 'fluff-cotton'])}</div><b class="gb">Something to share?</b><div class="gpk dm-pk3"><span style="--k:0"><img src="${im('ragu')}" alt=""><img class="gpa" src="img/a/fluff-cloud.webp" alt=""></span><span style="--k:1"><img src="${im('wings')}" alt=""><img class="gpa" src="img/a/fluff-cotton.webp" alt=""></span><span style="--k:2" class="dm-sh"><img src="${im('marg')}" alt=""><img class="gpa" src="img/a/fluff-cloud.webp" alt=""><img class="gpa b" src="img/a/fluff-cotton.webp" alt=""></span></div><div class="gpk-f"><span class="gs">Margherita suits you both</span><span class="gbtn" data-t="share">Share it</span></div>`);
       await wait(1500 * K, t); await tap($('[data-t="share"]', a), t); $('[data-t="share"]', a).textContent = 'Shared'; $('.dm-sh', a).classList.add('on'); S.shared = true; draw(true);
       await wait(2600 * K, t);
     },
@@ -2693,10 +2693,10 @@ const fmt = (v) => v.toFixed(2);
       { x: 3, y: 4, w: 33, d: .4, fd: 0, v: [
         `${chip('clock', 'Happy hour · 5–8 pm')}<b class="gb">2 for 1 highballs</b><span class="gs">Ends in <em data-count="2531">42:11</em></span>`] },
       { x: 62, y: 4, w: 35, d: .7, fd: -2.5, every: 5600, v: [
-        `${chip('glass', '20:00 · rounds')}<b class="gb">Next round for five?</b><div class="grow">${ava(['panda', 'fox', 'sheep', 'frog', 'rabbit'])}<span>Highball × 5<i>$45</i></span>${add}</div>`,
-        `${chip('glass', '21:30 · last round')}<b class="gb">One more, or dessert?</b><div class="grow">${ava(['panda', 'fox', 'sheep'])}<span>Tiramisu × 2<i>$22</i></span>${add}</div>`] },
+        `${chip('glass', '20:00 · rounds')}<b class="gb">Next round for five?</b><div class="grow">${ava(['fluff-cotton', 'fluff-block', 'fluff-bun', 'fluff-mop', 'fluff-cloud'])}<span>Highball × 5<i>$45</i></span>${add}</div>`,
+        `${chip('glass', '21:30 · last round')}<b class="gb">One more, or dessert?</b><div class="grow">${ava(['fluff-cotton', 'fluff-block', 'fluff-bun'])}<span>Tiramisu × 2<i>$22</i></span>${add}</div>`] },
       { x: 22, y: 58, w: 56, d: 1, fd: -1, v: [
-        `<div class="gpk-h">${chip('spark', 'Table package')}<span class="gsave">Save $22</span></div><b class="gb">Something for everyone</b><div class="gpk">${[['wings', 'fox'], ['burger', 'panda'], ['margherita', 'frog'], ['burrata', 'rabbit'], ['tiramisu', 'sheep']].map(([d, a], i) => `<span style="--k:${i}"><img src="img/c/${d}.webp" alt="" draggable="false"><img class="gpa" src="img/a/${a}.webp" alt="" draggable="false"></span>`).join('')}</div><div class="gpk-f"><span><i>$96</i> <s>$118</s> · five plates, five guests</span><button type="button" class="gbtn">Add for the table</button></div>`] }],
+        `<div class="gpk-h">${chip('spark', 'Table package')}<span class="gsave">Save $22</span></div><b class="gb">Something for everyone</b><div class="gpk">${[['wings', 'fluff-block'], ['burger', 'fluff-cotton'], ['margherita', 'fluff-mop'], ['burrata', 'fluff-cloud'], ['tiramisu', 'fluff-bun']].map(([d, a], i) => `<span style="--k:${i}"><img src="img/c/${d}.webp" alt="" draggable="false"><img class="gpa" src="img/a/${a}.webp" alt="" draggable="false"></span>`).join('')}</div><div class="gpk-f"><span><i>$96</i> <s>$118</s> · five plates, five guests</span><button type="button" class="gbtn">Add for the table</button></div>`] }],
     waiter: [
       { x: 3, y: 5, w: 40, d: .5, fd: 0, feed: 1, v: [''] },
       { x: 54, y: 64, w: 43, d: .8, fd: -3, v: [
@@ -2844,27 +2844,27 @@ const VEN = [
   { k: 'Izakaya', tag: 'Better together.', ls: ['Shared plates.', 'Different preferences.', 'One table.'], c: 'Explore how connected decisions can make group dining feel effortless.',
     s: { vbg: '#1B1830', vink: '#F3EBDD', vac: '#E0533E', vf: 'var(--serif)', vw: 400, vls: '-.01em', pbg: '#221D38', pink: '#F3EBDD', pcard: 'rgba(255,255,255,.06)', pac: '#E0533E', pf: 'var(--serif)', pw: 400, pls: '0' },
     ttl: 'Hoshi', sub: 'Table 3 · four guests', lay: 'list', it: [['Tebasaki', 'Wings, sweet soy', 'c/wings', '$8'], ['Edamame', 'Sea salt', '', '$5', '#5E8C4A'], ['Karaage', 'Fried chicken, lemon', '', '$9', '#C0782E'], ['Highball', 'Whisky, soda', '', '$7', '#C9A24B']],
-    rec: ['FOR THE TABLE', 'Tebasaki and edamame to share while the skewers cook.', ['panda', 'fox', 'frog', 'rabbit'], 'Shared plates · four guests'], tile: ['#3A2F5C', '#241D3D'] },
+    rec: ['FOR THE TABLE', 'Tebasaki and edamame to share while the skewers cook.', ['fluff-cotton', 'fluff-block', 'fluff-mop', 'fluff-cloud'], 'Shared plates · four guests'], tile: ['#3A2F5C', '#241D3D'] },
   { k: 'Café', tag: 'A little less deciding. A little more enjoying.', ls: ['Quick moments deserve thoughtful experiences too.'], c: 'Help guests discover what fits without slowing them down.',
     s: { vbg: '#EFE7DA', vink: '#2B2118', vac: '#6F8F5E', vf: 'var(--sans)', vw: 600, vls: '-.045em', pbg: '#FBF7F0', pink: '#2B2118', pcard: '#fff', pac: '#6F8F5E', pf: 'var(--sans)', pw: 700, pls: '-.03em' },
     ttl: 'Morning Light', sub: 'Counter · one guest', lay: 'grid', it: [['Flat white', 'Oat or whole', '', '$4.5', '#B08A64'], ['Pistachio gelato', 'One scoop', 'c/gelato', '$5'], ['Tiramisu', 'A slice', 'c/tiramisu', '$7'], ['Lemon tea', 'Iced', '', '$4', '#D9B84A']],
-    rec: ['READY IN 3 MIN', 'A flat white and a pistachio scoop: quick, and not too sweet.', ['sheep'], 'Fits a ten-minute break'], tile: ['#7FA06C', '#56733F'] },
+    rec: ['READY IN 3 MIN', 'A flat white and a pistachio scoop: quick, and not too sweet.', ['fluff-bun'], 'Fits a ten-minute break'], tile: ['#7FA06C', '#56733F'] },
   { k: 'Cocktail bar', tag: 'Taste is a world of connections.', ls: ['Ingredients.', 'Balance.', 'Preference.', 'Discovery.'], c: 'Explore the relationships that make a drink worth remembering.',
     s: { vbg: '#0F1F1A', vink: '#E8E1CF', vac: '#C9A24B', vf: 'var(--serif)', vw: 400, vls: '-.01em', pbg: '#13261F', pink: '#E8E1CF', pcard: 'rgba(255,255,255,.05)', pac: '#C9A24B', pacink: '#13261F', pf: 'var(--serif)', pw: 400, pls: '0' },
     ttl: 'The Olive Room', sub: 'Bar seat 4', lay: 'hero', it: [['Martini', 'Gin, dry vermouth, olive', 'f/martini', '$14'], ['Negroni', 'Gin, Campari, vermouth', '', '$13', '#B3261E'], ['Paloma', 'Tequila, grapefruit', '', '$12', '#E59A8A']],
-    rec: ['NEXT ROUND', 'You liked dry and bitter. A Negroni keeps that line.', ['fox'], 'Bitter · stirred · strong'], tile: ['#2E6B58', '#1C4438'] },
+    rec: ['NEXT ROUND', 'You liked dry and bitter. A Negroni keeps that line.', ['fluff-block'], 'Bitter · stirred · strong'], tile: ['#2E6B58', '#1C4438'] },
   { k: 'Bakery', tag: 'Something good catches your eye. Something better fits your moment.', ls: [], c: 'Make discovery visual, intuitive, and personal.',
     s: { vbg: '#FFF3E2', vink: '#3A2A1F', vac: '#D98A3A', vf: 'var(--serif)', vw: 400, vls: '-.015em', pbg: '#FFFAF2', pink: '#3A2A1F', pcard: '#fff', pac: '#3A2A1F', pf: 'var(--serif)', pw: 400, pls: '0' },
     ttl: 'Rise', sub: 'Takeaway · 10:24', lay: 'grid', it: [['Sourdough', 'Whole loaf', '', '$8', '#B9874F'], ['Almond croissant', 'Twice-baked', '', '$4.5', '#D6A35C'], ['Cardamom bun', 'Still warm', '', '$4', '#C27C3A'], ['Tiramisu', 'In a jar', 'c/tiramisu', '$6']],
-    rec: ['OUT OF THE OVEN AT 10:20', 'The cardamom buns are still warm. One with your coffee?', ['rabbit'], 'Fresh batch · six left'], tile: ['#D69A56', '#A8723A'] },
+    rec: ['OUT OF THE OVEN AT 10:20', 'The cardamom buns are still warm. One with your coffee?', ['fluff-cloud'], 'Fresh batch · six left'], tile: ['#D69A56', '#A8723A'] },
   { k: 'Casual dining', tag: 'Keep the room moving.', ls: ['Many tables.', 'Many orders.', 'One team.'], c: 'Bring useful operational context into a clear, living view.',
     s: { vbg: '#FFFFFF', vink: '#111111', vac: '#C23B2E', vf: 'var(--sans)', vw: 600, vls: '-.05em', pbg: '#fff', pink: '#111', pcard: '#F4F4F6', pac: '#C23B2E', pf: 'var(--sans)', pw: 800, pls: '-.04em' },
     ttl: 'Patty & Co', sub: 'Table 12 · five guests', lay: 'list', it: [['Smash burger', 'Two patties, pickles', 'c/burger', '$16'], ['Wings', 'Sticky, spring onion', 'c/wings', '$15'], ['Fries', 'Sea salt', '', '$5', '#E2B13C'], ['Tomato soup', 'Basil, cream', 'c/soup', '$9']],
-    rec: ['KITCHEN · 12 MIN', 'Burgers and wings for the table, with fries in the middle.', ['panda', 'fox', 'shiba', 'dog', 'bear'], 'Ready together in about 12 minutes'], tile: ['#B8473A', '#86281F'] },
+    rec: ['KITCHEN · 12 MIN', 'Burgers and wings for the table, with fries in the middle.', ['fluff-cotton', 'fluff-block', 'fluff-star', 'fluff-mop', 'fluff-bun'], 'Ready together in about 12 minutes'], tile: ['#B8473A', '#86281F'] },
   { k: 'Fine dining', tag: 'Every detail has a reason.', ls: ['Thoughtful pairings.', 'Meaningful recommendations.', 'Service that feels personal.'], c: '',
     s: { vbg: '#141312', vink: '#EDE6DA', vac: '#B89B5E', vf: 'var(--serif)', vw: 400, vls: '-.01em', pbg: '#1A1917', pink: '#EDE6DA', pcard: 'rgba(255,255,255,.04)', pac: '#EDE6DA', pacink: '#1A1917', pf: 'var(--serif)', pw: 400, pls: '.02em' },
     ttl: 'Maison Lune', sub: 'Tasting menu · table 2', lay: 'hero', it: [['Scallop', 'Brown butter, pea shoots', 'm/pass', 'Course 3'], ['Burrata', 'Heirloom tomato', 'c/burrata', 'Course 2'], ['Tiramisu', 'Our way', 'c/tiramisu', 'Course 6']],
-    rec: ['PAIRING', 'A Chablis for the scallop: crisp and mineral beside the brown butter.', ['cat', 'bear'], 'Your sommelier will explain it'], tile: ['#4A4640', '#2C2A26'] }];
+    rec: ['PAIRING', 'A Chablis for the scallop: crisp and mineral beside the brown butter.', ['fluff-star', 'fluff-bun'], 'Your sommelier will explain it'], tile: ['#4A4640', '#2C2A26'] }];
 
 /* ———— 12–13 any context: the room shrinks into one venue among many ———— */
 (() => {
