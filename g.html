@@ -1,0 +1,5 @@
+<!doctype html><meta name="robots" content="noindex"><title>check</title><style>body{margin:0;background:#888;display:flex;flex-wrap:wrap;gap:12px;padding:8px}iframe{border:0;background:#fff;flex:none}</style><script>
+const q=new URLSearchParams(location.search),w=+q.get('w'),h=+q.get('h');
+q.get('p').split('|').forEach(s=>{const [id,p]=s.split(':'),f=document.createElement('iframe');f.width=w;f.height=h;f.src='/?c='+Math.random();document.body.append(f);
+f.onload=()=>{const d=f.contentWindow,go=()=>{const e=d.document.getElementById(id),r=e.getBoundingClientRect();d.scrollTo({top:d.scrollY+r.top+(r.height-h)*(+p||0),behavior:'instant'})};setTimeout(go,1200);setTimeout(go,2200);setTimeout(go,3000)}})
+</script>
