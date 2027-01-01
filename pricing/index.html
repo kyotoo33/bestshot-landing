@@ -138,7 +138,7 @@ svg.g{width:100%;height:auto;max-height:min(62vh,560px);display:block;margin:aut
 <header class="nav"><div class="nav-in">
 <a href="../index.html" aria-label="Bestshot home"><img src="../img/logo-reversed.svg" alt="Bestshot"></a>
 <nav class="links" aria-label="Pages"><a href="index.html" aria-current="page">Pricing</a><a href="../research/index.html">For Research</a><a href="../investors/index.html">For Investors</a></nav>
-<a class="cta" href="mailto:bestshot_startup@proton.me?subject=Pilot">Start a pilot</a>
+<a class="cta" href="../index.html#waitlist">Start a free pilot</a>
 </div></header>
 <main>
 <section class="stage" aria-label="Pricing">
@@ -154,12 +154,12 @@ svg.g{width:100%;height:auto;max-height:min(62vh,560px);display:block;margin:aut
 <p class="price"><b id="amt">$69</b><span>a month<br>per location<em id="pnote">Loyalty and Playground included</em></span></p>
 <div class="rows">
 <div class="row" id="rMenu" style="--c:var(--red)"><b>Smart Menu</b><em>$69</em><small>A menu that understands the moment, with a reason behind every recommendation.</small>
-<div class="chips"><span>Menuhub</span><span>Shared Room</span><span>Loyalty</span><span>3D Playground</span><span>Menu setup with our team</span></div></div>
+<div class="chips"><span>Dish recommendations</span><span>Shared Room</span><span>Loyalty</span><span>3D Playground</span><span>Menu setup with our team</span></div></div>
 <div class="row" id="rWait" style="--c:var(--gold)"><b>Waiter App <span class="st">Add-on</span></b><em>+$29</em><small>Table alerts, live order status and service guidance for your floor team.</small></div>
 <div class="row" id="rPg" style="--c:var(--green)"><b>3D Playground</b><em>Free</em><small>Your whole room in one live, spatial view. Included with Smart Menu.</small></div>
 </div>
-<div class="acts"><a class="cta" href="mailto:bestshot_startup@proton.me?subject=Pilot">Start a pilot</a><a class="cta ghost" href="mailto:bestshot_startup@proton.me?subject=Custom%20deal">Make Custom Deal</a></div>
-<p class="terms">Prices in US dollars per location, billed monthly. Sales tax added where it applies. No setup fee and no long contract. Pilots move to $69 on a date we agree in writing. Questions: bestshot_startup@proton.me</p>
+<div class="acts"><a class="cta" href="../index.html#waitlist">Start a free pilot</a><a class="cta ghost" href="mailto:bestshot_startup@proton.me?subject=Custom%20deal">Make Custom Deal</a></div>
+<p class="terms">The pilot is $0, then $69 a month from a date we agree in writing. We take a few venues at a time and write when there’s a place for yours. Prices in US dollars per location, billed monthly. Sales tax added where it applies. No setup fee and no long contract. Questions: bestshot_startup@proton.me</p>
 </div>
 
 <div class="gcard">
@@ -173,7 +173,7 @@ svg.g{width:100%;height:auto;max-height:min(62vh,560px);display:block;margin:aut
 </div>
 </section>
 </main>
-<footer class="foot"><div><span>© 2026 Bestshot</span><nav aria-label="Footer"><a href="../index.html">Home</a><a href="../research/index.html">For Research</a><a href="../investors/index.html">For Investors</a><a href="mailto:bestshot_startup@proton.me">bestshot_startup@proton.me</a></nav></div></footer>
+<footer class="foot"><div><span>© 2027 Bestshot</span><nav aria-label="Footer"><a href="../index.html">Home</a><a href="../research/index.html">For Research</a><a href="../investors/index.html">For Investors</a><a href="mailto:bestshot_startup@proton.me">bestshot_startup@proton.me</a></nav></div></footer>
 
 <script>
 {
@@ -182,7 +182,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;'
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS = 'http://www.w3.org/2000/svg';
 const S = [
- { id:'guest', n:'01', t:'Guest', s:'Menuhub', c:'var(--red)', hex:'#E0533F', add:false,
+ { id:'guest', n:'01', t:'Guest', s:'Smart Menu', c:'var(--red)', hex:'#E0533F', add:false,
    h:'The guest chooses with a reason.',
    what:'The guest opens the menu from a QR code and sees the dishes that fit them right now, each with a short reason.',
    why:'Long or unfamiliar menus make people hesitate or play safe. A clear reason turns doubt into a decision.', inc:'Smart Menu · $69' },
