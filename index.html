@@ -1672,6 +1672,58 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
 .cstack.on .card:not(.cur) .gl,.cstack.on .card:not(.cur) .tp,.cstack.on .card:not(.cur) [class*="pin"]{animation-play-state:paused}
 /* no blend-mode grain in the moving stack */
 .cstack .card.grain::before{display:none}
+/* plain words, Jan 2027: one sentence under the opening, one answer under the question */
+.hx-sub{margin-top:calc(28 * var(--u));max-width:calc(600 * var(--u));font-size:clamp(17px,calc(23 * var(--u)),30px);line-height:1.36;letter-spacing:-.018em;color:rgba(246,241,231,.86);opacity:0;transition:opacity .9s .7s;text-wrap:pretty}
+.hx-sub b{font-weight:600;color:#fff}
+.hx-k{margin-bottom:calc(20 * var(--u));font-size:clamp(15px,calc(19 * var(--u)),24px);font-weight:500;letter-spacing:-.01em;color:#F2C46A;opacity:0;transition:opacity .9s}
+.hero.ord .hx-k{opacity:1}
+.hero h1{font-size:clamp(40px,calc(84 * var(--u)),110px);line-height:.96}
+.hero h1 i{display:block;margin-top:0}
+.hx-copy{top:calc(140 * var(--u))}
+@media (min-width:761px) and (max-height:740px){.hx-copy{top:96px}}
+@media (max-width:760px){.hx-copy{top:92px}.hero h1{font-size:clamp(36px,10.6vw,58px)}.hx-k{margin-bottom:12px}}
+.hero.ord .hx-sub{opacity:1}
+.hero .hero-ctas{margin-top:calc(30 * var(--u))}
+/* what is a steak: two that look alike, two different dinners */
+.q.seq{--h:380}
+#qPin .sk-t{position:absolute;left:var(--pad);right:var(--pad);top:calc(112 * var(--u));text-align:center;z-index:2}
+#qPin .sk-t>*{position:absolute;left:0;right:0;top:0;margin:0 auto;max-width:calc(1120 * var(--u));transform:translateY(20px);opacity:0;transition:opacity .35s,transform .6s cubic-bezier(.2,.7,.2,1)}
+#qPin h2,#qPin p.sk-l,#qPin .sk-l>p:first-child{font:500 calc(60 * var(--u))/1.04 var(--serif);letter-spacing:-.035em;text-wrap:balance;color:#fff}
+#qPin h2{font-size:calc(96 * var(--u))}
+#qPin .sk-l span{color:#F2C46A}
+#qPin .sk-s{margin:calc(16 * var(--u)) auto 0;max-width:calc(780 * var(--u));font-size:clamp(16px,calc(21 * var(--u)),27px);line-height:1.38;letter-spacing:-.018em;color:rgba(255,255,255,.74);text-wrap:balance}
+#qPin[data-b="0"] .sk-t>:nth-child(1),#qPin[data-b="1"] .sk-t>:nth-child(2),#qPin[data-b="2"] .sk-t>:nth-child(3),#qPin[data-b="3"] .sk-t>:nth-child(4){opacity:1;transform:none;transition-delay:.2s}
+.sk{position:absolute;left:0;right:0;bottom:calc(40 * var(--u));margin:0 auto;width:min(calc(1240 * var(--u)),calc(100% - 2 * var(--pad)));display:grid;grid-template-columns:1fr 1fr;gap:calc(56 * var(--u))}
+.sk-d{display:grid;justify-items:center}
+.sk img{display:block;width:calc(500 * var(--u));height:auto;transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+#qPin[data-b="0"] .sk img{transform:translateY(20%) scale(1.22)}
+.sk-f{width:calc(460 * var(--u));max-width:100%;margin-top:calc(4 * var(--u));opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+#qPin:not([data-b="0"]) .sk-f{opacity:1;transform:none;transition-delay:.35s}
+.sk-f h3{font-size:clamp(20px,calc(28 * var(--u)),36px);font-weight:500;letter-spacing:-.03em;line-height:1.15;color:#fff;margin-bottom:calc(10 * var(--u))}
+.sk-f dl{margin:0}
+.sk-f dl div{display:grid;grid-template-columns:calc(92 * var(--u)) 1fr;gap:0 12px;padding:calc(9 * var(--u)) 0;border-top:1px solid rgba(255,255,255,.16);font-size:clamp(15px,calc(18 * var(--u)),23px);line-height:1.3;letter-spacing:-.015em}
+.sk-f dt{color:rgba(255,255,255,.6)}.sk-f dd{margin:0;color:#fff}
+.sk-f .w{opacity:0;transition:opacity .6s .2s}.sk-f .w dd{color:#F2C46A}
+#qPin:is([data-b="2"],[data-b="3"]) .sk-f .w{opacity:1}
+@media (min-width:1025px) and (max-height:780px){#qPin .sk-t{top:86px}.sk{bottom:20px}.sk img{width:calc(420 * var(--u))}#qPin[data-b="0"] .sk img{transform:translateY(24%) scale(1.3)}.sk-f dl div{padding:6px 0}.sk-f h3{margin-bottom:6px}}
+@media (max-width:760px){.q.seq{--h:340!important}
+#qPin .sk-t{top:88px;text-align:left}
+#qPin h2{font-size:clamp(44px,12.6vw,60px)}#qPin p.sk-l,#qPin .sk-l>p:first-child{font-size:clamp(28px,8.2vw,40px)}
+#qPin .sk-s{font-size:15px;line-height:1.36;margin-top:10px;text-wrap:pretty}
+.sk{top:236px;bottom:max(14px,2svh);grid-template-columns:1fr;gap:0;align-content:space-evenly}
+.sk-d{grid-template-columns:50% 1fr;gap:14px;align-items:center;justify-items:stretch}
+.sk img{width:122%;margin-left:-9%}
+#qPin[data-b="0"] .sk img{transform:translateX(42%) scale(1.5)}
+.sk-f{width:auto;margin:0}.sk-f h3{font-size:19px;margin-bottom:6px}
+.sk-f dl div{grid-template-columns:1fr;padding:5px 0;font-size:14px;line-height:1.25}.sk-f dt{font-size:12px}}
+@media (min-width:761px) and (max-width:1024px){.q.seq{--h:340!important}#qPin .sk-t{top:110px}#qPin h2{font-size:80px}#qPin p.sk-l,#qPin .sk-l>p:first-child{font-size:46px}.sk{bottom:16svh;gap:28px}#qPin[data-b="0"] .sk img{transform:none}.sk img{width:100%}.sk-f{width:100%}.sk-f dl div{grid-template-columns:70px 1fr}}
+@media (max-width:760px) and (max-height:700px){#qPin .sk-t{top:78px}.sk{top:202px}#qPin p.sk-l,#qPin .sk-l>p:first-child{font-size:24px}#qPin .sk-s{font-size:14px;margin-top:6px}.sk-d{grid-template-columns:42% 1fr;gap:12px}#qPin[data-b="0"] .sk img{transform:translateX(54%) scale(1.55)}.sk-f h3{font-size:17px;margin-bottom:3px}.sk-f dl div{grid-template-columns:54px 1fr;padding:3px 0;font-size:13px}}
+@media (prefers-reduced-motion:reduce){#qPin *{transition:none!important}}
+@media (max-width:1024px){.hx-sub{max-width:34em}.hx-sub{margin-top:18px}.hero .hero-ctas{margin-top:20px}}
+.dm-fx.gl .fx-m{color:rgba(255,255,255,.6)}
+@media (max-width:760px){.hero .hero-ctas .ghost{display:none}}
+@media (max-width:1024px){.hp-l{display:none}}
+@media (prefers-reduced-motion:reduce){.hx-sub,.hx-k{transition:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="image" href="img/v/fine.webp"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap">
 </head>
@@ -1682,7 +1734,7 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
 </div>
 <header class="nav" id="nav"><div class="nav-in">
   <a class="brand" href="#top" aria-label="Bestshot, back to top"><img class="l-light" src="img/logo.svg" alt="Bestshot"><img class="l-dark" src="img/logo-reversed.svg" alt=""></a>
-  <nav class="links" id="links" aria-label="Sections"><a href="#question" style="--n:0">The moment</a><a href="#idea" style="--n:1">How it works</a><a href="#menuhub" style="--n:2">What you get</a><a href="#context" style="--n:3">Vision</a><a href="#guide" style="--n:4">Pricing</a><a href="research/index.html" style="--n:5">Research</a><a href="investors/index.html" style="--n:6">Investors</a></nav>
+  <nav class="links" id="links" aria-label="Sections"><a href="#question" style="--n:0">The idea</a><a href="#idea" style="--n:1">How it works</a><a href="#menuhub" style="--n:2">What you get</a><a href="#context" style="--n:3">Who it’s for</a><a href="#guide" style="--n:4">Pricing</a><a href="research/index.html" style="--n:5">Research</a><a href="investors/index.html" style="--n:6">Investors</a></nav>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <a class="cta sm" href="#waitlist">Join the waitlist</a>
   <span class="prog" aria-hidden="true"><b id="prog"></b></span>
@@ -1696,8 +1748,9 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
     <div class="hp-grid" aria-hidden="true"></div>
     <svg class="hp-l" id="hpL" aria-hidden="true"></svg>
     <div class="hx-copy">
-      <h1 id="h1" aria-label="Are human decisions random? No."><span class="hp-q" id="hpQ" aria-hidden="true">Are human decisions random?</span> <i aria-hidden="true">No.</i></h1>
-      <div class="hero-ctas fade" style="--fd:900ms"><a class="cta inv down" href="#idea">Explore the experience<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="cta ghost" href="#waitlist">Join the waitlist</a></div>
+      <h1 id="h1" aria-label="Ontology-driven applied AI. The future of hospitality."><span class="hp-q" id="hpQ" aria-hidden="true">Ontology-driven applied AI.</span> <i aria-hidden="true">The future of hospitality.</i></h1>
+      <p class="hx-sub"><b>In plain words, Bestshot is a smart menu for restaurants.</b> It opens on your guest’s phone, suggests the right dish at the right moment, and says why.</p>
+      <div class="hero-ctas fade" style="--fd:900ms"><a class="cta inv down" href="#question">See how it works<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="cta ghost" href="#waitlist">Join the waitlist</a></div>
     </div>
     <p class="cue"><b></b>Scroll to look closer</p>
     <div class="hero-end"></div>
@@ -1716,16 +1769,27 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
 
 
 
-<section class="q seq" id="question" data-nav="dark" aria-label="The moment" tabindex="-1">
-  <div class="pin" id="qPin">
-    <div class="qt"><h2 class="rv">What happens when a menu feels the moment?</h2></div>
+<section class="q seq" id="question" data-nav="dark" aria-label="What is a steak?" tabindex="-1">
+  <div class="pin" id="qPin" data-b="0">
+    <div class="sk-t">
+      <h2>What is a steak?</h2>
+      <p class="sk-l">Most people see two steaks. <span>Bestshot sees two dinners.</span></p>
+      <p class="sk-l">So each one gets its own wine, <span>for its own reason.</span></p>
+      <div class="sk-l"><p>Our engine <span>knows the difference.</span></p><p class="sk-s">Even before the first order. That is what ontology means here: knowing what a dish really is, so it can guide each guest’s choice naturally.</p></div>
+    </div>
+    <div class="sk">
+      <div class="sk-d"><img src="img/s/a5-wagyu.webp" alt="Sliced Japanese A5 wagyu, its cut face laced with fine white fat" width="1000" height="700" decoding="async">
+        <div class="sk-f"><h3>Japanese A5 wagyu</h3><dl><div><dt>Fat</dt><dd>fine as lace, in every bite</dd></div><div><dt>Portion</dt><dd>3 to 4 oz a guest</dd></div><div class="w"><dt>Wine</dt><dd>Pinot Noir, bright enough to cut the fat</dd></div></dl></div></div>
+      <div class="sk-d"><img src="img/s/rib-eye.webp" alt="Sliced American rib eye, rosy red inside with one thick seam of fat" width="1000" height="700" decoding="async">
+        <div class="sk-f"><h3>American rib eye</h3><dl><div><dt>Fat</dt><dd>bold seams around red beef</dd></div><div><dt>Portion</dt><dd>8 to 16 oz a guest</dd></div><div class="w"><dt>Wine</dt><dd>Cabernet, strong enough for the beef</dd></div></dl></div></div>
+    </div>
   </div>
 </section>
 
 <section class="idea dk" id="idea" data-nav="dark">
   <div class="wrap">
     <p class="eyebrow"><i></i><span>How it works</span><em>02</em></p>
-    <h2 class="idea-h rv">Everyone sees the beauty. <span>Few see the structure.</span></h2>
+    <h2 class="idea-h rv"><span>Menus used to list.</span> The next ones think.</h2>
   </div>
   <div class="wrap dm-wrap">
     <div class="demo" id="demo">
@@ -1735,7 +1799,7 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
       </div>
       <div class="dm-eng">
         <div class="dm-top">
-          <p class="dm-tag"><span class="tag beta"><i></i>Menuhub · ready</span><span class="dm-k">The engine that feeds the menu</span></p>
+          <p class="dm-tag"><span class="tag beta"><i></i>Smart Menu · ready</span><span class="dm-k">Why the menu suggests what it does</span></p>
           <h3 class="dm-t" id="dmT"></h3>
         </div>
         <div class="dm-plot"><svg class="g dg" id="dmG" role="img" aria-label="The engine graph: dishes, flavors, guests and context, rearranging with each step of the menu"></svg><span class="dm-n" id="dmN" aria-hidden="true"></span></div>
@@ -1744,7 +1808,7 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
     </div>
   </div>
   <div class="idea-end">
-    <details class="mrep" id="mrep"><summary>How this is computed<i aria-hidden="true"></i></summary><div class="mrep-in" id="mrepIn"></div></details>
+    <details class="mrep" id="mrep"><summary>See the math behind it<i aria-hidden="true"></i></summary><div class="mrep-in" id="mrepIn"></div></details>
     <p class="state rv">You don’t need to understand the mathematics <b>to experience its beauty.</b></p></div>
 </section>
 
@@ -1754,7 +1818,7 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
     <div class="say-in">
       <p class="say-t" id="sayT">Every problem has a solution. Why can’t that solution be fun, and cute too?</p>
       <p class="say-s" id="sayS">It’s called <em>Playground</em> for a reason.</p>
-      <p class="hand hn2" aria-hidden="true"><b>↑</b> the owner’s side</p>
+      <p class="hand hn2" aria-hidden="true"><b>↑</b> the owner’s view: every table, live</p>
     </div>
     <div class="say-c" id="sayC" aria-hidden="true">
     <img src="img/a/fluff-cotton-full.webp" alt="" width="360" height="382" decoding="async" loading="lazy" style="--s:158;--x:5%;--y:16%;--r:-5deg;--k:0">
@@ -1771,29 +1835,29 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
   <i class="sq" style="--x:84%;--y:140px" aria-hidden="true"></i><i class="sq" style="--x:9%;--y:58%" aria-hidden="true"></i><i class="sq s2" style="--x:91%;--y:72%" aria-hidden="true"></i>
   <div class="wrap">
     <p class="eyebrow"><i></i><span>What you get</span><em>03</em></p>
-    <h2 class="h2 rv">For guests making choices. <span>For teams making service happen.</span></h2>
+    <h2 class="h2 rv">Easier choices for your guests. <span>Easier service for your team.</span></h2>
     <p class="hand hn1" aria-hidden="true">four parts, one engine <b>↓</b></p>
   </div>
   <div class="cstack" id="xStack" data-expand="pgModel"><div class="cstage">
 
-    <article class="card c-red grain" id="menuhub" aria-label="Menuhub">
+    <article class="card c-red grain" id="menuhub" aria-label="Smart Menu">
       <div class="ccopy">
-        <p class="ctag"><span class="tag lt"><i></i>Menuhub</span><span class="tag lt">Ready</span></p>
-        <h3>Your menu should do more than show what’s available.</h3>
-        <p class="cp">A menu is where curiosity becomes a decision.</p>
+        <p class="ctag"><span class="tag lt"><i></i>Smart Menu</span><span class="tag lt">Ready</span></p>
+        <h3>Soon, no one will ask “What’s good here?”</h3>
+        <p class="cp">Guests scan the code on the table. The menu suggests what fits them right now, and gives the reason.</p>
         <dl class="cfig"><div><dt>$69</dt><dd>a month, per location</dd></div><div><dt>Reasons</dt><dd>behind every pick</dd></div></dl>
-        <p class="cst">“This menu understood me.”</p>
+        <p class="cst">So every guest feels understood.</p>
       </div>
       <div class="cx cx-shot" data-shot="menuhub" style="--op:50% 38%"><img src="img/g/duo.webp" alt="Two friends at a restaurant table choosing from a menu on a phone, with soup, burrata and wine in front of them" loading="lazy" draggable="false"></div>
       <span class="cnum" aria-hidden="true">01 / 04</span>
     </article>
 
-    <article class="card c-blue grain" id="shared" aria-label="Shared Room, part of Menuhub">
+    <article class="card c-blue grain" id="shared" aria-label="Shared Room, part of Smart Menu">
       <div class="ccopy">
-        <p class="ctag"><span class="tag lt"><i></i>Shared Room</span><span class="tag lt">Part of Menuhub</span></p>
-        <h3>Great meals are rarely just about one person.</h3>
-        <p class="cp">Five people. Five different tastes. One table.</p>
-        <dl class="cfig"><div><dt>Included</dt><dd>with Menuhub</dd></div><div><dt>5 → 1</dt><dd>five tastes, one table</dd></div></dl>
+        <p class="ctag"><span class="tag lt"><i></i>Shared Room</span><span class="tag lt">Part of Smart Menu</span></p>
+        <h3>Tomorrow, the whole table orders as one.</h3>
+        <p class="cp">Everyone picks on their own phone. The menu looks at what’s chosen, then suggests the next dish and one for the middle.</p>
+        <dl class="cfig"><div><dt>Included</dt><dd>with Smart Menu</dd></div><div><dt>5 → 1</dt><dd>five tastes, one table</dd></div></dl>
         <p class="cst">Different tastes. One shared moment.</p>
       </div>
       <div class="cx cx-shot" data-shot="shared" style="--op:50% 45%"><img src="img/g/group.webp" alt="Five young friends sharing plates and raising drinks around a crowded table" loading="lazy" draggable="false"></div>
@@ -1804,8 +1868,8 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
       <div class="ccopy">
         <p class="ctag"><span class="tag lt"><i></i>Waiter App</span><span class="tag lt">Add-on</span></p>
         <h3>The waiter is more important than the software.</h3>
-        <p class="cp">Table tracking, live order status and service guidance, in your team’s pocket.</p>
-        <dl class="cfig"><div><dt>+$29</dt><dd>a month, add-on</dd></div><div><dt>Live</dt><dd>order status, in the pocket</dd></div></dl>
+        <p class="cp">It shows which table needs what, and what to do next. So a new waiter can serve like a senior.</p>
+        <dl class="cfig"><div><dt>+$29</dt><dd>a month, add-on</dd></div><div><dt>Live</dt><dd>every table, in the pocket</dd></div></dl>
       </div>
       <div class="cx cx-shot" data-shot="waiter" style="--op:50% 30%"><img src="img/g/waiter.webp" alt="A young waiter carrying plates through the dining room, checking his phone" loading="lazy" draggable="false"></div>
       <span class="cnum" aria-hidden="true">03 / 04</span>
@@ -1814,12 +1878,12 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
     <article class="card c-night grain" id="playground" data-nav="dark" aria-label="Playground">
       <div class="ccopy">
         <p class="ctag"><span class="tag lt"><i></i>Playground</span><span class="tag lt">Ready</span></p>
-        <h3>Your whole room. A whole new perspective.</h3>
-        <p class="cp">A restaurant is never standing still. <span>Not another spreadsheet, but a living, spatial view of your venue.</span></p>
+        <h3>The restaurant of the future fits on one screen.</h3>
+        <p class="cp">See who’s waiting, who’s ready for dessert and who needs you. <span>Not another spreadsheet, but a living view of your venue.</span></p>
         <dl class="cfig"><div><dt>Included</dt><dd>with Smart Menu</dd></div><div><dt>3D</dt><dd>your whole room</dd></div></dl>
       </div>
       <div class="cx cx-shot cx-pg2" id="flr" style="--op:30% 50%"><img src="img/g/brunch.webp" alt="A busy brunch restaurant full of young guests, seen from a corner of the room" loading="lazy" draggable="false">
-        <div class="mdl2 gl"><p class="ph2"><span class="chip">Digital twin</span><span class="mdl-k">3D · live</span></p><div class="mdl-v"><img id="pgModel" src="img/m/floor.webp" alt="Isometric 3D model of the same venue, with each table lit by its state" loading="lazy" draggable="false"><i data-t="1" style="left:28.1%;top:41.4%"></i><i data-t="2" style="left:37.4%;top:46.4%"></i><i data-t="3" style="left:29.5%;top:52.3%"></i><i data-t="4" style="left:47.2%;top:45.9%"></i><i data-t="5" style="left:54.8%;top:50.9%"></i><i data-t="6" style="left:46.6%;top:54.5%"></i><i data-t="7" style="left:56.5%;top:56.8%"></i><i data-t="8" style="left:20.2%;top:56.4%"></i><i data-t="9" style="left:31.8%;top:63.2%"></i></div></div>
+        <div class="mdl2 gl"><p class="ph2"><span class="chip">Your room</span><span class="mdl-k">3D · live</span></p><div class="mdl-v"><img id="pgModel" src="img/m/floor.webp" alt="Isometric 3D model of the same venue, with each table lit by its state" loading="lazy" draggable="false"><i data-t="1" style="left:28.1%;top:41.4%"></i><i data-t="2" style="left:37.4%;top:46.4%"></i><i data-t="3" style="left:29.5%;top:52.3%"></i><i data-t="4" style="left:47.2%;top:45.9%"></i><i data-t="5" style="left:54.8%;top:50.9%"></i><i data-t="6" style="left:46.6%;top:54.5%"></i><i data-t="7" style="left:56.5%;top:56.8%"></i><i data-t="8" style="left:20.2%;top:56.4%"></i><i data-t="9" style="left:31.8%;top:63.2%"></i></div></div>
         <div class="pnl2 gl" aria-live="polite"><p class="ph2"><span class="chip">Playground · live</span><span class="pc2" id="pgCount"></span></p><div id="pnl"></div></div>
       </div>
       <span class="cnum" aria-hidden="true">04 / 04</span>
@@ -1830,14 +1894,14 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
   </div></div>
 </section>
 
-<div class="pgx" id="pgx" aria-hidden="true"><img src="img/m/floor.webp" alt=""><div class="rv-shade"></div><div class="rv-t"><p class="on">And intelligence works better with context.</p></div></div>
+<div class="pgx" id="pgx" aria-hidden="true"><img src="img/m/floor.webp" alt=""><div class="rv-shade"></div><div class="rv-t"><p class="on">A café isn’t a cocktail bar. Bestshot knows the difference.</p></div></div>
 
 <section class="rev seq" id="context" data-nav="dark" aria-label="Any context">
   <div class="pin" id="revPin">
     <div class="vtrack" id="vTrack"></div>
     <div class="rv-shade" id="rvShade"></div>
     <div class="rv-t" id="rvT">
-      <p>And intelligence works better with context.</p>
+      <p>A café isn’t a cocktail bar. Bestshot knows the difference.</p>
       <p>Any context.<small>The design changes. Logic stays.</small></p>
     </div>
     <p class="eq" id="eq" aria-label="Beauty times Mathematics times Context"><span>Beauty</span><em>×</em><span>Mathematics</span><em>×</em><span class="x"><b class="q">?</b><b class="c">Context</b></span></p>
@@ -1847,14 +1911,15 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
 <section class="sec guide dk" id="guide" data-nav="dark">
   <div class="wrap">
     <p class="eyebrow"><i></i><span>Pricing</span><em>04</em></p>
-    <h2 class="h2 rv">Three questions. <span>Your setup.</span></h2>
+    <h2 class="h2 rv">Answer three questions. <span>See your price.</span></h2>
     <div class="gpx">
       <div class="gd fade" id="gd" aria-live="polite"></div>
       <aside class="px fade" id="pricing" aria-label="Pricing"></aside>
     </div>
       <div class="faq2">
-        <details><summary>Is Bestshot another QR menu?<i aria-hidden="true"></i></summary><p>No. Menuhub uses a QR code as an entry point, but the product is designed to go beyond static listings through contextual presentation, connected choices, and explainable recommendations.</p></details>
-        <details><summary>Does Bestshot replace my POS?<i aria-hidden="true"></i></summary><p>No. The current approach is designed to work alongside an existing POS. Staff continue using their established order-entry workflow.</p></details>
+        <details><summary>Is Bestshot another QR menu?<i aria-hidden="true"></i></summary><p>No. A QR menu is a list on a phone. Bestshot opens the same way, then suggests what fits each guest and each table, and gives the reason.</p></details>
+        <details><summary>Do guests need to download an app?<i aria-hidden="true"></i></summary><p>No. They scan the code on the table and the menu opens in their phone’s browser.</p></details>
+        <details><summary>Does Bestshot replace my POS?<i aria-hidden="true"></i></summary><p>No. Bestshot works alongside the POS you already have. Your staff keep entering orders the way they do today.</p></details>
       </div>
       <div class="gx-more"><a class="gx-btn" href="pricing/index.html">See full pricing and how it works</a><a class="gx-btn ghost" href="mailto:bestshot_startup@proton.me?subject=Custom%20deal">Make Custom Deal</a></div>
   </div>
@@ -1866,8 +1931,8 @@ section.say.seq.still{height:auto;background:var(--ground)}.say.still .say-pin{p
 <section class="sec wl" id="waitlist" data-nav="dark" aria-labelledby="wlH">
   <div class="wrap wl-in">
     <div class="wl-copy">
-      <h2 class="h2 rv" id="wlH">Join the waitlist.</h2>
-      <p class="wl-sub fade">We’re starting with a small group of venues. Leave your email and we’ll reach out when there’s a place for yours.</p>
+      <h2 class="h2 rv" id="wlH">Be one of the first.</h2>
+      <p class="wl-sub fade">We’re starting with a small group of venues, and Smart Menu is $0 during the pilot. Leave your email and we’ll write when there’s a place for yours.</p>
       <p class="wl-mail fade" style="--fd:120ms">Prefer email? Write to <a href="mailto:bestshot_startup@proton.me">bestshot_startup@proton.me</a></p>
     </div>
     <form class="wl-form fade" id="wlForm" style="--fd:160ms" novalidate>
@@ -2039,6 +2104,8 @@ addEventListener('resize', () => {
 const resizers = [], fitters = [];
 let stacks = [];
 const qState = { d: 0 };
+/* what is a steak: four beats, one per stretch of scroll */
+scene($('#question'), (p) => { const b = p < .16 ? 0 : p < .44 ? 1 : p < .72 ? 2 : 3, q = $('#qPin'); if (q.dataset.b !== '' + b) q.dataset.b = b; });
 let heroX = 1;
 
 /* ———— 02 hero: the question settles into order, then the pour joins service, moment and guest ———— */
@@ -2298,7 +2365,7 @@ const fmt = (v) => v.toFixed(2);
   };
   resizers.push(size); size();
 
-  /* ——— the sample table: dishes, flavors, guests, pairings learned from past orders ——— */
+  /* ——— the sample table: dishes, flavors, guests, pairings known from what each dish is ——— */
   const D = {
     ragu: ['Ragu', 19, ['rich', 'warm', 'classic'], 'main', .78, 'slow-cooked beef, pappardelle'],
     marg: ['Margherita', 17, ['classic', 'fresh', 'light'], 'main', .71, 'tomato, fior di latte, basil'],
@@ -2462,8 +2529,8 @@ const fmt = (v) => v.toFixed(2);
       ids.forEach((id, i) => { const a = (-90 + i * 40) * Math.PI / 180; nodes.push({ id: 'd:' + id, p: [cx + Math.cos(a) * R * (nar() ? 1.05 : 1.2), cy + Math.sin(a) * R], s: .8 * sm(), dim: true }); edges.push({ a: 'c:t', b: 'd:' + id, w: .5 + 2 * POP(id), o: .15 + .4 * POP(id), c: gold, bow: 0 }); });
       let n = 0; ids.forEach((a) => ids.forEach((b) => { const v = (PAIR[a] || {})[b]; if (v) { n++; edges.push({ a: 'd:' + a, b: 'd:' + b, w: .6 + 2.4 * v, o: .2 + .5 * v, bow: .2 }); } }));
       return { nodes, edges, plate: { cx, cy, R: R * 1.1, note: 'G = (V, E, w)' },
-        title: '<em>The menu,</em> as a graph.',
-        fx: ['<i>G</i> = (<i>V</i>, <i>E</i>, <i>w</i>),   <i>w</i> : <i>E</i> → [0, 1]', `${IDS.length} dishes · ${n} pairings learned from past orders · 19:40`, 'Dishes are nodes. Pairings are weighted edges.'] };
+        title: '<em>The menu</em> knows what goes together.',
+        fx: ['<i>G</i> = (<i>V</i>, <i>E</i>, <i>w</i>),   <i>w</i> : <i>E</i> → [0, 1]', `${IDS.length} dishes · ${n} pairings known before the first order`, 'Each circle is a dish. Each line is a pair that goes well.'] };
     },
     signin() {
       const seats = S.party > 1 ? ['you', 'g2'] : ['you'], top = ['ragu', 'marg', 'burrata', 'burger', 'wings'], cy = H / 2 + 14, nodes = [], edges = [];
@@ -2474,8 +2541,8 @@ const fmt = (v) => v.toFixed(2);
       seats.forEach((w) => top.forEach((id, i) => { const v = (POP(id) + (D[id][3] === 'main' ? .25 : 0)) / mx; edges.push({ a: 'u:' + w, b: 'd:' + id, w: .6 + 2.6 * v * v, o: (w === 'you' ? .25 : .14) + .5 * v * v, c: i ? '#fff' : gold, flow: !i && w === 'you', lab: !i && w === 'you' ? 'a₀ = ' + f2(POP(id)) : '', bow: .08 }); }));
       edges.push({ a: 'c:t', b: 'd:ragu', w: 1.2, o: .6, c: gold, cls: 'cut', bow: .05 }, { a: 'c:n', b: 'd:ragu', w: 1.2, o: .6, c: gold, cls: 'cut', bow: .05 });
       return { nodes, edges, sparks: [['c:t', 'd:ragu'], ['c:n', 'd:ragu', 200], ['u:you', 'd:ragu', 380]], plate: { cx: W * .3, cy, R: Math.min(W, H) * .5, note: 'U × D' },
-        title: '<em>Sign in.</em> Meet the table.',
-        fx: ['<i>a</i>₀(<i>u</i>, <i>d</i>) = POP(<i>d</i> | <i>t</i>, |<i>T</i>|)', `t = 19:40, |T| = ${S.party} → first plate: Ragu`, 'The hour and the table size set the first weights.'] };
+        title: '<em>Sit down.</em> It asks who’s at the table.',
+        fx: ['<i>a</i>₀(<i>u</i>, <i>d</i>) = POP(<i>d</i> | <i>t</i>, |<i>T</i>|)', `t = 19:40, |T| = ${S.party} → first plate: Ragu`, 'The hour and the size of the table decide what it shows first.'] };
     },
     explore() {
       const n = nar(), cx = n ? W * .5 : W * .46, cy = n ? H * .44 : H / 2 + 8, dw = S.dwell, nodes = [{ id: 'd:ragu', p: [cx, cy], s: 1.3 * sm(), up: true }], edges = [];
@@ -2486,8 +2553,8 @@ const fmt = (v) => v.toFixed(2);
       const cand = [['burrata', 2.71], ['marg', 2.38], ['tira', 1.94]], pts = n ? fan(W * .5, H * .44, W * .36, H * .44, 30, 150, 3) : cand.map((c, i) => [W * .84, pos(i, 3, cy - H * .3, cy + H * .3)]);
       cand.forEach(([id, s], i) => { const v = s / 3; nodes.push({ id: 'd:' + id, p: pts[i], s: (i ? .78 : .95) * sm(), up: !i, dim: !!i, from: 'd:ragu' }); edges.push({ a: 'd:ragu', b: 'd:' + id, w: .6 + 3 * v * Math.min(1, dw / 2), o: .2 + .7 * v * Math.min(1, dw / 2), c: i ? '#fff' : gold, flow: !i, lab: 's = ' + s.toFixed(2), bow: .1 }); });
       return { nodes, edges, plate: { cx, cy, R: Math.min(W, H) * .44, note: 'next plate: argmax s(d)' },
-        title: '<em>Explore.</em> Every look re-ranks.',
-        fx: ['<i>s</i>(<i>d</i>) = Σ<sub><i>i</i></sub> <i>w<sub>i</sub></i> · term<sub><i>i</i></sub>(<i>d</i>)', `looking at Ragu ${dw.toFixed(1)} s → next: Burrata, s = 2.71`, 'Dwell feeds taste. The top score comes next.'] };
+        title: '<em>Look around.</em> It notices what you like.',
+        fx: ['<i>s</i>(<i>d</i>) = Σ<sub><i>i</i></sub> <i>w<sub>i</sub></i> · term<sub><i>i</i></sub>(<i>d</i>)', `looking at Ragu ${dw.toFixed(1)} s → next: Burrata, s = 2.71`, 'What a guest looks at shapes the next suggestion.'] };
     },
     choose() {
       const n = nar(), cy = H / 2 + 6, t = S.taste, nodes = [], edges = [];
@@ -2498,10 +2565,10 @@ const fmt = (v) => v.toFixed(2);
       tv.forEach(([f, v0, dv], i) => { const v = v0 + dv * t; nodes.push({ id: 'f:' + f, p: [W * (n ? .5 : .42), cy + (i - .3) * H * .17], s: sm(), from: 'u:you' }); edges.push({ a: 'u:you', b: 'f:' + f, w: .6 + 3.2 * v, o: .3 + .6 * v, c: FL[f], lab: `${f2(v)}${t > .5 ? (dv > 0 ? ' ▲' : ' ▼') : ''}`, bow: .06 }); });
       nodes.push({ id: 'c:need', p: [W * .8, cy - H * .26], label: 'next: a plate to share', up: S.added });
       if (S.added) { edges.push({ a: 'd:ragu', b: 'c:need', w: 1.2, o: .6, c: gold, cls: 'cut', bow: 0 });
-        [['burrata', .62], ['marg', .41]].forEach(([id, v], i) => { nodes.push({ id: 'd:' + id, p: [W * .8, cy + (i ? H * .26 : 0)], s: .8 * sm(), dim: !!i, from: 'c:need' }); edges.push({ a: 'c:need', b: 'd:' + id, w: .8 + 2.4 * v, o: .3 + .5 * v, c: i ? '#fff' : gold, lab: 'P = ' + f2(v), bow: .1 }); }); }
+        [['burrata', .62], ['marg', .41]].forEach(([id, v], i) => { nodes.push({ id: 'd:' + id, p: [W * .8, cy + (i ? H * .26 : 0)], s: .8 * sm(), dim: !!i, from: 'c:need' }); edges.push({ a: 'c:need', b: 'd:' + id, w: .8 + 2.4 * v, o: .3 + .5 * v, c: i ? '#fff' : gold, lab: 'w = ' + f2(v), bow: .1 }); }); }
       return { nodes, edges, sparks: S.added ? [['u:you', 'd:ragu']] : [], plate: { cx: W * .42, cy, R: Math.min(W, H) * .46, note: 'u ← (1 − α) u + α d' },
-        title: '<em>Choose.</em> Taste updates.',
-        fx: ['<b>u</b> ← (1 − α) <b>u</b> + α <b>d</b>,   α = 0.25', S.added ? 'rich 0.52 → 0.64 · warm 0.44 → 0.53 · light 0.61 → 0.54' : 'u = (rich 0.52, warm 0.44, light 0.61)', 'The guest vector moves toward what they choose.'] };
+        title: '<em>Choose.</em> It learns this guest’s taste.',
+        fx: ['<b>u</b> ← (1 − α) <b>u</b> + α <b>d</b>,   α = 0.25', S.added ? 'rich 0.52 → 0.64 · warm 0.44 → 0.53 · light 0.61 → 0.54' : 'u = (rich 0.52, warm 0.44, light 0.61)', 'Every choice makes the next suggestion more personal.'] };
     },
     upsell() {
       const cx = W * .42, cy = H / 2 + 8, nodes = [], edges = [];
@@ -2511,12 +2578,12 @@ const fmt = (v) => v.toFixed(2);
       fan(cx, cy, W * .42, H * .38, -60, 60, list.length).forEach((p, i) => {
         const [id, v] = list[i], on = id === 'burrata';
         nodes.push({ id: 'd:' + id, p, s: (on ? 1.05 : .78) * sm(), up: on, dim: !on, from: 'd:ragu' });
-        edges.push({ a: 'd:ragu', b: 'd:' + id, w: S.taken && on ? 3.4 : .8 + 3 * v, o: on ? .95 : .3 + .4 * v, c: on ? red : '#fff', flow: on, fc: red, lab: on ? `P = ${f2(v)} · −$4` : 'P = ' + f2(v), lc: on ? red : '', bow: .1 });
+        edges.push({ a: 'd:ragu', b: 'd:' + id, w: S.taken && on ? 3.4 : .8 + 3 * v, o: on ? .95 : .3 + .4 * v, c: on ? red : '#fff', flow: on, fc: red, lab: on ? `w = ${f2(v)} · −$4` : 'w = ' + f2(v), lc: on ? red : '', bow: .1 });
       });
       if (S.taken) edges.push({ a: 'u:you', b: 'd:burrata', w: 2.6, o: .9, c: gold, lab: 'added', bow: .18 });
-      return { nodes, edges, sparks: [['d:ragu', 'd:burrata', 0, red]].concat(S.taken ? [['u:you', 'd:burrata', 150]] : []), plate: { cx, cy, R: Math.min(W, H) * .44, note: 'P(b | a)' },
-        title: '<em>Upsell.</em> Learned pairings, set prices.',
-        fx: ['<i>P</i>(<i>b</i> | <i>a</i>) = <span class="fr"><span>orders(<i>a</i> ∧ <i>b</i>)</span><span>orders(<i>a</i>)</span></span>', `P(Burrata | Ragu) = 0.62 · $4 less together${S.taken ? ' · added' : ''}`, 'Offers come from what tables really order together.'] };
+      return { nodes, edges, sparks: [['d:ragu', 'd:burrata', 0, red]].concat(S.taken ? [['u:you', 'd:burrata', 150]] : []), plate: { cx, cy, R: Math.min(W, H) * .44, note: 'w(a, b)' },
+        title: '<em>Add one more.</em> With a reason, not a push.',
+        fx: ['<i>w</i>(<i>a</i>, <i>b</i>) = Σ<sub>i</sub> <i>c</i><sub>i</sub>(<i>a</i>, <i>b</i>)', `w(Ragu, Burrata) = 0.62 · $4 less together${S.taken ? ' · added' : ''}`, 'It offers what goes well with the dish already chosen, at a price you set.'] };
     },
     group() {
       const cx = W / 2, cy = H / 2 + 10, R = Math.min(W * .4, H * .4), nodes = [], edges = [], hyper = [];
@@ -2531,8 +2598,8 @@ const fmt = (v) => v.toFixed(2);
       if (S.shared) { edges.push({ a: 'u:you', b: 'd:marg', w: 2.4, o: .9, c: gold, lab: 'a = 0.82', bow: .14 }, { a: 'u:g2', b: 'd:marg', w: 2, o: .9, c: gold, lab: 'a = 0.71', bow: .14 }); hyper.push({ ids: ['u:you', 'u:g2', 'd:marg'], c: gold }); }
       else edges.push({ a: 'hub', b: 'd:marg', w: 1, o: .4, cls: 'cut', bow: 0 });
       return { nodes, edges, hyper, sparks: S.shared ? [['u:you', 'd:marg'], ['u:g2', 'd:marg', 160]] : [], plate: { cx, cy, R: R * 1.1, note: 'H = (V, ℰ)' },
-        title: '<em>Duo.</em> Shared plates bind guests.',
-        fx: ['<i>S</i>(<i>e</i>) = min<sub><i>u</i> ∈ <i>e</i></sub> <i>a</i>(<i>u</i>, <i>d</i>)', S.shared ? 'S(Margherita) = min(0.82, 0.71) = 0.71 · shared by two' : '2 guests · 3 plates · one gap to share', 'A shared plate must suit its least-suited guest.'] };
+        title: '<em>Share.</em> Two phones, one plate you both like.',
+        fx: ['<i>S</i>(<i>e</i>) = min<sub><i>u</i> ∈ <i>e</i></sub> <i>a</i>(<i>u</i>, <i>d</i>)', S.shared ? 'S(Margherita) = min(0.82, 0.71) = 0.71 · shared by two' : '2 guests · 3 plates · one gap to share', 'It looks at what each guest picked, then finds the plate between them.'] };
     },
     context() {
       const n = nar(), ph = S.phase, nodes = [], edges = [], X = [W * .2, W * .5, W * .8], top = 30, head = n ? H * .3 : H * .22;
@@ -2544,8 +2611,8 @@ const fmt = (v) => v.toFixed(2);
         nodes.push({ id: 'd:' + id, p: [X[i], head + 72 * sm() + j * 84 * sm()], s: (hi ? .9 : .62) * sm(), up: hi, dim: !hi, from: 'c:s' + i });
         edges.push({ a: 'c:s' + i, b: 'd:' + id, w: hi ? 2.4 : 1, o: hi ? .9 : .3, c: hi ? gold : '#fff', flow: hi, lab: hi ? 'c = +0.18' : '', bow: 0 }); }));
       return { nodes, edges, sparks: ph ? [['c:ph', 'c:s2'], ['c:s2', 'd:tira', 380]] : [], plate: null,
-        title: '<em>Context.</em> New moment, new answer.',
-        fx: ['<i>d</i>* = argmax<sub><i>d</i> ∈ <i>F</i>(φ)</sub> <i>S</i>(<i>d</i>) + <i>c</i>(<i>d</i>, φ)', ph ? 'φ = mains on the table → Tiramisu, two spoons, after' : 'φ = ordering · plates are sent', 'After ordering, time becomes the context.'] };
+        title: '<em>Later.</em> Dessert, when the mains are done.',
+        fx: ['<i>d</i>* = argmax<sub><i>d</i> ∈ <i>F</i>(φ)</sub> <i>S</i>(<i>d</i>) + <i>c</i>(<i>d</i>, φ)', ph ? 'φ = mains on the table → Tiramisu, two spoons, after' : 'φ = ordering · plates are sent', 'The right offer at the wrong time is a wrong offer. So it waits.'] };
     }
   };
   let cur = null, lastTitle = '';
@@ -2602,7 +2669,7 @@ const fmt = (v) => v.toFixed(2);
       Object.assign(S, { party: 1, dwell: 0, added: false, taste: 0, taken: false, shared: false, phase: 0 });
       backdrop('g/duo'); clear(); show('intro');
       put(6, 6, 64, `${chip('clock', '19:40 · Friday')}<b class="gb">Sen Izakaya</b><span class="gs">Table 07 · menu open</span>`);
-      put(24, -6, 70, `<p class="gh">Tonight</p><div class="gpk dm-pk">${['ragu', 'marg', 'burrata', 'wings', 'tira'].map((id, k) => `<span style="--k:${k}"><img src="${im(id)}" alt=""></span>`).join('')}</div><span class="gs">9 dishes · 13 pairings learned</span>`, 1);
+      put(24, -6, 70, `<p class="gh">Tonight</p><div class="gpk dm-pk">${['ragu', 'marg', 'burrata', 'wings', 'tira'].map((id, k) => `<span style="--k:${k}"><img src="${im(id)}" alt=""></span>`).join('')}</div><span class="gs">9 dishes · 13 pairings, before the first order</span>`, 1);
       await wait(2800 * K, t);
     },
     async (t) => {
@@ -2618,7 +2685,7 @@ const fmt = (v) => v.toFixed(2);
       const bi = $('.dm-dw i', a), bt = $('.dm-dwt em', a), t0 = performance.now(); let p0 = 0;
       ticker(() => { S.dwell = Math.min(3.4, S.dwell + .3); bi.style.width = (S.dwell / 3.4 * 100) + '%'; bt.textContent = S.dwell.toFixed(1); draw(); }, 300);
       await wait(1500 * K, t);
-      put(30, -6, 64, `${chip('spark', 'Next for you')}<div class="gup dm-up"><div class="gr on"><img src="${im('burrata')}" alt=""><span><b>Burrata</b><i>s = 2.71</i></span></div><div class="gr"><img src="${im('marg')}" alt=""><span><b>Margherita</b><i>s = 2.38</i></span></div></div>`);
+      put(30, -6, 64, `${chip('spark', 'Next for you')}<div class="gup dm-up"><div class="gr on"><img src="${im('burrata')}" alt=""><span><b>Burrata</b><i>fresh, beside the ragu</i></span></div><div class="gr"><img src="${im('marg')}" alt=""><span><b>Margherita</b><i>light, easy to share</i></span></div></div>`);
       await wait(2300 * K, t); clearInterval(every);
     },
     async (t) => {
@@ -2631,7 +2698,7 @@ const fmt = (v) => v.toFixed(2);
     },
     async (t) => {
       clear(); backdrop('f/burrata'); S.taken = false; show('upsell');
-      const a = put(5, 6, 80, `<div class="gpk-h">${chip('link', 'Goes with your ragu')}<span class="gsave">Save $4</span></div>${item('burrata', '', '<s>$16</s> $12 with the ragu', add())}<span class="gs">62% of tables with ragu add it</span>`);
+      const a = put(5, 6, 80, `<div class="gpk-h">${chip('link', 'Goes with your ragu')}<span class="gsave">Save $4</span></div>${item('burrata', '', '<s>$16</s> $12 with the ragu', add())}<span class="gs">Cool and fresh beside a rich ragu</span>`);
       await wait(1500 * K, t); await tap($('[data-t="add"]', a), t); S.taken = true; draw(true);
       put(34, -6, 60, `${chip('check', 'Added')}<b class="gb">2 plates · $31</b><span class="gs">Ragu, Burrata</span>`);
       await wait(2200 * K, t);
@@ -2661,7 +2728,7 @@ const fmt = (v) => v.toFixed(2);
     if (inView) { if (!running) run(); } else { token++; running = false; clearInterval(every); }
   }, { threshold: .25 }).observe(demo);
   backdrop('g/duo'); cur = 'intro';
-  tEl.innerHTML = '<em>The menu,</em> as a graph.';
+  tEl.innerHTML = '<em>The menu</em> knows what goes together.';
 })();
 
 /* ———— photo cards: a real moment, with the product floating on it ———— */
@@ -2708,7 +2775,7 @@ const fmt = (v) => v.toFixed(2);
     ['#7FC48A', 'Table 2', 'Order ready at the pass'],
     ['#F2C46A', 'Table 5', 'Diet question: is the ragu gluten-free?'],
     ['#8FA8FF', 'Table 7', 'Ready to pay'],
-    ['#F0695D', 'Upsell tip · Table 4', 'They ordered espresso. Suggest the tiramisu.']];
+    ['#F0695D', 'Tip · Table 4', 'They ordered espresso. Suggest the tiramisu.']];
   const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
   $$('.cx-shot').forEach((box) => {
@@ -3064,7 +3131,7 @@ const px = (() => {
     <p class="px-p"><b id="pxT">$69</b><span>a month, per location</span></p>
     <ul class="px-l">
       <li style="--c:${m.c}"><span><b>${esc(m.n)}</b><small>${esc(m.by)} · ${esc(m.st)}</small></span><em>${esc(m.price)}</em></li>
-      <li style="--c:${g.c}"><span><b>Included</b><small>Loyalty and the 3D Playground workspace</small></span><em>Free</em></li>
+      <li style="--c:${g.c}"><span><b>Included</b><small>Loyalty for your regulars, and Playground, your live view of the room</small></span><em>Free</em></li>
       <li style="--c:${w.c}" class="px-add"><span><b>${esc(w.n)}</b><small>${esc(w.by)} for your floor team</small></span><button type="button" class="px-sw" aria-pressed="false" aria-label="Add ${esc(w.n)}, ${esc(w.price)} a month per location"><em>${esc(w.price)}</em><i aria-hidden="true"></i></button></li>
     </ul>`;
   const T = $('#pxT', el), sw = $('.px-sw', el);
